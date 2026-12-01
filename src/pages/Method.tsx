@@ -134,7 +134,7 @@ const Method = () => {
         <div className="absolute inset-0">
           <ParallaxImage 
             src={daniqueRelaxed} 
-            alt="Danique Kwakman - klaar om van overleven naar leven te gaan met orthomoleculaire therapie" 
+            alt="Danique Kwakman zit op een geel-wit gestreepte doek in het zand en bladert door een boek" 
             className="w-full h-full" 
             speed={0.15} 
           />

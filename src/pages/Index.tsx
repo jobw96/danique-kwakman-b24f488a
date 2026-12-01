@@ -22,7 +22,6 @@ import hetProces from '@/assets/het-proces.webp';
 import daniqueMatchCall from '@/assets/danique-match-call.webp';
 import { GENERAL_TESTIMONIALS as TESTIMONIALS } from '@/data/testimonials';
 import nourishCover from '@/assets/nourish-your-body-cover-2.webp.asset.json';
-import nourishCoverJpeg from '@/assets/nourish-your-body-cover.jpeg.asset.json';
 import { BLOG_POSTS } from '@/pages/Blog';
 import { PODCAST_TAG, SPOTIFY_EMBED_URL, SPOTIFY_SHOW_URL } from '@/data/podcast';
 
@@ -71,7 +70,7 @@ const TREATMENTS: Treatment[] = [{
   description: "Mijn maatwerk is geschikt als je behoefte hebt aan begeleiding die volledig bij jou past:",
   image: daniqueMatchCall,
   ctaLabel: "Bekijk maatwerk",
-  alt: "Danique Kwakman tijdens een match call, waarin samen wordt bekeken welke begeleiding bij jou past"
+  alt: "Danique Kwakman in een lichtblauwe blouse en witte broek staat lachend in het zand"
 }];
 
 const STATS: Stat[] = [{
@@ -329,7 +328,7 @@ const Index = () => {
             plaats van beide met hoge prioriteit. */}
         <picture>
           <source media="(min-width: 768px)" srcSet={heroImage} />
-          <img src={heroImageMobile} alt="Danique Kwakman orthomoleculair therapeut - hormoonbalans en darmgezondheid specialist" className="w-full h-full object-cover object-center md:object-right" loading="eager" fetchPriority="high" decoding="async" />
+          <img src={heroImageMobile} alt="Danique Kwakman in een gele blouse en witte broek op het strand" className="w-full h-full object-cover object-center md:object-right" loading="eager" fetchPriority="high" decoding="async" />
         </picture>
       </div>
       <div className="relative z-10 container mx-auto px-6">
@@ -524,9 +523,8 @@ const Index = () => {
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
         <FadeIn>
           <picture className="block">
-            <source srcSet={nourishCover.url} type="image/webp" />
             <img
-              src={nourishCoverJpeg.url}
+              src={nourishCover.url}
               alt="E-book Nourish Your Body van Danique Kwakman met 50+ hormoonproof recepten"
               className="w-full max-w-md mx-auto h-auto object-contain rounded-xl"
               width={1080}
@@ -628,7 +626,7 @@ const Index = () => {
         </FadeIn>
         <FadeIn direction="right">
           <div className="relative rounded-t-full rounded-b-md overflow-hidden bg-secondary/10 aspect-[4/5] max-w-md mx-auto lg:max-w-none w-full">
-            <img loading="lazy" decoding="async" src={daniqueMatchCall} alt="Danique Kwakman tijdens een online kennismakingsgesprek" width={839} height={1120} className="w-full h-full object-cover object-top" />
+            <img loading="lazy" decoding="async" src={daniqueMatchCall} alt="Danique Kwakman in een lichtblauwe blouse en witte broek staat lachend in het zand" width={839} height={1120} className="w-full h-full object-cover object-top" />
           </div>
         </FadeIn>
       </div>

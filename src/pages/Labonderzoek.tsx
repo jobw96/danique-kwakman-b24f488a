@@ -143,7 +143,7 @@ const Labonderzoek = () => {
               <div className="aspect-[4/5] overflow-hidden rounded-md">
                 <ParallaxImage
                   src={daniqueMatchCall}
-                  alt="Danique Kwakman begeleidt vrouwen bij gericht laboratoriumonderzoek"
+                  alt="Danique Kwakman in een lichtblauwe blouse en witte broek staat lachend in het zand"
                   className="h-full w-full"
                   eager
                 />

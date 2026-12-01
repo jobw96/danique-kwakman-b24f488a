@@ -1,24 +1,20 @@
 import React, { useState } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
-import { Instagram, Linkedin, Mail, Mic, Calendar, Globe, Compass, Heart, ShoppingBag, BookOpen } from 'lucide-react';
+import { Instagram, Linkedin, Mail, Mic, Calendar, Globe, Compass, Heart, ShoppingBag } from 'lucide-react';
 import { WhatsAppIcon, TikTokIcon, SpotifyIcon } from '@/components/BrandIcons';
 import { Link } from '@/lib/router-compat';
 import { useBookingModal } from '@/components/BookingModal';
 import logoFull from '@/assets/logo-full.svg';
 import daniquePortret from '@/assets/danique-portret.webp';
 import nourishCover from '@/assets/nourish-your-body-cover-2.webp.asset.json';
+import weekmenuCover from '@/assets/weekmenu-omslag.webp.asset.json';
 
 
 const NOURISH_HREF = '/webshop/nourish-your-body';
 
+const WEEKMENU_CHECKOUT_URL = 'https://daniquekwakman.plugandpay.com/checkout/hormoon-en-darmproof-weekmenu-1c6gwn';
+
 const LINKS = [
-  {
-    title: "Nourish your body",
-    subtitle: "50+ hormoonproof en darmvriendelijke recepten",
-    href: NOURISH_HREF,
-    icon: BookOpen,
-    internal: true
-  },
   {
     title: "Plan je gratis kennismaking in",
     href: "",
@@ -256,13 +252,39 @@ const Linktree: React.FC = () => {
                 className={`w-full shrink-0 px-5 sm:px-8 py-1 flex flex-col gap-3.5 ${tab === 'links' ? '' : 'pointer-events-none'}`}
                 aria-hidden={tab !== 'links'}
               >
-                {LINKS.slice(0, 1).map(renderButton)}
+                <m.div variants={itemVariants} whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}>
+                  <a
+                    href={WEEKMENU_CHECKOUT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-background text-foreground rounded-[28px] p-3 pr-5 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 text-left transition-colors hover:bg-background/90"
+                  >
+                    <img
+                      src={weekmenuCover.url}
+                      alt="Omslag van het gratis weekmenu van Danique Kwakman met drie citroenen in haar handen"
+                      title="Gratis hormoon- en darmproof weekmenu"
+                      width={1200}
+                      height={1697}
+                      className="w-16 sm:w-20 h-auto rounded-2xl shrink-0"
+                      decoding="async"
+                    />
+                    <span className="min-w-0 block">
+                      <span className="block text-sm sm:text-base font-medium">Gratis hormoon- en darmproof weekmenu</span>
+                      <span className="block mt-0.5 text-xs sm:text-sm font-normal text-foreground/60">
+                        15 recepten voor ontbijt, lunch en diner, inclusief boodschappenlijst.
+                      </span>
+                      <span className="mt-2.5 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground px-4 py-1.5 text-xs font-medium">
+                        Ontvang gratis e-book
+                      </span>
+                    </span>
+                  </a>
+                </m.div>
 
                 <p className="mt-4 text-center text-primary-foreground/80 text-xs font-semibold uppercase tracking-[0.18em]">
                   Ontdek hoe ik je kan helpen
                 </p>
 
-                {LINKS.slice(1).map(renderButton)}
+                {LINKS.map(renderButton)}
 
                 <p className="mt-4 text-center text-primary-foreground/80 text-xs font-semibold uppercase tracking-[0.18em]">
                   Connect

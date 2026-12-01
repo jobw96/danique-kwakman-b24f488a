@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as DarmtherapieTrajectRouteImport } from './routes/darmtherapie-traject'
+import { Route as EBookRouteImport } from './routes/e-book'
+import { Route as EBookReceptenSnacksRouteImport } from './routes/e-book-recepten-snacks'
 import { Route as LinktreeRouteImport } from './routes/linktree'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutBehandelingenRouteImport } from './routes/_layout/behandelingen'
@@ -18,10 +20,8 @@ import { Route as LayoutBloedsuikertrajectRouteImport } from './routes/_layout/b
 import { Route as LayoutContactRouteImport } from './routes/_layout/contact'
 import { Route as LayoutCookiePolicyRouteImport } from './routes/_layout/cookie-policy'
 import { Route as LayoutDarmtrajectRouteImport } from './routes/_layout/darmtraject'
-import { Route as LayoutEBookRouteImport } from './routes/_layout/e-book'
 import { Route as LayoutEBookBoodschappenlijstRouteImport } from './routes/_layout/e-book-boodschappenlijst'
 import { Route as LayoutEBookMealprepSnacksRouteImport } from './routes/_layout/e-book-mealprep-snacks'
-import { Route as LayoutEBookReceptenSnacksRouteImport } from './routes/_layout/e-book-recepten-snacks'
 import { Route as LayoutEBookWeekmenuRouteImport } from './routes/_layout/e-book-weekmenu'
 import { Route as LayoutFaqRouteImport } from './routes/_layout/faq'
 import { Route as LayoutGlowupRouteImport } from './routes/_layout/glowup'
@@ -53,6 +53,16 @@ const LayoutRoute = LayoutRouteImport.update({
 const DarmtherapieTrajectRoute = DarmtherapieTrajectRouteImport.update({
   id: '/darmtherapie-traject',
   path: '/darmtherapie-traject',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EBookRoute = EBookRouteImport.update({
+  id: '/e-book',
+  path: '/e-book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EBookReceptenSnacksRoute = EBookReceptenSnacksRouteImport.update({
+  id: '/e-book-recepten-snacks',
+  path: '/e-book-recepten-snacks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LinktreeRoute = LinktreeRouteImport.update({
@@ -91,11 +101,6 @@ const LayoutDarmtrajectRoute = LayoutDarmtrajectRouteImport.update({
   path: '/darmtraject',
   getParentRoute: () => LayoutRoute,
 } as any)
-const LayoutEBookRoute = LayoutEBookRouteImport.update({
-  id: '/e-book',
-  path: '/e-book',
-  getParentRoute: () => LayoutRoute,
-} as any)
 const LayoutEBookBoodschappenlijstRoute =
   LayoutEBookBoodschappenlijstRouteImport.update({
     id: '/e-book-boodschappenlijst',
@@ -106,12 +111,6 @@ const LayoutEBookMealprepSnacksRoute =
   LayoutEBookMealprepSnacksRouteImport.update({
     id: '/e-book-mealprep-snacks',
     path: '/e-book-mealprep-snacks',
-    getParentRoute: () => LayoutRoute,
-  } as any)
-const LayoutEBookReceptenSnacksRoute =
-  LayoutEBookReceptenSnacksRouteImport.update({
-    id: '/e-book-recepten-snacks',
-    path: '/e-book-recepten-snacks',
     getParentRoute: () => LayoutRoute,
   } as any)
 const LayoutEBookWeekmenuRoute = LayoutEBookWeekmenuRouteImport.update({
@@ -235,16 +234,16 @@ const LayoutKlachtenOnderdeelCategoryRoute =
 export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
   '/darmtherapie-traject': typeof DarmtherapieTrajectRoute
+  '/e-book': typeof EBookRoute
+  '/e-book-recepten-snacks': typeof EBookReceptenSnacksRoute
   '/linktree': typeof LinktreeRoute
   '/behandelingen': typeof LayoutBehandelingenRoute
   '/bloedsuikertraject': typeof LayoutBloedsuikertrajectRoute
   '/contact': typeof LayoutContactRoute
   '/cookie-policy': typeof LayoutCookiePolicyRoute
   '/darmtraject': typeof LayoutDarmtrajectRoute
-  '/e-book': typeof LayoutEBookRoute
   '/e-book-boodschappenlijst': typeof LayoutEBookBoodschappenlijstRoute
   '/e-book-mealprep-snacks': typeof LayoutEBookMealprepSnacksRoute
-  '/e-book-recepten-snacks': typeof LayoutEBookReceptenSnacksRoute
   '/e-book-weekmenu': typeof LayoutEBookWeekmenuRoute
   '/faq': typeof LayoutFaqRoute
   '/glowup': typeof LayoutGlowupRoute
@@ -271,16 +270,16 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/darmtherapie-traject': typeof DarmtherapieTrajectRoute
+  '/e-book': typeof EBookRoute
+  '/e-book-recepten-snacks': typeof EBookReceptenSnacksRoute
   '/linktree': typeof LinktreeRoute
   '/behandelingen': typeof LayoutBehandelingenRoute
   '/bloedsuikertraject': typeof LayoutBloedsuikertrajectRoute
   '/contact': typeof LayoutContactRoute
   '/cookie-policy': typeof LayoutCookiePolicyRoute
   '/darmtraject': typeof LayoutDarmtrajectRoute
-  '/e-book': typeof LayoutEBookRoute
   '/e-book-boodschappenlijst': typeof LayoutEBookBoodschappenlijstRoute
   '/e-book-mealprep-snacks': typeof LayoutEBookMealprepSnacksRoute
-  '/e-book-recepten-snacks': typeof LayoutEBookReceptenSnacksRoute
   '/e-book-weekmenu': typeof LayoutEBookWeekmenuRoute
   '/faq': typeof LayoutFaqRoute
   '/glowup': typeof LayoutGlowupRoute
@@ -310,16 +309,16 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_layout': typeof LayoutRouteWithChildren
   '/darmtherapie-traject': typeof DarmtherapieTrajectRoute
+  '/e-book': typeof EBookRoute
+  '/e-book-recepten-snacks': typeof EBookReceptenSnacksRoute
   '/linktree': typeof LinktreeRoute
   '/_layout/behandelingen': typeof LayoutBehandelingenRoute
   '/_layout/bloedsuikertraject': typeof LayoutBloedsuikertrajectRoute
   '/_layout/contact': typeof LayoutContactRoute
   '/_layout/cookie-policy': typeof LayoutCookiePolicyRoute
   '/_layout/darmtraject': typeof LayoutDarmtrajectRoute
-  '/_layout/e-book': typeof LayoutEBookRoute
   '/_layout/e-book-boodschappenlijst': typeof LayoutEBookBoodschappenlijstRoute
   '/_layout/e-book-mealprep-snacks': typeof LayoutEBookMealprepSnacksRoute
-  '/_layout/e-book-recepten-snacks': typeof LayoutEBookReceptenSnacksRoute
   '/_layout/e-book-weekmenu': typeof LayoutEBookWeekmenuRoute
   '/_layout/faq': typeof LayoutFaqRoute
   '/_layout/glowup': typeof LayoutGlowupRoute
@@ -350,16 +349,16 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/darmtherapie-traject'
+    | '/e-book'
+    | '/e-book-recepten-snacks'
     | '/linktree'
     | '/behandelingen'
     | '/bloedsuikertraject'
     | '/contact'
     | '/cookie-policy'
     | '/darmtraject'
-    | '/e-book'
     | '/e-book-boodschappenlijst'
     | '/e-book-mealprep-snacks'
-    | '/e-book-recepten-snacks'
     | '/e-book-weekmenu'
     | '/faq'
     | '/glowup'
@@ -386,16 +385,16 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/darmtherapie-traject'
+    | '/e-book'
+    | '/e-book-recepten-snacks'
     | '/linktree'
     | '/behandelingen'
     | '/bloedsuikertraject'
     | '/contact'
     | '/cookie-policy'
     | '/darmtraject'
-    | '/e-book'
     | '/e-book-boodschappenlijst'
     | '/e-book-mealprep-snacks'
-    | '/e-book-recepten-snacks'
     | '/e-book-weekmenu'
     | '/faq'
     | '/glowup'
@@ -424,16 +423,16 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_layout'
     | '/darmtherapie-traject'
+    | '/e-book'
+    | '/e-book-recepten-snacks'
     | '/linktree'
     | '/_layout/behandelingen'
     | '/_layout/bloedsuikertraject'
     | '/_layout/contact'
     | '/_layout/cookie-policy'
     | '/_layout/darmtraject'
-    | '/_layout/e-book'
     | '/_layout/e-book-boodschappenlijst'
     | '/_layout/e-book-mealprep-snacks'
-    | '/_layout/e-book-recepten-snacks'
     | '/_layout/e-book-weekmenu'
     | '/_layout/faq'
     | '/_layout/glowup'
@@ -463,6 +462,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   LayoutRoute: typeof LayoutRouteWithChildren
   DarmtherapieTrajectRoute: typeof DarmtherapieTrajectRoute
+  EBookRoute: typeof EBookRoute
+  EBookReceptenSnacksRoute: typeof EBookReceptenSnacksRoute
   LinktreeRoute: typeof LinktreeRoute
 }
 
@@ -480,6 +481,20 @@ declare module '@tanstack/react-router' {
       path: '/darmtherapie-traject'
       fullPath: '/darmtherapie-traject'
       preLoaderRoute: typeof DarmtherapieTrajectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/e-book': {
+      id: '/e-book'
+      path: '/e-book'
+      fullPath: '/e-book'
+      preLoaderRoute: typeof EBookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/e-book-recepten-snacks': {
+      id: '/e-book-recepten-snacks'
+      path: '/e-book-recepten-snacks'
+      fullPath: '/e-book-recepten-snacks'
+      preLoaderRoute: typeof EBookReceptenSnacksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/linktree': {
@@ -531,13 +546,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutDarmtrajectRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/_layout/e-book': {
-      id: '/_layout/e-book'
-      path: '/e-book'
-      fullPath: '/e-book'
-      preLoaderRoute: typeof LayoutEBookRouteImport
-      parentRoute: typeof LayoutRoute
-    }
     '/_layout/e-book-boodschappenlijst': {
       id: '/_layout/e-book-boodschappenlijst'
       path: '/e-book-boodschappenlijst'
@@ -550,13 +558,6 @@ declare module '@tanstack/react-router' {
       path: '/e-book-mealprep-snacks'
       fullPath: '/e-book-mealprep-snacks'
       preLoaderRoute: typeof LayoutEBookMealprepSnacksRouteImport
-      parentRoute: typeof LayoutRoute
-    }
-    '/_layout/e-book-recepten-snacks': {
-      id: '/_layout/e-book-recepten-snacks'
-      path: '/e-book-recepten-snacks'
-      fullPath: '/e-book-recepten-snacks'
-      preLoaderRoute: typeof LayoutEBookReceptenSnacksRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/e-book-weekmenu': {
@@ -729,10 +730,8 @@ interface LayoutRouteChildren {
   LayoutContactRoute: typeof LayoutContactRoute
   LayoutCookiePolicyRoute: typeof LayoutCookiePolicyRoute
   LayoutDarmtrajectRoute: typeof LayoutDarmtrajectRoute
-  LayoutEBookRoute: typeof LayoutEBookRoute
   LayoutEBookBoodschappenlijstRoute: typeof LayoutEBookBoodschappenlijstRoute
   LayoutEBookMealprepSnacksRoute: typeof LayoutEBookMealprepSnacksRoute
-  LayoutEBookReceptenSnacksRoute: typeof LayoutEBookReceptenSnacksRoute
   LayoutEBookWeekmenuRoute: typeof LayoutEBookWeekmenuRoute
   LayoutFaqRoute: typeof LayoutFaqRoute
   LayoutGlowupRoute: typeof LayoutGlowupRoute
@@ -765,10 +764,8 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutContactRoute: LayoutContactRoute,
   LayoutCookiePolicyRoute: LayoutCookiePolicyRoute,
   LayoutDarmtrajectRoute: LayoutDarmtrajectRoute,
-  LayoutEBookRoute: LayoutEBookRoute,
   LayoutEBookBoodschappenlijstRoute: LayoutEBookBoodschappenlijstRoute,
   LayoutEBookMealprepSnacksRoute: LayoutEBookMealprepSnacksRoute,
-  LayoutEBookReceptenSnacksRoute: LayoutEBookReceptenSnacksRoute,
   LayoutEBookWeekmenuRoute: LayoutEBookWeekmenuRoute,
   LayoutFaqRoute: LayoutFaqRoute,
   LayoutGlowupRoute: LayoutGlowupRoute,
@@ -801,6 +798,8 @@ const LayoutRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   LayoutRoute: LayoutRouteWithChildren,
   DarmtherapieTrajectRoute: DarmtherapieTrajectRoute,
+  EBookRoute: EBookRoute,
+  EBookReceptenSnacksRoute: EBookReceptenSnacksRoute,
   LinktreeRoute: LinktreeRoute,
 }
 export const routeTree = rootRouteImport

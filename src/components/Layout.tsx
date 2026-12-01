@@ -51,11 +51,8 @@ const footerNav: {
     name: 'Recepten',
     href: '/recepten'
   }, {
-    name: 'E-book: ontbijtrecepten',
-    href: '/e-book'
-  }, {
-    name: 'E-book: zoete cravings',
-    href: '/e-book-recepten-snacks'
+    name: 'E-book: weekmenu',
+    href: '/e-book-weekmenu'
   }, {
     name: 'Nieuwsbrief',
     href: '/nieuwsbrief'
@@ -238,13 +235,8 @@ export const Layout: React.FC<LayoutProps> = ({
       description: '',
       icon: UtensilsCrossed
     }, {
-      name: 'E-book: 5 gratis ontbijtrecepten',
-      href: '/e-book',
-      description: '',
-      icon: BookOpen
-    }, {
-      name: 'E-book: 5 recepten zoete cravings',
-      href: '/e-book-recepten-snacks',
+      name: 'E-book: gratis weekmenu',
+      href: '/e-book-weekmenu',
       description: '',
       icon: BookOpen
     }]
@@ -734,7 +726,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="max-w-lg mb-6">
             <div className="flex items-center justify-center gap-4 mb-4">
               <img width={237} height={235} src={logoCat} alt="CAT - Collectief Alternatieve Therapeuten" className="h-12 w-auto" loading="lazy" decoding="async" />
-              <img alt="GAT - Geschilleninstantie Alternatieve Therapeuten" className="h-12 w-auto" src="/gat-logo.png" loading="lazy" decoding="async" />
+              <img alt="GAT - Geschilleninstantie Alternatieve Therapeuten" className="h-12 w-auto" src="/gat-logo.webp" width={229} height={212} loading="lazy" decoding="async" />
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed mb-2">
               Danique Kwakman is aangesloten bij CAT (Collectief Alternatieve Therapeuten) en GAT (Geschilleninstantie Alternatieve Therapeuten).&nbsp;Voor meer informatie over mijn klachtenregeling zie&nbsp;gatgeschillen.nl

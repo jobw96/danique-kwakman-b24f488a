@@ -46,7 +46,7 @@ const routeNames: Record<string, string> = {
     '/darmtraject': 'Darmtraject',
     '/labonderzoek': 'Labonderzoek',
     
-    '/e-book': 'E-book',
+    '/e-book-weekmenu': 'E-book weekmenu',
     '/podcast': 'Podcast',
     '/recepten': 'Recepten',
     '/faq': 'FAQ',
@@ -68,7 +68,7 @@ const routeIcons: Record<string, React.ElementType> = {
     '/darmtraject': Activity,
     '/labonderzoek': Activity,
     
-    '/e-book': Book,
+    '/e-book-weekmenu': Book,
     '/podcast': Mic,
     '/recepten': Utensils,
     '/faq': HelpCircle,

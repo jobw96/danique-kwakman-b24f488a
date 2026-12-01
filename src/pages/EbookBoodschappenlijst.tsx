@@ -70,7 +70,7 @@ const EbookBoodschappenlijst = () => {
               <FadeIn delay={0.2} className="relative rounded-[2rem] overflow-hidden">
                 <img
                   src={ebookCover}
-                  alt="Gratis e-book boodschappenlijst vol hormoonproof en darmvriendelijke basics - Danique Kwakman"
+                  alt="Omslag van de boodschappenlijst: een rieten mand met broccoli, wortels en citroenen op een keukenblad"
                   className="w-full h-auto rounded-[2rem]"
                   width={1024}
                   height={1536}

@@ -73,7 +73,7 @@ const treatments: Treatment[] = [
     description: "Mijn maatwerk is geschikt als je behoefte hebt aan begeleiding die volledig bij jou past:",
     href: "/maatwerk",
     ctaLabel: "Bekijk maatwerk",
-    alt: "Danique Kwakman tijdens een match call, waarin samen wordt bekeken welke begeleiding bij jou past"
+    alt: "Danique Kwakman in een lichtblauwe blouse en witte broek staat lachend in het zand"
   }
 ];
 

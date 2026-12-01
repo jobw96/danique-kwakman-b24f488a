@@ -59,7 +59,7 @@ const Nieuwsbrief = () => {
                 <FadeIn delay={0.2} className="relative rounded-[2rem] overflow-hidden aspect-[4/5]">
                   <ParallaxImage
                     src={daniqueRelaxed}
-                    alt="Danique Kwakman - orthomoleculair therapeut"
+                    alt="Danique Kwakman zit op een geel-wit gestreepte doek in het zand en bladert door een boek"
                     className="w-full h-full object-cover"
                   />
                 </FadeIn>

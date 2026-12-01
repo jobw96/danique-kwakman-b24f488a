@@ -72,7 +72,7 @@ const Maatwerk = () => {
               <div className="aspect-[4/5] overflow-hidden rounded-2xl">
                 <ParallaxImage
                   src={daniqueMatchCall}
-                  alt="Danique Kwakman tijdens een match call, waarin samen wordt bekeken welke begeleiding bij jou past"
+                  alt="Danique Kwakman in een lichtblauwe blouse en witte broek staat lachend in het zand"
                   title="Match call: samen kijken we welke begeleiding bij jou past"
                   className="h-full w-full"
                   eager

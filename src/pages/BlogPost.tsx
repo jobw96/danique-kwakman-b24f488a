@@ -248,7 +248,7 @@ const BLOG_CONTENT: Record<string, {
         <p><strong>Zorg voor slaap en rust.</strong> Dat heeft meer invloed op je trek dan je denkt.</p>
         <p><strong>Ontdek je trigger.</strong> Houd een week bij wanneer je trek hebt en wat er op dat moment speelt. Is het honger, vermoeidheid, stress of je cyclus? Als je weet waar het vandaan komt, weet je ook wat je nodig hebt.</p>
         <p>
-          Heb je zin in iets zoets? Dan heb ik een <Link to="/e-book-recepten-snacks">e-book met recepten voor zoete cravings</Link> gemaakt, met voedzame snacks die je lichaam ondersteunen. Bekijk ook mijn <Link to="/blog/zoete-cravings-luteale-fase">gezonde chocolade smoothie</Link>.
+          Heb je zin in iets zoets? Dan heb ik een <Link to="/e-book-weekmenu">gratis weekmenu</Link> gemaakt, met recepten die je lichaam ondersteunen. Bekijk ook mijn <Link to="/blog/zoete-cravings-luteale-fase">gezonde chocolade smoothie</Link>.
         </p>
 
         <h2>Wanneer is het tijd om hulp te zoeken?</h2>
@@ -341,11 +341,11 @@ const BLOG_CONTENT: Record<string, {
           <li>Snacks die je gemakkelijk en snel in elkaar draait</li>
         </ul>
         <p>
-          In mijn gratis e-book '5 recepten om je cravings te stillen tijdens je menstruatie' ontdek je hoe je je zoete cravings vervult met voedzame snacks die je lichaam echt ondersteunen.
+          In mijn gratis weekmenu vind je 15 recepten voor ontbijt, lunch en diner, inclusief complete boodschappenlijst.
         </p>
         <p className="not-prose">
-          <Link to="/e-book-recepten-snacks" className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm text-primary-foreground no-underline hover:bg-primary/90 transition-colors">
-            Klik hier om de recepten gratis te downloaden
+          <Link to="/e-book-weekmenu" className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm text-primary-foreground no-underline hover:bg-primary/90 transition-colors">
+            Ontvang gratis e-book
           </Link>
         </p>
 
