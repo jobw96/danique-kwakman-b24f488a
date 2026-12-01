@@ -291,12 +291,12 @@ const Linktree: React.FC = () => {
 
               <div
                 ref={shopRef}
-                className={`w-full shrink-0 px-5 sm:px-8 py-1 ${tab === 'shop' ? '' : 'pointer-events-none'}`}
+                className={`w-full shrink-0 px-5 sm:px-8 py-1 grid grid-cols-2 gap-3 items-start ${tab === 'shop' ? '' : 'pointer-events-none'}`}
                 aria-hidden={tab !== 'shop'}
               >
                 <Link
                   to="/e-book-weekmenu"
-                  className="w-full max-w-[260px] mx-auto block bg-background rounded-[28px] overflow-hidden text-left"
+                  className="w-full min-w-0 block bg-background rounded-[28px] overflow-hidden text-left"
                 >
                   <m.div
                     whileHover={{ scale: 1.015, y: -3 }}
@@ -323,7 +323,7 @@ const Linktree: React.FC = () => {
 
                 <Link
                   to={NOURISH_HREF}
-                  className="w-full max-w-[260px] mx-auto block bg-background rounded-[28px] overflow-hidden text-left mt-4"
+                  className="w-full min-w-0 block bg-background rounded-[28px] overflow-hidden text-left"
                 >
                   <m.div
                     whileHover={{ scale: 1.015, y: -3 }}
