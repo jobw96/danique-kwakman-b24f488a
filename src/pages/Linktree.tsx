@@ -291,60 +291,62 @@ const Linktree: React.FC = () => {
 
               <div
                 ref={shopRef}
-                className={`w-full shrink-0 px-5 sm:px-8 py-1 grid grid-cols-2 gap-3 items-start ${tab === 'shop' ? '' : 'pointer-events-none'}`}
+                className={`w-full shrink-0 px-5 sm:px-8 py-1 flex flex-col gap-3.5 ${tab === 'shop' ? '' : 'pointer-events-none'}`}
                 aria-hidden={tab !== 'shop'}
               >
-                <Link
-                  to="/e-book-weekmenu"
-                  className="w-full min-w-0 block bg-background rounded-[28px] overflow-hidden text-left"
-                >
-                  <m.div
-                    whileHover={{ scale: 1.015, y: -3 }}
-                    whileTap={{ scale: 0.985 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 26 }}
+                <m.div variants={itemVariants} whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    to="/e-book-weekmenu"
+                    className="w-full bg-background text-foreground rounded-[28px] p-3 pr-5 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 text-left transition-colors hover:bg-background/90"
                   >
-                  <img
-                    src={weekmenuCover.url}
-                    alt="Omslag van het gratis weekmenu van Danique Kwakman met drie citroenen in haar handen"
-                    title="Gratis hormoon- en darmproof weekmenu"
-                    width={1200}
-                    height={1697}
-                    className="w-full h-auto"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="p-4">
-                    <span className="inline-flex items-center justify-center w-full rounded-full bg-primary text-primary-foreground py-2.5 text-xs font-medium">
-                      Ontvang gratis e-book
+                    <img
+                      src={weekmenuCover.url}
+                      alt="Omslag van het gratis weekmenu van Danique Kwakman met drie citroenen in haar handen"
+                      title="Gratis hormoon- en darmproof weekmenu"
+                      width={1200}
+                      height={1697}
+                      className="w-16 sm:w-20 h-auto rounded-2xl shrink-0"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="min-w-0 block">
+                      <span className="block text-sm sm:text-base font-medium">Gratis hormoon- en darmproof weekmenu</span>
+                      <span className="block mt-0.5 text-xs sm:text-sm font-normal text-foreground/60">
+                        15 recepten voor ontbijt, lunch en diner, inclusief boodschappenlijst.
+                      </span>
+                      <span className="mt-2.5 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground px-4 py-1.5 text-xs font-medium">
+                        Bekijk het e-book
+                      </span>
                     </span>
-                  </div>
-                  </m.div>
-                </Link>
+                  </Link>
+                </m.div>
 
-                <Link
-                  to={NOURISH_HREF}
-                  className="w-full min-w-0 block bg-background rounded-[28px] overflow-hidden text-left"
-                >
-                  <m.div
-                    whileHover={{ scale: 1.015, y: -3 }}
-                    whileTap={{ scale: 0.985 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 26 }}
+                <m.div variants={itemVariants} whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    to={NOURISH_HREF}
+                    className="w-full bg-background text-foreground rounded-[28px] p-3 pr-5 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 text-left transition-colors hover:bg-background/90"
                   >
-                  <img
-                    src={nourishCover.url}
-                    alt="Nourish Your Body — 50+ hormoonproof recepten, cyclusgerichte voeding en maaltijden die je hormonen en darmen ondersteunen"
-                    title="50+ hormoonproof recepten, cyclusgerichte voeding en maaltijden die je hormonen en darmen ondersteunen"
-                    className="w-full h-auto"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="p-4">
-                    <span className="inline-flex items-center justify-center w-full rounded-full bg-primary text-primary-foreground py-2.5 text-xs font-medium">
-                      Bekijk e-book
+                    <img
+                      src={nourishCover.url}
+                      alt="Nourish Your Body — 50+ hormoonproof recepten, cyclusgerichte voeding en maaltijden die je hormonen en darmen ondersteunen"
+                      title="50+ hormoonproof recepten, cyclusgerichte voeding en maaltijden die je hormonen en darmen ondersteunen"
+                      width={1080}
+                      height={1101}
+                      className="w-16 sm:w-20 h-auto rounded-2xl shrink-0"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="min-w-0 block">
+                      <span className="block text-sm sm:text-base font-medium">Nourish Your Body</span>
+                      <span className="block mt-0.5 text-xs sm:text-sm font-normal text-foreground/60">
+                        50+ hormoonproof recepten, cyclusgerichte voeding en maaltijden die je hormonen en darmen ondersteunen
+                      </span>
+                      <span className="mt-2.5 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground px-4 py-1.5 text-xs font-medium">
+                        Bekijk e-book
+                      </span>
                     </span>
-                  </div>
-                  </m.div>
-                </Link>
+                  </Link>
+                </m.div>
               </div>
             </m.div>
           </m.div>
