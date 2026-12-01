@@ -295,8 +295,35 @@ const Linktree: React.FC = () => {
                 aria-hidden={tab !== 'shop'}
               >
                 <Link
-                  to={NOURISH_HREF}
+                  to="/e-book-weekmenu"
                   className="w-full max-w-[260px] mx-auto block bg-background rounded-[28px] overflow-hidden text-left"
+                >
+                  <m.div
+                    whileHover={{ scale: 1.015, y: -3 }}
+                    whileTap={{ scale: 0.985 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 26 }}
+                  >
+                  <img
+                    src={weekmenuCover.url}
+                    alt="Omslag van het gratis weekmenu van Danique Kwakman met drie citroenen in haar handen"
+                    title="Gratis hormoon- en darmproof weekmenu"
+                    width={1200}
+                    height={1697}
+                    className="w-full h-auto"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="p-4">
+                    <span className="inline-flex items-center justify-center w-full rounded-full bg-primary text-primary-foreground py-2.5 text-xs font-medium">
+                      Ontvang gratis e-book
+                    </span>
+                  </div>
+                  </m.div>
+                </Link>
+
+                <Link
+                  to={NOURISH_HREF}
+                  className="w-full max-w-[260px] mx-auto block bg-background rounded-[28px] overflow-hidden text-left mt-4"
                 >
                   <m.div
                     whileHover={{ scale: 1.015, y: -3 }}
