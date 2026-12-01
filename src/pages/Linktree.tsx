@@ -12,8 +12,6 @@ import weekmenuCover from '@/assets/weekmenu-omslag.webp.asset.json';
 
 const NOURISH_HREF = '/webshop/nourish-your-body';
 
-const WEEKMENU_CHECKOUT_URL = 'https://daniquekwakman.plugandpay.com/checkout/hormoon-en-darmproof-weekmenu-1c6gwn';
-
 const LINKS = [
   {
     title: "Plan je gratis kennismaking in",
@@ -253,10 +251,8 @@ const Linktree: React.FC = () => {
                 aria-hidden={tab !== 'links'}
               >
                 <m.div variants={itemVariants} whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}>
-                  <a
-                    href={WEEKMENU_CHECKOUT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    to="/e-book-weekmenu"
                     className="w-full bg-background text-foreground rounded-[28px] p-3 pr-5 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 text-left transition-colors hover:bg-background/90"
                   >
                     <img
@@ -277,7 +273,7 @@ const Linktree: React.FC = () => {
                         Ontvang gratis e-book
                       </span>
                     </span>
-                  </a>
+                  </Link>
                 </m.div>
 
                 <p className="mt-4 text-center text-primary-foreground/80 text-xs font-semibold uppercase tracking-[0.18em]">
