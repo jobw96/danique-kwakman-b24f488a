@@ -133,11 +133,6 @@ const included = [
       'Tijdens de intake brengen we jouw situatie uitgebreid in kaart. We kijken onder andere naar je darmklachten, stoelgang, voeding, energie, slaap, stress, je cyclus en je gezondheidsgeschiedenis. Zo krijgen we zicht op de belangrijke puzzelstukjes binnen jouw situatie.\u00a0\n\nOok krijg je na de intake het onderzoeks pakketje thuisgestuurd. Hierin vind je het ontlastingsonderzoek en de intolerantie test.\u00a0\n',
   },
   {
-    title: 'Ontlastingsonderzoek en voedselintolerantietest',
-    description:
-      'Met gericht laboratoriumonderzoek zien we wat er in jouw darmen speelt en waar je lichaam op reageert. De labkosten zijn niet inbegrepen in de trajectprijs.\n\nJe neemt de ontlastingstest gemakkelijk thuis af en voor de intolerantie test ga je naar een prikpunt bij jou in de buurt.\n',
-  },
-  {
     title: '5 persoonlijke 1:1 sessies',
     description:
       'We bespreken je uitslagen, wat je hebt ervaren, wat er verandert en waar je tegenaan loopt en doorlopen de 4 fases van de darmtherapie. Op basis daarvan sturen we je plan steeds bij.',
