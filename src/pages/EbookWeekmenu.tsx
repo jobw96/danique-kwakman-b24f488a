@@ -2,7 +2,7 @@ import React from 'react';
 import { m } from 'framer-motion';
 import { Section } from '@/components/Section';
 import { FadeIn } from '@/components/Animations';
-import { ArrowRight, Sparkles, CalendarDays, Leaf, ShoppingBasket } from 'lucide-react';
+import { ArrowRight, Sparkles, CheckCircle2, CalendarDays, Leaf, ShoppingBasket } from 'lucide-react';
 import weekmenuCover from '@/assets/weekmenu-omslag.webp.asset.json';
 
 /** Gratis aanmelding loopt via een eigen Plug&Pay-checkout voor dit weekmenu. */
@@ -32,6 +32,14 @@ const FEATURES = [
   { icon: CalendarDays, title: 'Overzicht in je week', desc: '15 recepten voor ontbijt, lunch en diner.' },
   { icon: Leaf, title: 'Hormoonproof en darmvriendelijk', desc: 'De recepten zijn overwegend koemelk-, gluten- en suikervrij.' },
   { icon: ShoppingBasket, title: 'Boodschappen geregeld', desc: 'Inclusief complete boodschappenlijst.' },
+];
+
+const YOU_GET = [
+  '15 hormoonproof en darmvriendelijke recepten',
+  'Ontbijt, lunch en diner',
+  'Een complete boodschappenlijst',
+  'Recepten die zijn samengesteld met een stabiele energie gedurende de dag in gedachten',
+  'Meer structuur en minder keuzestress',
 ];
 
 const FOR_YOU = [
@@ -73,6 +81,28 @@ const EbookWeekmenu = () => {
               </FadeIn>
             </div>
           </div>
+
+          <FadeIn>
+            <div className="max-w-3xl mx-auto mb-20">
+              <p className="text-xs uppercase tracking-[0.2em] text-primary mb-4">Hormoon en darmproof weekmenu</p>
+              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6">Je hoeft niet meer elke dag na te denken over wat je eet!</h2>
+              <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
+                <p>Door alle informatie en losse recepten online zie je vaak niet meer wat nu écht bij jou past. Je slaat van alles op, maar het voelt niet als één geheel. En rond etenstijd sta je weer voor de koelkast: wat eten we vandaag?</p>
+                <p>Met dit weekmenu bouw je stap voor stap aan een stabiele basis voor je hormonen en darmen. Je ziet in één oogopslag wat je kunt eten, zodat je niet meer elke dag hoeft na te denken.</p>
+              </div>
+              <h3 className="font-serif text-2xl text-foreground mt-10 mb-5">Dit krijg je:</h3>
+              <ul className="space-y-3">
+                {YOU_GET.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-muted-foreground">
+                    <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-muted-foreground">De recepten zijn overwegend koemelk-, gluten- en suikervrij.</p>
+              <div className="mt-8"><CheckoutButton /></div>
+            </div>
+          </FadeIn>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
             {FEATURES.map((item, i) => (
