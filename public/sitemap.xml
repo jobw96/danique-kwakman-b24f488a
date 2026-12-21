@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://daniquekwakman.nl/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/behandelingen</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/bloedsuikertraject</loc>
@@ -42,23 +42,31 @@
   </url>
   <url>
     <loc>https://daniquekwakman.nl/contact</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/darmtraject</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://daniquekwakman.nl/e-book</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/e-book-boodschappenlijst</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/e-book-mealprep-snacks</loc>
     <lastmod>2026-09-25</lastmod>
   </url>
   <url>
+    <loc>https://daniquekwakman.nl/e-book-recepten-snacks</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
     <loc>https://daniquekwakman.nl/e-book-weekmenu</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/faq</loc>
@@ -185,15 +193,15 @@
   </url>
   <url>
     <loc>https://daniquekwakman.nl/labonderzoek</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/maatwerk</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/method</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/mommy-to-be</loc>
@@ -201,11 +209,11 @@
   </url>
   <url>
     <loc>https://daniquekwakman.nl/nieuwsbrief</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/over-mij</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/podcast</loc>
@@ -270,6 +278,6 @@
   </url>
   <url>
     <loc>https://daniquekwakman.nl/webshop/nourish-your-body</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>
