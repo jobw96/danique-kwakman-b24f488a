@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { m } from 'framer-motion';
-import { Check, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import { FadeIn, ParallaxImage } from '@/components/Animations';
 import { CustomButton } from '@/components/CustomButton';
 import { TrajectPrice } from '@/components/TrajectPrice';
@@ -573,9 +573,20 @@ const MommyToBe = () => {
                 </p>
                 <TrajectPrice pricing={trajectPrices['mommy-to-be']} />
                 <p className="mt-1 text-sm">5 maanden · 5 afspraken</p>
-                <CustomButton onClick={openModal} className="mt-8">
-                  Plan een gratis kennismaking
-                </CustomButton>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://daniquekwakman.plugandpay.com/checkout/11-mommy-to-be-traject"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-dark md:px-6"
+                  >
+                    Start hier direct!
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <CustomButton onClick={openModal}>
+                    Plan een gratis kennismaking
+                  </CustomButton>
+                </div>
               </div>
             </div>
           </FadeIn>

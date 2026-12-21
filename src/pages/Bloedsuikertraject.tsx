@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { m } from 'framer-motion';
-import { Check, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import { FadeIn, ParallaxImage } from '@/components/Animations';
 import { CustomButton } from '@/components/CustomButton';
 import { TrajectPrice } from '@/components/TrajectPrice';
@@ -531,9 +531,20 @@ const Bloedsuikertraject = () => {
                 <h2 className="text-3xl text-foreground md:text-4xl">Klaar om inzicht te krijgen in hoe jouw lichaam werkt?{"\u00a0"}</h2>
                 <p className="mt-5 text-sm leading-relaxed">Plan je gratis kennismakingsgesprek in</p>
                 <TrajectPrice pricing={trajectPrices.bloedsuikertraject} />
-                <CustomButton onClick={openModal} className="mt-8">
-                  Plan een gratis kennismaking
-                </CustomButton>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://daniquekwakman.plugandpay.com/checkout/11-bloedsuiker-traject?expires=1797897599&signature=82e4b98e48493287d6f36e6bb650943997991fe91c508b8109276c1028e23c24"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-dark md:px-6"
+                  >
+                    Start hier direct!
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <CustomButton onClick={openModal}>
+                    Plan een gratis kennismaking
+                  </CustomButton>
+                </div>
               </div>
             </div>
           </FadeIn>
