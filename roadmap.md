@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Vier trajectpagina’s: knop “Start hier direct!” bij het onderste prijsblok met eigen Plug&Pay-link; computer en telefoon gecontroleerd
-- [ ] Vaste Bloedsuiker-bestellink ontvangen: aangeleverde link verloopt op 22 december 2026 om 00:59 Nederlandse tijd
+- [x] Vaste Bloedsuiker-bestellink ontvangen, toegevoegd en in de website gecontroleerd
 
 - [x] Podcastblok op de homepage onder 'Laten we kennismaken': alleen het Spotify-spelscherm en de knop naar Spotify; titel, tekst en podcastpagina-knop weg; witte kaart onder de speler verwijderd; gecontroleerd op 1077px, 1280px en 390px
 - [x] Kaartenrijen (specialisaties, aanbod, blogs) geven een verticale veeg meteen door aan de pagina: de rij kan zelf niet meer op en neer scrollen; gecontroleerd op 390px en 1280px

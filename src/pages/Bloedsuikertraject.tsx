@@ -533,7 +533,7 @@ const Bloedsuikertraject = () => {
                 <TrajectPrice pricing={trajectPrices.bloedsuikertraject} />
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
-                    href="https://daniquekwakman.plugandpay.com/checkout/11-bloedsuiker-traject?expires=1797897599&signature=82e4b98e48493287d6f36e6bb650943997991fe91c508b8109276c1028e23c24"
+                    href="https://daniquekwakman.plugandpay.com/checkout/11-bloedsuiker-traject"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-dark md:px-6"
