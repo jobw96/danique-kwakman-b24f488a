@@ -217,9 +217,20 @@ const MommyToBe = () => {
                   Ik help je stap voor stap de juiste puzzelstukjes samenbrengen. Met aandacht voor je hormonen, darmen, voeding en leefstijl, van kinderwens tot zwangerschap en postpartum.
                 </p>
               </div>
-              <CustomButton onClick={openModal} className="mt-8">
-                Plan een gratis kennismaking
-              </CustomButton>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <CustomButton onClick={openModal}>
+                  Plan een gratis kennismaking
+                </CustomButton>
+                <a
+                  href="https://daniquekwakman.plugandpay.com/checkout/11-mommy-to-be-traject"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-dark md:px-6"
+                >
+                  Start hier direct!
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
             </FadeIn>
 
             <FadeIn immediate delay={0.15}>

@@ -313,9 +313,20 @@ const Darmtraject = () => {
                   {'Jouw avondritueel? Met buikpijn op de bank omdat je darmen weer van streek zijn. Let\'s change that!\n\nJe hebt je voeding aangepast, bepaalde producten weggelaten, supplementen geprobeerd en misschien zelfs verschillende diëten gevolgd. Toch blijf je last houden van een opgeblazen buik, buikpijn, een wisselende stoelgang, vermoeidheid of huidklachten die steeds terugkomen.\u00a0\n\nMet mijn 1:1 darmtraject kijken we niet alleen naar jouw klachten, maar gaan we op zoek naar de oorzaak.\n'}
                 </p>
               </div>
-              <CustomButton onClick={openModal} className="mt-8">
-                Plan een gratis kennismaking
-              </CustomButton>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <CustomButton onClick={openModal}>
+                  Plan een gratis kennismaking
+                </CustomButton>
+                <a
+                  href="https://daniquekwakman.plugandpay.com/checkout/11-darm-traject"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-dark md:px-6"
+                >
+                  Start hier direct!
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
             </FadeIn>
 
             <FadeIn immediate delay={0.15}>

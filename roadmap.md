@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Vier trajectpagina’s: bovenaan ook “Start hier direct!” naast de kennismakingsknop; juiste bestellinks en onderste knoppen gecontroleerd op telefoon en computer
+
 - [x] Vier trajectpagina’s: knop “Start hier direct!” bij het onderste prijsblok met eigen Plug&Pay-link; computer en telefoon gecontroleerd
 - [x] Vaste Bloedsuiker-bestellink ontvangen, toegevoegd en in de website gecontroleerd
 
