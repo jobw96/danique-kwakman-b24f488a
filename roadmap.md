@@ -129,3 +129,6 @@
 - [x] Nieuw HQ-ontwerp, Jaaroverzicht en Projecten met Daniques account gecontroleerd op computer en telefoon (menu in- en uitklappen, invoerbalk, project met foto en stappen, stap als taak, jaren wisselen); proefgegevens verwijderd.
 - [x] Danique HQ: vaste checklist "1:1 hormoontraject" (18 stappen, einddatum vult HQ zelf in: 3/5/6 maanden, aanpasbaar bij Instellingen, automatisch bij instappen, voortgang en volgende stap op klantkaart en in klantenoverzicht, stappen als taak in de planning, Aandacht bij te laat of nog inplannen); gecontroleerd met een proefklant.
 - [x] Danique HQ: vaste checklist ook voor Mommy (to be) traject en darmtraject, elk eigen lijst bij Instellingen; darmtraject met "Testen bestellen" en optioneel "Check of testen al zijn uitgevoerd".
+- [x] Danique HQ: alle eigen checkliststappen en afspraken ook als taak in Taken, niet alleen de drie met een datum
+- [x] Danique HQ: bij Taken een kopje Traject met per traject de lijst van wat er moet gebeuren
+- [x] Danique HQ startpagina: kopje Nieuw (max 5 nieuwe aanvragen/aankopen e.d.) op de plek van Afspraken; Afspraken boven Aandacht in dezelfde opmaak; Aandacht heet Prio

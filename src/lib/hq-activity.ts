@@ -19,6 +19,13 @@ export function isNewActivity(date: string | null, today: string) {
   const age = (Date.parse(today) - Date.parse(day)) / 86400000;
   return age >= 0 && age < 30;
 }
+/** The short "Nieuw" list on the HQ start page: at most five requests or purchases of the last thirty days, newest first. */
+export function homeNews(rows: PersonActivity[], today: string) {
+  return rows
+    .filter((row) => isNewActivity(row.date, today))
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id))
+    .slice(0, 5);
+}
 export function activityOfKind(rows: PersonActivity[], kind: PersonActivity["kind"]) {
   return rows.filter((row) => row.kind === kind).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
 }

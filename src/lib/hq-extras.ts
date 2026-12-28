@@ -379,7 +379,7 @@ export function composeMail(day: {
       `Goedemorgen Danique, dit staat er vandaag (${day.title}) voor je klaar.`,
       block("Taken", day.tasks, "Geen taken voor vandaag."),
       block("Afspraken", day.appointments, "Geen afspraken vandaag."),
-      block("Aandacht", day.attention, "Niets dat nu je aandacht vraagt."),
+      block("Prio", day.attention, "Geen prio op dit moment."),
       "Open Danique HQ: https://daniquekwakman.nl/admin",
     ].join("\n\n"),
   };

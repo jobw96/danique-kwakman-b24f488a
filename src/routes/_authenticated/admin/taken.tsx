@@ -15,13 +15,15 @@ import {
 import { Link } from "@/lib/router-compat";
 import { AddTask, TaskList } from "@/components/hq/Tasks";
 import { buttonClass } from "@/components/hq/Controls";
+import { TrajectLists, trajectRunsQuery, trajectTemplateQuery } from "@/components/hq/TrajectLists";
 
-const views = ["dag", "week", "klant"] as const;
+const views = ["dag", "week", "klant", "traject"] as const;
 type View = (typeof views)[number];
 const viewLabels: Record<View, string> = {
   dag: "Per dag",
   week: "Per week",
   klant: "Per klant",
+  traject: "Traject",
 };
 function read(search: { weergave?: string; datum?: string }) {
   return {
@@ -31,11 +33,11 @@ function read(search: { weergave?: string; datum?: string }) {
 }
 const tasks = (view: View, date: string) =>
   queryOptions({
-    queryKey: ["hq", "tasks", view, view === "klant" ? "" : date],
+    queryKey: ["hq", "tasks", view === "traject" ? "dag" : view, view === "klant" ? "" : date],
     queryFn: () =>
       listHQTasks({
         data:
-          view === "dag"
+          view === "dag" || view === "traject"
             ? { from: date, to: date }
             : view === "week"
               ? { from: mondayOf(date), to: addDays(mondayOf(date), 6) }
@@ -51,8 +53,17 @@ export const Route = createFileRoute("/_authenticated/admin/taken")({
     ...(typeof s["datum"] === "string" ? { datum: s["datum"] } : {}),
   }),
   loaderDeps: ({ search }) => read(search),
-  loader: ({ context, deps }) =>
-    context.queryClient.ensureQueryData(tasks(deps.view, deps.date)),
+  loader: async ({ context, deps }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(tasks(deps.view, deps.date)),
+      ...(deps.view === "traject"
+        ? [
+            context.queryClient.ensureQueryData(trajectTemplateQuery()),
+            context.queryClient.ensureQueryData(trajectRunsQuery()),
+          ]
+        : []),
+    ]);
+  },
   head: () => hqHead("Taken"),
   component: Tasks,
   errorComponent: () => (
@@ -110,7 +121,8 @@ function Tasks() {
           </Link>
         ))}
       </nav>
-      {view !== "klant" && (
+      {view === "traject" && <TrajectLists />}
+      {(view === "dag" || view === "week") && (
         <div className="flex flex-wrap items-center gap-3">
           <Link to={link(view, addDays(date, -step))} className={buttonClass}>
             Vorige

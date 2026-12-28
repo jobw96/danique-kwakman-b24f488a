@@ -196,3 +196,48 @@ export const getHQTrajectProgress = createServerFn({ method: "GET" })
       };
     });
   });
+
+/** Every running checklist with its client, grouped per trajectory on the Taken page. */
+export const listHQTrajectRuns = createServerFn({ method: "GET" })
+  .middleware([requireHQ])
+  .handler(async ({ context }) => {
+    type Row = {
+      id: string;
+      purchase_id: string;
+      position: number;
+      title: string;
+      kind: string;
+      due_date: string | null;
+      done: boolean;
+      optional: boolean;
+      hq_purchases: { client_id: string; offer: string; hq_clients: { name: string } };
+    };
+    const rows = await readAll<Row>(
+      (from, to) =>
+        context.supabase
+          .from("hq_traject_steps")
+          .select(
+            "id,purchase_id,position,title,kind,due_date,done,optional,hq_purchases!inner(client_id,offer,hq_clients!inner(name))",
+          )
+          .order("purchase_id")
+          .order("position")
+          .range(from, to),
+      "De trajecten konden niet worden geladen.",
+      20000,
+    );
+    const groups = new Map<string, Row[]>();
+    for (const row of rows) groups.set(row.purchase_id, [...(groups.get(row.purchase_id) ?? []), row]);
+    return [...groups.entries()].map(([purchase_id, steps]) => {
+      const progress = trajectProgress(steps);
+      const purchase = steps[0]?.hq_purchases;
+      return {
+        purchase_id,
+        client_id: purchase?.client_id ?? "",
+        client: purchase?.hq_clients.name ?? "",
+        offer: purchase?.offer ?? "",
+        done: progress.done,
+        total: progress.total,
+        next: progress.next ? { title: progress.next.title, due_date: progress.next.due_date } : null,
+      };
+    });
+  });
