@@ -604,15 +604,15 @@ export function VatQuarters({ data }: { data: Finance }) {
               </div>
               <dl className="grid grid-cols-3 gap-3">
                 <div>
-                  <dt className="text-xs">Omzet excl. btw</dt>
+                  <dt className="hq-label">Omzet excl. btw</dt>
                   <dd className="mt-1">{euro(q.excl)}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs">Btw</dt>
+                  <dt className="hq-label">Btw</dt>
                   <dd className="mt-1">{euro(q.vat)}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs">Incl. btw</dt>
+                  <dt className="hq-label">Incl. btw</dt>
                   <dd className="mt-1">{euro(q.incl)}</dd>
                 </div>
               </dl>

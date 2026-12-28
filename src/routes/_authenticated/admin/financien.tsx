@@ -103,9 +103,12 @@ function Finance() {
     <div className="space-y-7">
       <header className="flex flex-wrap justify-between gap-4 items-end">
         <div>
-          <p className="text-sm mb-2">Danique HQ</p>
+          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Financiën</h1>
-          <p className="mt-3 text-sm">
+          <p className="mt-3">
+            Wat er binnenkomt, wat je nog verwacht en wat je opzij zet.
+          </p>
+          <p className="mt-2 text-xs">
             {data.syncedAt
               ? `Laatst opgehaald uit Plug&Pay: ${moment(data.syncedAt)}`
               : "Nog niets opgehaald uit Plug&Pay."}
@@ -307,19 +310,19 @@ function Finance() {
                   </div>
                   <dl className="grid grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-2">
                     <div>
-                      <dt className="text-xs">Totaal</dt>
+                      <dt className="hq-label">Totaal</dt>
                       <dd>{euro(pick(c, "paid") + pick(c, "open"))}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs">Betaald</dt>
+                      <dt className="hq-label">Betaald</dt>
                       <dd>{euro(pick(c, "paid"))}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs">Openstaand</dt>
+                      <dt className="hq-label">Openstaand</dt>
                       <dd>{euro(pick(c, "open"))}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs">Termijn</dt>
+                      <dt className="hq-label">Termijn</dt>
                       <dd>
                         {c.terms_total
                           ? `${c.terms_paid} van ${c.terms_total}`
@@ -327,7 +330,7 @@ function Finance() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs">Volgende incasso</dt>
+                      <dt className="hq-label">Volgende incasso</dt>
                       <dd>{c.next_at ? formatDate(c.next_at) : "Geen"}</dd>
                     </div>
                   </dl>

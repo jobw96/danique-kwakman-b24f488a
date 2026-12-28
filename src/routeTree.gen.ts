@@ -46,9 +46,11 @@ import { Route as AuthenticatedAdminFinancienRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminInstagramRouteImport } from './routes/_authenticated/admin/instagram'
 import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin/instellingen'
 import { Route as AuthenticatedAdminInzichtenRouteImport } from './routes/_authenticated/admin/inzichten'
+import { Route as AuthenticatedAdminJaaroverzichtRouteImport } from './routes/_authenticated/admin/jaaroverzicht'
 import { Route as AuthenticatedAdminKennisbankRouteImport } from './routes/_authenticated/admin/kennisbank'
 import { Route as AuthenticatedAdminKlantenRouteImport } from './routes/_authenticated/admin/klanten'
 import { Route as AuthenticatedAdminLeadsRouteImport } from './routes/_authenticated/admin/leads'
+import { Route as AuthenticatedAdminProjectenRouteImport } from './routes/_authenticated/admin/projecten'
 import { Route as AuthenticatedAdminTakenRouteImport } from './routes/_authenticated/admin/taken'
 import { Route as AuthenticatedAdminWeekoverzichtRouteImport } from './routes/_authenticated/admin/weekoverzicht'
 import { Route as AuthenticatedAdminWeekplanningRouteImport } from './routes/_authenticated/admin/weekplanning'
@@ -257,6 +259,12 @@ const AuthenticatedAdminInzichtenRoute =
     path: '/inzichten',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminJaaroverzichtRoute =
+  AuthenticatedAdminJaaroverzichtRouteImport.update({
+    id: '/jaaroverzicht',
+    path: '/jaaroverzicht',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminKennisbankRoute =
   AuthenticatedAdminKennisbankRouteImport.update({
     id: '/kennisbank',
@@ -274,6 +282,12 @@ const AuthenticatedAdminLeadsRoute = AuthenticatedAdminLeadsRouteImport.update({
   path: '/leads',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminProjectenRoute =
+  AuthenticatedAdminProjectenRouteImport.update({
+    id: '/projecten',
+    path: '/projecten',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminTakenRoute = AuthenticatedAdminTakenRouteImport.update({
   id: '/taken',
   path: '/taken',
@@ -404,9 +418,11 @@ export interface FileRoutesByFullPath {
   '/admin/instagram': typeof AuthenticatedAdminInstagramRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/admin/inzichten': typeof AuthenticatedAdminInzichtenRoute
+  '/admin/jaaroverzicht': typeof AuthenticatedAdminJaaroverzichtRoute
   '/admin/kennisbank': typeof AuthenticatedAdminKennisbankRoute
   '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/admin/leads': typeof AuthenticatedAdminLeadsRoute
+  '/admin/projecten': typeof AuthenticatedAdminProjectenRoute
   '/admin/taken': typeof AuthenticatedAdminTakenRoute
   '/admin/weekoverzicht': typeof AuthenticatedAdminWeekoverzichtRoute
   '/admin/weekplanning': typeof AuthenticatedAdminWeekplanningRoute
@@ -460,9 +476,11 @@ export interface FileRoutesByTo {
   '/admin/instagram': typeof AuthenticatedAdminInstagramRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/admin/inzichten': typeof AuthenticatedAdminInzichtenRoute
+  '/admin/jaaroverzicht': typeof AuthenticatedAdminJaaroverzichtRoute
   '/admin/kennisbank': typeof AuthenticatedAdminKennisbankRoute
   '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/admin/leads': typeof AuthenticatedAdminLeadsRoute
+  '/admin/projecten': typeof AuthenticatedAdminProjectenRoute
   '/admin/taken': typeof AuthenticatedAdminTakenRoute
   '/admin/weekoverzicht': typeof AuthenticatedAdminWeekoverzichtRoute
   '/admin/weekplanning': typeof AuthenticatedAdminWeekplanningRoute
@@ -520,9 +538,11 @@ export interface FileRoutesById {
   '/_authenticated/admin/instagram': typeof AuthenticatedAdminInstagramRoute
   '/_authenticated/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/_authenticated/admin/inzichten': typeof AuthenticatedAdminInzichtenRoute
+  '/_authenticated/admin/jaaroverzicht': typeof AuthenticatedAdminJaaroverzichtRoute
   '/_authenticated/admin/kennisbank': typeof AuthenticatedAdminKennisbankRoute
   '/_authenticated/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/_authenticated/admin/leads': typeof AuthenticatedAdminLeadsRoute
+  '/_authenticated/admin/projecten': typeof AuthenticatedAdminProjectenRoute
   '/_authenticated/admin/taken': typeof AuthenticatedAdminTakenRoute
   '/_authenticated/admin/weekoverzicht': typeof AuthenticatedAdminWeekoverzichtRoute
   '/_authenticated/admin/weekplanning': typeof AuthenticatedAdminWeekplanningRoute
@@ -579,9 +599,11 @@ export interface FileRouteTypes {
     | '/admin/instagram'
     | '/admin/instellingen'
     | '/admin/inzichten'
+    | '/admin/jaaroverzicht'
     | '/admin/kennisbank'
     | '/admin/klanten'
     | '/admin/leads'
+    | '/admin/projecten'
     | '/admin/taken'
     | '/admin/weekoverzicht'
     | '/admin/weekplanning'
@@ -635,9 +657,11 @@ export interface FileRouteTypes {
     | '/admin/instagram'
     | '/admin/instellingen'
     | '/admin/inzichten'
+    | '/admin/jaaroverzicht'
     | '/admin/kennisbank'
     | '/admin/klanten'
     | '/admin/leads'
+    | '/admin/projecten'
     | '/admin/taken'
     | '/admin/weekoverzicht'
     | '/admin/weekplanning'
@@ -694,9 +718,11 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/instagram'
     | '/_authenticated/admin/instellingen'
     | '/_authenticated/admin/inzichten'
+    | '/_authenticated/admin/jaaroverzicht'
     | '/_authenticated/admin/kennisbank'
     | '/_authenticated/admin/klanten'
     | '/_authenticated/admin/leads'
+    | '/_authenticated/admin/projecten'
     | '/_authenticated/admin/taken'
     | '/_authenticated/admin/weekoverzicht'
     | '/_authenticated/admin/weekplanning'
@@ -991,6 +1017,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminInzichtenRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/jaaroverzicht': {
+      id: '/_authenticated/admin/jaaroverzicht'
+      path: '/jaaroverzicht'
+      fullPath: '/admin/jaaroverzicht'
+      preLoaderRoute: typeof AuthenticatedAdminJaaroverzichtRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/kennisbank': {
       id: '/_authenticated/admin/kennisbank'
       path: '/kennisbank'
@@ -1010,6 +1043,13 @@ declare module '@tanstack/react-router' {
       path: '/leads'
       fullPath: '/admin/leads'
       preLoaderRoute: typeof AuthenticatedAdminLeadsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/projecten': {
+      id: '/_authenticated/admin/projecten'
+      path: '/projecten'
+      fullPath: '/admin/projecten'
+      preLoaderRoute: typeof AuthenticatedAdminProjectenRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/taken': {
@@ -1139,9 +1179,11 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminInstagramRoute: typeof AuthenticatedAdminInstagramRoute
   AuthenticatedAdminInstellingenRoute: typeof AuthenticatedAdminInstellingenRoute
   AuthenticatedAdminInzichtenRoute: typeof AuthenticatedAdminInzichtenRoute
+  AuthenticatedAdminJaaroverzichtRoute: typeof AuthenticatedAdminJaaroverzichtRoute
   AuthenticatedAdminKennisbankRoute: typeof AuthenticatedAdminKennisbankRoute
   AuthenticatedAdminKlantenRoute: typeof AuthenticatedAdminKlantenRoute
   AuthenticatedAdminLeadsRoute: typeof AuthenticatedAdminLeadsRoute
+  AuthenticatedAdminProjectenRoute: typeof AuthenticatedAdminProjectenRoute
   AuthenticatedAdminTakenRoute: typeof AuthenticatedAdminTakenRoute
   AuthenticatedAdminWeekoverzichtRoute: typeof AuthenticatedAdminWeekoverzichtRoute
   AuthenticatedAdminWeekplanningRoute: typeof AuthenticatedAdminWeekplanningRoute
@@ -1157,9 +1199,11 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminInstagramRoute: AuthenticatedAdminInstagramRoute,
   AuthenticatedAdminInstellingenRoute: AuthenticatedAdminInstellingenRoute,
   AuthenticatedAdminInzichtenRoute: AuthenticatedAdminInzichtenRoute,
+  AuthenticatedAdminJaaroverzichtRoute: AuthenticatedAdminJaaroverzichtRoute,
   AuthenticatedAdminKennisbankRoute: AuthenticatedAdminKennisbankRoute,
   AuthenticatedAdminKlantenRoute: AuthenticatedAdminKlantenRoute,
   AuthenticatedAdminLeadsRoute: AuthenticatedAdminLeadsRoute,
+  AuthenticatedAdminProjectenRoute: AuthenticatedAdminProjectenRoute,
   AuthenticatedAdminTakenRoute: AuthenticatedAdminTakenRoute,
   AuthenticatedAdminWeekoverzichtRoute: AuthenticatedAdminWeekoverzichtRoute,
   AuthenticatedAdminWeekplanningRoute: AuthenticatedAdminWeekplanningRoute,

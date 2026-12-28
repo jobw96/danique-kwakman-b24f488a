@@ -22,6 +22,7 @@
   --color-secondary-foreground: hsl(var(--secondary-foreground));
   --color-secondary-dark: hsl(var(--secondary-dark));
   --color-olive: hsl(var(--olive));
+  --color-sunflower: hsl(var(--sunflower));
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-accent: hsl(var(--accent));
@@ -132,6 +133,7 @@ body {
        gebruiken het blauw van de site als accent: --primary-deep voor kleine tekst
        (4,79:1 op creme) en --primary-dark voor de volle band met witte tekst. */
     --olive: 53 41% 64%; /* #C9C07D */
+    --sunflower: 49 89% 52%; /* #F1CA19 */
 
     
     --muted: 42 56% 97%;
@@ -864,4 +866,15 @@ div[class*="_form_"]:not(.newsletter-form-wrapper *):not(._form_27):not(.contact
 .newsletter-form-wrapper ._form-wrapper,
 .newsletter-form-wrapper ._form-inner {
   background: transparent !important;
+}
+
+/* Danique HQ: a calm planner. A faint dot grid on Soft White; cards stay plain white. */
+.hq-canvas {
+  background-image: radial-gradient(hsl(var(--border) / 0.55) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.hq-label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }

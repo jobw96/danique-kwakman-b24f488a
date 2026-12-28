@@ -40,7 +40,7 @@ function Today() {
     <div className="space-y-8">
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div>
-          <p className="text-sm mb-2">{formatDay(day.today)}</p>
+          <p className="hq-label mb-2">{formatDay(day.today)}</p>
           <h1 className="font-serif text-4xl mb-3">
             Goed dat je er bent, Danique
           </h1>

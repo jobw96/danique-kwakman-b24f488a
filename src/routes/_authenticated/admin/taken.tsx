@@ -90,7 +90,7 @@ function Tasks() {
     <div className="space-y-7">
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div>
-          <p className="text-sm mb-2">Danique HQ</p>
+          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Taken</h1>
           <p className="mt-3">
             Wat je vandaag en deze week doet. Afgeronde taken staan onderaan.

@@ -191,7 +191,7 @@ function Knowledge() {
     <div className="space-y-7">
       <header className="flex flex-wrap justify-between gap-4 items-end">
         <div>
-          <p className="text-sm mb-2">Danique HQ</p>
+          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Kennisbank</h1>
           <p className="mt-3">
             Je standaardteksten, veelgestelde vragen, aanbod en snelle links

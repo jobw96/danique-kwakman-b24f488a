@@ -138,7 +138,7 @@ function Leads() {
     <div className="space-y-7">
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div>
-          <p className="text-sm mb-2">Danique HQ</p>
+          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Leads</h1>
           <p className="mt-3">
             Aanvragen van je gratis downloads en leads uit Instagram.

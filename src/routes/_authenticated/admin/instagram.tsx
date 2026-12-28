@@ -89,9 +89,12 @@ function Instagram() {
     <div className="space-y-7">
       <header className="flex flex-wrap justify-between gap-4 items-end">
         <div>
-          <p className="text-sm mb-2">Danique HQ</p>
+          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Instagram</h1>
-          <p className="mt-3 text-sm">
+          <p className="mt-3">
+            Je volgers, bereik en posts per week, op weg naar je doel.
+          </p>
+          <p className="mt-2 text-xs">
             {data.state.synced_at
               ? `Laatst opgehaald${data.state.username ? ` van @${data.state.username}` : ""}: ${moment(data.state.synced_at)}`
               : "Nog niets opgehaald uit Instagram."}
@@ -130,7 +133,7 @@ function Instagram() {
       )}
       <div className="grid sm:grid-cols-2 gap-4">
         <section className="rounded-md border border-border bg-card p-5">
-          <h2 className="text-sm">Volgers</h2>
+          <h2 className="hq-label">Volgers</h2>
           <p className="font-serif text-4xl mt-3">
             {count(data.state.followers)}
           </p>
@@ -141,7 +144,7 @@ function Instagram() {
           </p>
         </section>
         <section className="rounded-md border border-border bg-card p-5 space-y-3">
-          <h2 className="text-sm">
+          <h2 className="hq-label">
             Doel: {data.state.goal.toLocaleString("nl-NL")} volgers
           </h2>
           <div

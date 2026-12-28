@@ -125,7 +125,7 @@ function Insights() {
   return (
     <div className="space-y-7">
       <header>
-        <p className="text-sm mb-2">Danique HQ</p>
+        <p className="hq-label mb-2">Danique HQ</p>
         <h1 className="font-serif text-4xl">Inzichten</h1>
         <p className="mt-3">
           Hoe leads klant worden, hoeveel plek je hebt en welke onderzoeken

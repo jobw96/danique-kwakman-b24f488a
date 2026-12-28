@@ -108,7 +108,11 @@ function Settings() {
   }
   return (
     <div className="space-y-7">
-      <h1 className="font-serif text-4xl">Instellingen</h1>
+      <header>
+        <p className="hq-label mb-2">Danique HQ</p>
+        <h1 className="font-serif text-4xl">Instellingen</h1>
+        <p className="mt-3">Je account, je checklists en je ochtendmail.</p>
+      </header>
       <section className="rounded-md border border-border bg-card p-6">
         <h2 className="font-serif text-2xl mb-3">Je privéaccount</h2>
         <p className="text-sm">

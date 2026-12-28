@@ -84,7 +84,7 @@ function Workdays() {
   return (
     <div className="space-y-7">
       <header>
-        <p className="text-sm mb-2">Danique HQ</p>
+        <p className="hq-label mb-2">Danique HQ</p>
         <h1 className="font-serif text-4xl">Werkdagen</h1>
         <p className="mt-3">
           Vul per dag in hoeveel uur je hebt gewerkt. HQ telt ze op per week en
@@ -151,7 +151,7 @@ function Workdays() {
       {message && <Message>{message}</Message>}
       <div className="grid sm:grid-cols-2 gap-4">
         <section className="rounded-md border border-border bg-card p-5">
-          <h2 className="text-sm">
+          <h2 className="hq-label">
             {current ? `Deze week (week ${current.week})` : "Deze week"}
           </h2>
           <p className="font-serif text-4xl mt-3">
@@ -159,7 +159,7 @@ function Workdays() {
           </p>
         </section>
         <section className="rounded-md border border-border bg-card p-5">
-          <h2 className="text-sm">Totaal {monthName(data.month)}</h2>
+          <h2 className="hq-label">Totaal {monthName(data.month)}</h2>
           <p className="font-serif text-4xl mt-3">{hoursText(data.totals.month)}</p>
           <p className="text-sm mt-2">
             {data.totals.days} {data.totals.days === 1 ? "werkdag" : "werkdagen"}

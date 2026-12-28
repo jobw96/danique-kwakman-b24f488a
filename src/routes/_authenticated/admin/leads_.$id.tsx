@@ -149,7 +149,7 @@ function Detail() {
             ] as const
           ).map(([label, value]) => (
             <div key={label}>
-              <dt className="text-xs">{label}</dt>
+              <dt className="hq-label">{label}</dt>
               <dd className="break-words">{value}</dd>
             </div>
           ))}

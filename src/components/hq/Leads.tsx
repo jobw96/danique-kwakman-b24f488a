@@ -48,12 +48,16 @@ const empty: LeadValues = {
 };
 export function LeadForm({
   lead,
+  initialName,
   onSaved,
 }: {
   lead?: LeadValues & { id: string };
+  initialName?: string;
   onSaved?: () => void;
 }) {
-  const [values, setValues] = useState<LeadValues>(lead ?? empty);
+  const [values, setValues] = useState<LeadValues>(
+    lead ?? { ...empty, name: initialName ?? "" },
+  );
   const [error, setError] = useState("");
   const cache = useQueryClient();
   const navigate = useNavigate();

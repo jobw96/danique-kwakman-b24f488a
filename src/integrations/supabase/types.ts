@@ -874,6 +874,92 @@ export type Database = {
           },
         ]
       }
+      hq_project_steps: {
+        Row: {
+          created_at: string
+          done: boolean
+          due_date: string | null
+          id: string
+          position: number
+          project_id: string
+          task_id: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          done?: boolean
+          due_date?: string | null
+          id?: string
+          position?: number
+          project_id: string
+          task_id?: string | null
+          title: string
+        }
+        Update: {
+          created_at?: string
+          done?: boolean
+          due_date?: string | null
+          id?: string
+          position?: number
+          project_id?: string
+          task_id?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_project_steps_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "hq_projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "hq_project_steps_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: true
+            referencedRelation: "hq_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hq_projects: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          id: string
+          key_date: string | null
+          photo_path: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          description?: string
+          id?: string
+          key_date?: string | null
+          photo_path?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          id?: string
+          key_date?: string | null
+          photo_path?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       hq_purchases: {
         Row: {
           client_id: string
@@ -1184,6 +1270,28 @@ export type Database = {
           start_time?: string | null
           updated_at?: string
           weekday?: number
+        }
+        Relationships: []
+      }
+      hq_year_dates: {
+        Row: {
+          created_at: string
+          day: string
+          id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day: string
+          id?: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          id?: string
+          title?: string
         }
         Relationships: []
       }

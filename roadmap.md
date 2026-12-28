@@ -113,10 +113,11 @@
 - [x] Danique HQ fase 6.8: reviews per klant (gevraagd op, ontvangen) met signaal na afgerond traject.
 - [x] Danique HQ fase 6.9: /admin installeerbaar op het beginscherm met grote knoppen voor nieuwe lead en nieuwe taak; login verplicht, geen klantgegevens offline.
 
-- [ ] Danique HQ ontwerp: rustige, luchtige planner voor heel /admin (Soft White met subtiel stippenpatroon, witte kaarten met dunne Sand-randen, kleine labels in hoofdletters, één uitlegregel onder elke paginakop); functies blijven gelijk.
-- [ ] Danique HQ ontwerp: inklapbaar menu links met groepen PLANNEN, KLANTEN, BEDRIJF en onderaan Instellingen; actieve pagina met Water-rand of -balkje.
-- [ ] Danique HQ ontwerp: snelle invoerbalk "Nieuwe taak of lead" bovenaan elke pagina.
-- [ ] Danique HQ: Jaaroverzicht met 12 maandkaarten (startende en eindigende trajecten, verwachte inkomsten, lanceringen, belangrijke data), schakelen tussen jaren.
-- [ ] Danique HQ: Projecten als kaarten (foto, categorie, status, voortgangsbalk, "x van y stappen", volgende stap afvinken); stappen met een datum komen ook bij Taken.
+- [x] Danique HQ ontwerp: rustige, luchtige planner voor heel /admin (Soft White met subtiel stippenpatroon, witte kaarten met dunne Sand-randen, kleine labels in hoofdletters, één uitlegregel onder elke paginakop); functies blijven gelijk.
+- [x] Danique HQ ontwerp: inklapbaar menu links met groepen PLANNEN, KLANTEN, BEDRIJF en onderaan Instellingen; actieve pagina met Water-rand of -balkje.
+- [x] Danique HQ ontwerp: snelle invoerbalk "Nieuwe taak of lead" bovenaan elke pagina.
+- [x] Danique HQ: Jaaroverzicht met 12 maandkaarten (startende en eindigende trajecten, verwachte inkomsten, lanceringen, belangrijke data), schakelen tussen jaren.
+- [x] Danique HQ: Projecten als kaarten (foto, categorie, status, voortgangsbalk, "x van y stappen", volgende stap afvinken); stappen met een datum komen ook bij Taken.
 - [x] Danique HQ fase 6 gecontroleerd met Daniques account en een tijdelijke proefklant op computer en telefoon (proefklant verwijderd); opvolgtaken zonder dubbelingen getest in een teruggedraaide proefdraai; één proefmail verstuurd.
 - [ ] Danique HQ fase 6: ochtendmail en automatische opvolgtaken draaien pas na publiceren (elk uur een controle); Danique vult capaciteit, percentage inkomstenbelasting en stortingen per potje zelf in.
+- [x] Nieuw HQ-ontwerp, Jaaroverzicht en Projecten met Daniques account gecontroleerd op computer en telefoon (menu in- en uitklappen, invoerbalk, project met foto en stappen, stap als taak, jaren wisselen); proefgegevens verwijderd.
