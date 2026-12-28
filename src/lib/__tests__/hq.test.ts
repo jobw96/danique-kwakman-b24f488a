@@ -43,6 +43,12 @@ describe("Danique HQ bedrijfsregels", () => {
     expect(collaborationRows([first, second], "").map((p) => p.id)).toEqual(["b", "a"]);
     expect(collaborationRows([first, second], "voorbeeld", "Darmtraject").map((p) => p.id)).toEqual(["b"]);
   });
+  it("zet samenwerkingen van nieuwst naar oud, ongeacht de naam", () => {
+    const older = { ...purchase, id: "c", start_date: "2026-01-05", hq_clients: { name: "Zoya", status: "Actief" } };
+    const newer = { ...purchase, id: "d", start_date: "2027-06-01", hq_clients: { name: "Aap", status: "Actief" } };
+    const undated = { ...purchase, id: "e", start_date: null, hq_clients: { name: "Mim", status: "Actief" } };
+    expect(collaborationRows([older, undated, newer], "").map((p) => p.id)).toEqual(["d", "c", "e"]);
+  });
   it("neemt nieuwe klanten mee in actieve klanten en toont iedereen bij alle klanten", () => {
     expect(clientViewStatuses("Actieve klanten")).toEqual(["Nieuw", "Actief"]);
     expect(clientViewStatuses("Alle klanten")).toEqual([]);

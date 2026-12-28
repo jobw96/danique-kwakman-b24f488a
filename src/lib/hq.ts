@@ -432,8 +432,8 @@ export function collaborationRows(purchases: HQPurchaseRow[], q: string, offer?:
   return purchases
     .filter((p) => p.hq_clients.name.toLocaleLowerCase("nl").includes(name))
     .filter((p) => !offer || p.offer === offer)
-    .sort((a, b) => a.hq_clients.name.localeCompare(b.hq_clients.name, "nl") ||
-      (b.start_date ?? "").localeCompare(a.start_date ?? "") || a.id.localeCompare(b.id));
+  .sort((a, b) => (b.start_date ?? "").localeCompare(a.start_date ?? "") ||
+    a.hq_clients.name.localeCompare(b.hq_clients.name, "nl") || a.id.localeCompare(b.id));
 }
 export type Attention = {
   key: string;
