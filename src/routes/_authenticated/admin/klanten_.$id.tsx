@@ -17,6 +17,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import type { Database } from "@/integrations/supabase/types";
+import { ClientPayments } from "@/components/hq/Finance";
 const details = (id: string) =>
   queryOptions({
     queryKey: ["hq", "client", id],
@@ -188,6 +189,7 @@ function Detail() {
           </p>
         )}
       </section>
+      <ClientPayments id={id} />
       <section className="border border-border bg-card rounded-md p-5">
         <div className="flex flex-wrap justify-between gap-3 items-center mb-3">
           <h2 className="font-serif text-2xl">Taken</h2>

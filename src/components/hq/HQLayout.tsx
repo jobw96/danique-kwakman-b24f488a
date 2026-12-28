@@ -5,6 +5,7 @@ import {
   CalendarRange,
   ClipboardList,
   ListChecks,
+  Wallet,
   Users,
   Settings,
   LogOut,
@@ -57,6 +58,7 @@ export function HQLayout() {
             },
             { to: "/admin/klanten", label: "Klanten", icon: Users },
             { to: "/admin/taken", label: "Taken", icon: ListChecks },
+            { to: "/admin/financien", label: "Financiën", icon: Wallet },
             {
               to: "/admin/instellingen",
               label: "Instellingen",
@@ -76,7 +78,6 @@ export function HQLayout() {
             <p className="text-xs mb-3">Volgende fases</p>
             {[
               "Leads",
-              "Financiën",
               "Instagram",
               "Werkdagen",
               "Kennisbank",

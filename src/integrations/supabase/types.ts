@@ -85,6 +85,31 @@ export type Database = {
         }
         Relationships: []
       }
+      hq_fixed_costs: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          name: string
+          period: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          name: string
+          period: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          name?: string
+          period?: string
+        }
+        Relationships: []
+      }
       hq_history: {
         Row: {
           action: string
@@ -130,6 +155,276 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      hq_pots: {
+        Row: {
+          balance: number
+          id: string
+          name: string
+          position: number
+          target: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance?: number
+          id?: string
+          name: string
+          position?: number
+          target?: number
+          updated_at?: string
+        }
+        Update: {
+          balance?: number
+          id?: string
+          name?: string
+          position?: number
+          target?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      hq_pp_events: {
+        Row: {
+          id: string
+          processed_at: string | null
+          received_at: string
+          rule_id: number
+          sent_at: string
+          trigger_type: string
+          triggerable_id: number
+          triggerable_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          processed_at?: string | null
+          received_at?: string
+          rule_id?: number
+          sent_at?: string
+          trigger_type: string
+          triggerable_id: number
+          triggerable_type: string
+        }
+        Update: {
+          id?: string
+          processed_at?: string | null
+          received_at?: string
+          rule_id?: number
+          sent_at?: string
+          trigger_type?: string
+          triggerable_id?: number
+          triggerable_type?: string
+        }
+        Relationships: []
+      }
+      hq_pp_orders: {
+        Row: {
+          amount_excl: number
+          amount_incl: number
+          client_id: string | null
+          email: string
+          invoice_number: string | null
+          is_first: boolean
+          mode: string
+          name: string
+          order_id: number
+          ordered_at: string
+          paid_at: string | null
+          product_ids: number[]
+          purchase_id: string | null
+          status: string
+          subscription_id: number | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_excl?: number
+          amount_incl?: number
+          client_id?: string | null
+          email?: string
+          invoice_number?: string | null
+          is_first?: boolean
+          mode?: string
+          name?: string
+          order_id: number
+          ordered_at: string
+          paid_at?: string | null
+          product_ids?: number[]
+          purchase_id?: string | null
+          status: string
+          subscription_id?: number | null
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          amount_excl?: number
+          amount_incl?: number
+          client_id?: string | null
+          email?: string
+          invoice_number?: string | null
+          is_first?: boolean
+          mode?: string
+          name?: string
+          order_id?: number
+          ordered_at?: string
+          paid_at?: string | null
+          product_ids?: number[]
+          purchase_id?: string | null
+          status?: string
+          subscription_id?: number | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_pp_orders_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "hq_clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "hq_pp_orders_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: false
+            referencedRelation: "hq_purchases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hq_pp_products: {
+        Row: {
+          confirmed: boolean
+          offer: string | null
+          pp_type: string
+          product_id: number
+          sessions: number
+          terms: number
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          confirmed?: boolean
+          offer?: string | null
+          pp_type?: string
+          product_id: number
+          sessions?: number
+          terms?: number
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          confirmed?: boolean
+          offer?: string | null
+          pp_type?: string
+          product_id?: number
+          sessions?: number
+          terms?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      hq_pp_state: {
+        Row: {
+          orders: number
+          products: number
+          singleton: boolean
+          subscriptions: number
+          synced_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          orders?: number
+          products?: number
+          singleton?: boolean
+          subscriptions?: number
+          synced_at?: string | null
+        }
+        Update: {
+          orders?: number
+          products?: number
+          singleton?: boolean
+          subscriptions?: number
+          synced_at?: string | null
+        }
+        Relationships: []
+      }
+      hq_pp_subscriptions: {
+        Row: {
+          amount_excl: number
+          amount_incl: number
+          client_id: string | null
+          email: string
+          label: string
+          latest_status: string | null
+          mode: string
+          name: string
+          next_at: string | null
+          product_id: number | null
+          purchase_id: string | null
+          subscription_id: number
+          terms_paid: number
+          terms_total: number | null
+          upcoming: string[]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_excl?: number
+          amount_incl?: number
+          client_id?: string | null
+          email?: string
+          label?: string
+          latest_status?: string | null
+          mode?: string
+          name?: string
+          next_at?: string | null
+          product_id?: number | null
+          purchase_id?: string | null
+          subscription_id: number
+          terms_paid?: number
+          terms_total?: number | null
+          upcoming?: string[]
+          updated_at?: string
+        }
+        Update: {
+          amount_excl?: number
+          amount_incl?: number
+          client_id?: string | null
+          email?: string
+          label?: string
+          latest_status?: string | null
+          mode?: string
+          name?: string
+          next_at?: string | null
+          product_id?: number | null
+          purchase_id?: string | null
+          subscription_id?: number
+          terms_paid?: number
+          terms_total?: number | null
+          upcoming?: string[]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_pp_subscriptions_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "hq_clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "hq_pp_subscriptions_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: false
+            referencedRelation: "hq_purchases"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       hq_purchases: {
         Row: {
@@ -331,6 +626,7 @@ export type Database = {
         Args: { _source: string; _week_start: string }
         Returns: Json
       }
+      hq_pp_link: { Args: Record<PropertyKey, never>; Returns: Json }
       hq_save_week_review: {
         Args: { _source: string; _week_start: string }
         Returns: Json

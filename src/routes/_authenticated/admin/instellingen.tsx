@@ -205,8 +205,8 @@ function Settings() {
         <h2 className="font-serif text-2xl mb-3">Gegevens en koppelingen</h2>
         <p>
           Alleen zakelijke gegevens horen in HQ. Gezondheidsgegevens blijven in
-          MijnDiAd. Plug&Pay en MailBlue worden pas gekoppeld in de afgesproken
-          latere fases.
+          MijnDiAd. Plug&Pay is gekoppeld bij Financiën en wordt alleen
+          gelezen. MailBlue volgt in een latere fase.
         </p>
       </section>
     </div>

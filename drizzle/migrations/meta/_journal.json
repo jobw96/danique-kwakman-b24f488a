@@ -36,6 +36,20 @@
       "when": 1798478167324,
       "tag": "0004_danique_hq_phase_two",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798479387217,
+      "tag": "0005_danique_hq_phase_three",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798479823877,
+      "tag": "0006_hq_pp_link_fix",
+      "breakpoints": true
     }
   ]
 }

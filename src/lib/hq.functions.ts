@@ -1,9 +1,8 @@
-import { createMiddleware, createServerFn } from "@tanstack/react-start";
-import { setResponseHeader } from "@tanstack/react-start/server";
+import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireHQ, readAll } from "./hq-access";
 import {
   clientSchema,
   purchaseSchema,
@@ -29,38 +28,8 @@ const taskColumns =
   "id,title,client_id,purchase_id,planned_date,deadline,estimate,status,marker,optional,from_checklist,completed_at,hq_clients(name)";
 const purchaseColumns =
   "id,client_id,offer,start_date,end_date,next_appointment,payment_status,completed_sessions,total_sessions,hq_clients!inner(name,status)";
-/** Reads every matching row in pages, because one response can be capped. */
-async function readAll<T>(
-  read: (
-    from: number,
-    to: number,
-  ) => PromiseLike<{ data: unknown; error: unknown }>,
-  message: string,
-  max = 3000,
-): Promise<T[]> {
-  const rows: T[] = [];
-  while (rows.length < max) {
-    const result = await read(rows.length, Math.min(rows.length + 499, max - 1));
-    if (result.error) throw new Error(message);
-    const batch = (result.data ?? []) as T[];
-    if (!batch.length) break;
-    rows.push(...batch);
-  }
-  return rows;
-}
 const day = z.string().refine(isDate);
 
-const requireHQ = createMiddleware({ type: "function" })
-  .middleware([requireSupabaseAuth])
-  .server(async ({ context, next }) => {
-    setResponseHeader("Cache-Control", "private, no-store");
-    const { data, error } = await context.supabase.rpc("hq_has_access");
-    if (error || !data)
-      throw new Error(
-        "Geen toegang tot Danique HQ. Controleer je account en tweestapsverificatie.",
-      );
-    return next();
-  });
 export const getHQSummary = createServerFn({ method: "GET" })
   .middleware([requireHQ])
   .handler(async ({ context }) => {
@@ -388,6 +357,16 @@ export const getHQToday = createServerFn({ method: "GET" })
       ),
       allPurchases(context.supabase),
     ]);
+    // Failed Plug&Pay payments that belong to no purchase in HQ yet.
+    const failed = await context.supabase
+      .from("hq_pp_orders")
+      .select("order_id,name,email,title,client_id")
+      .eq("mode", "live")
+      .eq("status", "Mislukt")
+      .is("purchase_id", null)
+      .order("ordered_at", { ascending: false })
+      .limit(50);
+    if (failed.error) throw new Error("De betalingen konden niet worden geladen.");
     const start = amsterdamStart(today);
     const end = amsterdamStart(addDays(today, 1));
     return {
@@ -403,7 +382,15 @@ export const getHQToday = createServerFn({ method: "GET" })
         .sort((a, b) =>
           (a.next_appointment ?? "").localeCompare(b.next_appointment ?? ""),
         ),
-      attention: attentionItems(purchases, overdue, today, now),
+      attention: [
+        ...(failed.data ?? []).map((o) => ({
+          key: `pp-${o.order_id}`,
+          label: "Betaling mislukt",
+          detail: `${o.name || o.email} · ${o.title || "Plug&Pay"}`,
+          client_id: o.client_id,
+        })),
+        ...attentionItems(purchases, overdue, today, now),
+      ],
     };
   });
 export const getHQWeek = createServerFn({ method: "GET" })

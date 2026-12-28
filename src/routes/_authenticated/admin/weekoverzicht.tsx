@@ -10,6 +10,7 @@ import { useState } from "react";
 import { listHQReviews, saveHQReview } from "@/lib/hq.functions";
 import { addDays, formatDate, hqHead, isoWeek } from "@/lib/hq";
 import { buttonClass, Message } from "@/components/hq/Controls";
+import { euro } from "@/lib/hq-finance";
 
 const reviews = () =>
   queryOptions({
@@ -34,6 +35,8 @@ const groups: { title: string; rows: [string, string][] }[] = [
       ["betaling_openstaand", "Openstaand"],
       ["betaling_deels", "Deels betaald"],
       ["betaling_mislukt", "Mislukt"],
+      ["ontvangen_incl", "Ontvangen deze week"],
+      ["verwacht_incl", "Verwacht volgende week"],
     ],
   },
   {
@@ -132,7 +135,13 @@ function Reviews() {
                   {g.rows.map(([key, label]) => (
                     <div key={key} className="flex justify-between gap-3">
                       <dt>{label}</dt>
-                      <dd>{r.summary[key] ?? 0}</dd>
+                      <dd>
+                        {key.endsWith("_incl")
+                          ? r.summary[key] === undefined
+                            ? "–"
+                            : euro(Number(r.summary[key]))
+                          : (r.summary[key] ?? 0)}
+                      </dd>
                     </div>
                   ))}
                 </dl>

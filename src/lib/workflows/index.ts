@@ -1,10 +1,12 @@
 import {
+  daily,
   defineSchedule,
   registerWorkflows,
   weekly,
 } from "@lovable.dev/workflows-sdk";
 import { hqWeekPlanning } from "./hq-week-planning";
 import { hqWeekReview } from "./hq-week-review";
+import { hqPlugPaySync } from "./hq-plugpay-sync";
 
 const sundayEvening = defineSchedule({
   id: "hq-week-planning-sunday-evening",
@@ -23,7 +25,16 @@ const mondayMorning = defineSchedule({
   overlapPolicy: "skip",
 });
 
+const everyMorning = defineSchedule({
+  id: "hq-plugpay-sync-every-morning",
+  workflow: hqPlugPaySync,
+  cadence: daily({ at: [5] }),
+  timeZone: "Europe/Amsterdam",
+  input: {},
+  overlapPolicy: "skip",
+});
+
 export default registerWorkflows({
-  workflows: [hqWeekPlanning, hqWeekReview],
-  triggers: [sundayEvening, mondayMorning],
+  workflows: [hqWeekPlanning, hqWeekReview, hqPlugPaySync],
+  triggers: [sundayEvening, mondayMorning, everyMorning],
 });

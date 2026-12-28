@@ -42,6 +42,7 @@ import { Route as LayoutSamenwerkingRouteImport } from './routes/_layout/samenwe
 import { Route as LayoutTermsRouteImport } from './routes/_layout/terms'
 import { Route as LayoutWebshopRouteImport } from './routes/_layout/webshop'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminFinancienRouteImport } from './routes/_authenticated/admin/financien'
 import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin/instellingen'
 import { Route as AuthenticatedAdminKlantenRouteImport } from './routes/_authenticated/admin/klanten'
 import { Route as AuthenticatedAdminTakenRouteImport } from './routes/_authenticated/admin/taken'
@@ -54,6 +55,7 @@ import { Route as LayoutKlachtenSlugRouteImport } from './routes/_layout/klachte
 import { Route as LayoutReceptenIndexRouteImport } from './routes/_layout/recepten/index'
 import { Route as LayoutReceptenSlugRouteImport } from './routes/_layout/recepten/$slug'
 import { Route as LayoutWebshopNourishYourBodyRouteImport } from './routes/_layout/webshop_.nourish-your-body'
+import { Route as ApiPublicPlugpayRouteImport } from './routes/api/public/plugpay'
 import { Route as AuthenticatedAdminKlantenIdRouteImport } from './routes/_authenticated/admin/klanten_.$id'
 import { Route as AuthenticatedAdminKlantenTijdlijnRouteImport } from './routes/_authenticated/admin/klanten_.tijdlijn'
 import { Route as LayoutKlachtenOnderdeelCategoryRouteImport } from './routes/_layout/klachten/onderdeel/$category'
@@ -225,6 +227,12 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminFinancienRoute =
+  AuthenticatedAdminFinancienRouteImport.update({
+    id: '/financien',
+    path: '/financien',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminInstellingenRoute =
   AuthenticatedAdminInstellingenRouteImport.update({
     id: '/instellingen',
@@ -290,6 +298,11 @@ const LayoutWebshopNourishYourBodyRoute =
     path: '/webshop/nourish-your-body',
     getParentRoute: () => LayoutRoute,
   } as any)
+const ApiPublicPlugpayRoute = ApiPublicPlugpayRouteImport.update({
+  id: '/api/public/plugpay',
+  path: '/api/public/plugpay',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminKlantenIdRoute =
   AuthenticatedAdminKlantenIdRouteImport.update({
     id: '/klanten_/$id',
@@ -346,6 +359,7 @@ export interface FileRoutesByFullPath {
   '/samenwerking': typeof LayoutSamenwerkingRoute
   '/terms': typeof LayoutTermsRoute
   '/webshop': typeof LayoutWebshopRoute
+  '/admin/financien': typeof AuthenticatedAdminFinancienRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/admin/taken': typeof AuthenticatedAdminTakenRoute
@@ -355,6 +369,7 @@ export interface FileRoutesByFullPath {
   '/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/recepten/$slug': typeof LayoutReceptenSlugRoute
   '/webshop/nourish-your-body': typeof LayoutWebshopNourishYourBodyRoute
+  '/api/public/plugpay': typeof ApiPublicPlugpayRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/blog/': typeof LayoutBlogIndexRoute
   '/klachten/': typeof LayoutKlachtenIndexRoute
@@ -394,6 +409,7 @@ export interface FileRoutesByTo {
   '/samenwerking': typeof LayoutSamenwerkingRoute
   '/terms': typeof LayoutTermsRoute
   '/webshop': typeof LayoutWebshopRoute
+  '/admin/financien': typeof AuthenticatedAdminFinancienRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/admin/taken': typeof AuthenticatedAdminTakenRoute
@@ -403,6 +419,7 @@ export interface FileRoutesByTo {
   '/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/recepten/$slug': typeof LayoutReceptenSlugRoute
   '/webshop/nourish-your-body': typeof LayoutWebshopNourishYourBodyRoute
+  '/api/public/plugpay': typeof ApiPublicPlugpayRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/blog': typeof LayoutBlogIndexRoute
   '/klachten': typeof LayoutKlachtenIndexRoute
@@ -446,6 +463,7 @@ export interface FileRoutesById {
   '/_layout/terms': typeof LayoutTermsRoute
   '/_layout/webshop': typeof LayoutWebshopRoute
   '/_layout/': typeof LayoutIndexRoute
+  '/_authenticated/admin/financien': typeof AuthenticatedAdminFinancienRoute
   '/_authenticated/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/_authenticated/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/_authenticated/admin/taken': typeof AuthenticatedAdminTakenRoute
@@ -455,6 +473,7 @@ export interface FileRoutesById {
   '/_layout/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/_layout/recepten/$slug': typeof LayoutReceptenSlugRoute
   '/_layout/webshop_/nourish-your-body': typeof LayoutWebshopNourishYourBodyRoute
+  '/api/public/plugpay': typeof ApiPublicPlugpayRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_layout/blog/': typeof LayoutBlogIndexRoute
   '/_layout/klachten/': typeof LayoutKlachtenIndexRoute
@@ -497,6 +516,7 @@ export interface FileRouteTypes {
     | '/samenwerking'
     | '/terms'
     | '/webshop'
+    | '/admin/financien'
     | '/admin/instellingen'
     | '/admin/klanten'
     | '/admin/taken'
@@ -506,6 +526,7 @@ export interface FileRouteTypes {
     | '/klachten/$slug'
     | '/recepten/$slug'
     | '/webshop/nourish-your-body'
+    | '/api/public/plugpay'
     | '/admin/'
     | '/blog/'
     | '/klachten/'
@@ -545,6 +566,7 @@ export interface FileRouteTypes {
     | '/samenwerking'
     | '/terms'
     | '/webshop'
+    | '/admin/financien'
     | '/admin/instellingen'
     | '/admin/klanten'
     | '/admin/taken'
@@ -554,6 +576,7 @@ export interface FileRouteTypes {
     | '/klachten/$slug'
     | '/recepten/$slug'
     | '/webshop/nourish-your-body'
+    | '/api/public/plugpay'
     | '/admin'
     | '/blog'
     | '/klachten'
@@ -596,6 +619,7 @@ export interface FileRouteTypes {
     | '/_layout/terms'
     | '/_layout/webshop'
     | '/_layout/'
+    | '/_authenticated/admin/financien'
     | '/_authenticated/admin/instellingen'
     | '/_authenticated/admin/klanten'
     | '/_authenticated/admin/taken'
@@ -605,6 +629,7 @@ export interface FileRouteTypes {
     | '/_layout/klachten/$slug'
     | '/_layout/recepten/$slug'
     | '/_layout/webshop_/nourish-your-body'
+    | '/api/public/plugpay'
     | '/_authenticated/admin/'
     | '/_layout/blog/'
     | '/_layout/klachten/'
@@ -624,6 +649,7 @@ export interface RootRouteChildren {
   EBookReceptenSnacksRoute: typeof EBookReceptenSnacksRoute
   LinktreeRoute: typeof LinktreeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiPublicPlugpayRoute: typeof ApiPublicPlugpayRoute
   ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 
@@ -860,6 +886,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/financien': {
+      id: '/_authenticated/admin/financien'
+      path: '/financien'
+      fullPath: '/admin/financien'
+      preLoaderRoute: typeof AuthenticatedAdminFinancienRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/instellingen': {
       id: '/_authenticated/admin/instellingen'
       path: '/instellingen'
@@ -944,6 +977,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutWebshopNourishYourBodyRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/api/public/plugpay': {
+      id: '/api/public/plugpay'
+      path: '/api/public/plugpay'
+      fullPath: '/api/public/plugpay'
+      preLoaderRoute: typeof ApiPublicPlugpayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/klanten_/$id': {
       id: '/_authenticated/admin/klanten_/$id'
       path: '/klanten/$id'
@@ -976,6 +1016,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminFinancienRoute: typeof AuthenticatedAdminFinancienRoute
   AuthenticatedAdminInstellingenRoute: typeof AuthenticatedAdminInstellingenRoute
   AuthenticatedAdminKlantenRoute: typeof AuthenticatedAdminKlantenRoute
   AuthenticatedAdminTakenRoute: typeof AuthenticatedAdminTakenRoute
@@ -987,6 +1028,7 @@ interface AuthenticatedAdminRouteChildren {
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminFinancienRoute: AuthenticatedAdminFinancienRoute,
   AuthenticatedAdminInstellingenRoute: AuthenticatedAdminInstellingenRoute,
   AuthenticatedAdminKlantenRoute: AuthenticatedAdminKlantenRoute,
   AuthenticatedAdminTakenRoute: AuthenticatedAdminTakenRoute,
@@ -1092,6 +1134,7 @@ const rootRouteChildren: RootRouteChildren = {
   EBookReceptenSnacksRoute: EBookReceptenSnacksRoute,
   LinktreeRoute: LinktreeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiPublicPlugpayRoute: ApiPublicPlugpayRoute,
   ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
 }
 export const routeTree = rootRouteImport
