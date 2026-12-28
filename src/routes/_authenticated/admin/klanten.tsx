@@ -4,12 +4,13 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Plus, Upload, ArrowUpRight, CalendarRange, FileText, LayoutGrid } from "lucide-react";
 import { listHQClients, getHQTimeline } from "@/lib/hq.functions";
-import { hqHead, offers, statuses, clientViews, collaborationRows, formatDate } from "@/lib/hq";
+import { hqHead, offers, statuses, clientViews, collaborationRows, collaborationStatus, compactPeriod } from "@/lib/hq";
 import { Link } from "@/lib/router-compat";
 import { HQSelect, inputClass, buttonClass } from "@/components/hq/Controls";
 import { ClientForm } from "@/components/hq/ClientForm";
 import { ImportClients } from "@/components/hq/ImportClients";
 import { getHQActivity } from "@/lib/hq-activity.functions";
+import { activityOfKind, isNewActivity } from "@/lib/hq-activity";
 import { ActivityCards } from "@/components/hq/PersonActivity";
 import {
   Dialog,
@@ -37,12 +38,14 @@ const clients = (data: {
 export const Route = createFileRoute("/_authenticated/admin/klanten")({
   validateSearch: (
     s: Record<string, unknown>,
-  ): { q?: string; status?: string; offer?: string; page?: number; collaborationsPage?: number; activityPage?: number } => ({
+  ): { q?: string; status?: string; offer?: string; page?: number; collaborationsPage?: number; activityPage?: number; purchasesPage?: number; collaborationStatus?: string } => ({
     ...(typeof s.q === "string" ? { q: s.q } : {}),
     ...(typeof s.status === "string" ? { status: s.status } : {}),
     ...(typeof s.offer === "string" ? { offer: s.offer } : {}),
     ...(Number(s.page) > 0 ? { page: Number(s.page) } : {}),
     ...(Number(s.collaborationsPage) > 0 ? { collaborationsPage: Number(s.collaborationsPage) } : {}),
+    ...(typeof s.collaborationStatus === "string" ? { collaborationStatus: s.collaborationStatus } : {}),
+    ...(Number(s.purchasesPage) > 0 ? { purchasesPage: Number(s.purchasesPage) } : {}),
     ...(Number(s.activityPage) > 0 ? { activityPage: Number(s.activityPage) } : {}),
   }),
   loaderDeps: ({ search }) => ({
@@ -79,8 +82,12 @@ function Clients() {
   const { data: timeline } = useSuspenseQuery(collaborations());
   const { data: activityRows } = useSuspenseQuery(activity());
   const matchingActivity = activityRows.filter((row) => `${row.name} ${row.email ?? ""}`.toLocaleLowerCase("nl").includes(deps.q.trim().toLocaleLowerCase("nl")));
-  const activityPage = Math.min(Math.max(1, Math.floor(search.activityPage ?? 1)), Math.max(1, Math.ceil(matchingActivity.length / 12)));
-  const rows = collaborationRows(timeline.purchases, deps.q, deps.offer);
+  const requests = activityOfKind(matchingActivity, "Aanvraag");
+  const purchases = activityOfKind(matchingActivity, "Aankoop");
+  const purchasesPage = Math.min(Math.max(1, Math.floor(search.purchasesPage ?? 1)), Math.max(1, Math.ceil(purchases.length / 12)));
+  const activityPage = Math.min(Math.max(1, Math.floor(search.activityPage ?? 1)), Math.max(1, Math.ceil(requests.length / 12)));
+  const selectedCollaborationStatus = ["Actief", "Gearchiveerd", "Alle samenwerkingen"].find((value) => value === search.collaborationStatus) ?? "Actief";
+  const rows = collaborationRows(timeline.purchases, deps.q, deps.offer).filter((p) => selectedCollaborationStatus === "Alle samenwerkingen" || collaborationStatus(p, timeline.today) === selectedCollaborationStatus);
   const collaborationPage = Math.min(Math.max(1, Math.floor(search.collaborationsPage ?? 1)), Math.max(1, Math.ceil(rows.length / 12)));
   const visibleCollaborations = rows.slice((collaborationPage - 1) * 12, collaborationPage * 12);
   const [query, setQuery] = useState(search.q ?? "");
@@ -92,7 +99,7 @@ function Clients() {
           <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Klanten</h1>
           <p className="mt-3">
-            Je samenwerkingen en klanten apart in beeld. Eén klant kan meerdere trajecten volgen.
+            Je klanten, samenwerkingen, aanvragen en aankopen overzichtelijk bij elkaar.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -117,7 +124,7 @@ function Clients() {
             e.preventDefault();
             void navigate({
               to: ".",
-              search: { ...search, q: query, page: 1, collaborationsPage: 1, activityPage: 1 },
+              search: { ...search, q: query, page: 1, collaborationsPage: 1, activityPage: 1, purchasesPage: 1 },
             });
           }}
         >
@@ -152,37 +159,6 @@ function Clients() {
           }
         />
       </div>
-      <section aria-labelledby="collaborations-heading" className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="collaborations-heading" className="font-serif text-2xl">Samenwerkingen</h2>
-          <p className="text-sm text-muted-foreground">{rows.length} samenwerkingen gevonden</p>
-        </div>
-        <p className="text-sm text-muted-foreground">Elke kaart is één traject. Eerdere en nieuwe trajecten van dezelfde klant blijven apart staan.</p>
-        {rows.length ? (
-          <div data-testid="collaboration-cards" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-            {visibleCollaborations.map((p) => (
-              <Link key={p.id} to={`/admin/klanten/${p.client_id}#samenwerking-${p.id}`} className="group rounded-md border border-border bg-card p-4 transition-colors hover:border-primary">
-                <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
-                  <h3 className="text-base break-words">{p.hq_clients.name}</h3>
-                  <ArrowUpRight size={16} className="text-muted-foreground" aria-hidden="true" />
-                </div>
-                <p className="mt-2 text-sm">{offerLabel(p.offer)}</p>
-                <dl className="mt-3 space-y-1 text-xs text-muted-foreground">
-                  <div className="flex gap-2"><dt>Start</dt><dd>{formatDate(p.start_date)}</dd></div>
-                  <div className="flex gap-2"><dt>Einde</dt><dd>{formatDate(p.end_date)}</dd></div>
-                </dl>
-              </Link>
-            ))}
-          </div>
-        ) : <p className="rounded-md border border-border bg-card p-5">Geen samenwerkingen gevonden. Voeg een traject toe op de klantkaart.</p>}
-        {rows.length > 12 && (
-          <div className="flex flex-wrap items-center gap-3">
-            {collaborationPage > 1 && <PageLink to="/admin/klanten" search={{ ...search, collaborationsPage: collaborationPage - 1 }} className={buttonClass}>Vorige samenwerkingen</PageLink>}
-            <span className="text-sm">Pagina {collaborationPage} van {Math.ceil(rows.length / 12)}</span>
-            {collaborationPage * 12 < rows.length && <PageLink to="/admin/klanten" search={{ ...search, collaborationsPage: collaborationPage + 1 }} className={buttonClass}>Volgende samenwerkingen</PageLink>}
-          </div>
-        )}
-      </section>
       <section aria-labelledby="clients-heading" className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="clients-heading" className="font-serif text-2xl">Klanten</h2>
@@ -192,20 +168,17 @@ function Clients() {
         <nav aria-label="Klantstatus" className="flex flex-wrap gap-2 border-b border-border pb-4">
           {clientViews.map((status) => {
             const active = status === deps.status;
-            const params = new URLSearchParams();
-            if (deps.q) params.set("q", deps.q);
-            if (deps.offer) params.set("offer", deps.offer);
-            params.set("status", status);
             return (
-              <Link
+              <PageLink
                 key={status}
-                to={`/admin/klanten?${params}`}
+                to="/admin/klanten"
+                search={{ ...search, status, page: 1 }}
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm transition-colors ${active ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"}`}
               >
                 <LayoutGrid size={14} aria-hidden="true" />
                 {status}
-              </Link>
+              </PageLink>
             );
           })}
         </nav>
@@ -228,6 +201,9 @@ function Clients() {
                   <div className="flex items-start gap-2">
                     <FileText size={16} className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                     <h3 className="text-base break-words">{c.name}</h3>
+                  </div>
+                  <div className="mt-3 space-y-2">
+                    {collaborationRows(timeline.purchases.filter((p) => p.client_id === c.id), "", deps.offer).map((p) => <div key={p.id} className="text-xs text-muted-foreground"><p>{offerLabel(p.offer)}</p><p className="mt-1" aria-label="Start- en einddatum">{compactPeriod(p.start_date, p.end_date)}</p></div>)}
                   </div>
                   {c.email && <p className="text-xs text-muted-foreground break-all mt-2">{c.email}</p>}
                 </div>
@@ -261,20 +237,55 @@ function Clients() {
           )}
         </div>
       </section>
-      <section aria-labelledby="activity-heading" className="space-y-5">
+      <section aria-labelledby="collaborations-heading" className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="activity-heading" className="font-serif text-2xl">Aanvragen en aankopen</h2>
-          <p className="text-sm text-muted-foreground">{matchingActivity.length} aanvragen en aankopen</p>
+          <h2 id="collaborations-heading" className="font-serif text-2xl">Samenwerkingen</h2>
+          <p className="text-sm text-muted-foreground">{rows.length} samenwerkingen gevonden</p>
         </div>
-        <p className="text-sm text-muted-foreground">Weggeveraanvragen en betaalde bestellingen, ook zonder traject. Beschikbare gegevens komen automatisch uit MailBlue en Plug&amp;Pay na het ophalen.</p>
-        <p className="text-sm text-muted-foreground">Koppel weggevers bij <Link to="/admin/leads" className="underline">Leads → Downloads en koppeling</Link>. Kleine aankopen maken geen nieuwe samenwerking aan.</p>
-        {matchingActivity.length ? <ActivityCards rows={matchingActivity.slice((activityPage - 1) * 12, activityPage * 12)} /> : <p className="rounded-md border border-border bg-card p-5">Nog geen aanvragen of betaalde aankopen beschikbaar.</p>}
-        {matchingActivity.length > 12 && <div className="flex flex-wrap items-center gap-3">
-          {activityPage > 1 && <PageLink to="/admin/klanten" search={{ ...search, activityPage: activityPage - 1 }} className={buttonClass}>Vorige aanvragen en aankopen</PageLink>}
-          <span className="text-sm">Pagina {activityPage} van {Math.ceil(matchingActivity.length / 12)}</span>
-          {activityPage * 12 < matchingActivity.length && <PageLink to="/admin/klanten" search={{ ...search, activityPage: activityPage + 1 }} className={buttonClass}>Volgende aanvragen en aankopen</PageLink>}
-        </div>}
+        <p className="text-sm text-muted-foreground">Elke kaart is één traject. Eerdere en nieuwe trajecten van dezelfde klant blijven apart staan.</p>
+        <nav aria-label="Samenwerkingsstatus" className="flex flex-wrap gap-2 border-b border-border pb-4">
+          {["Actief", "Gearchiveerd", "Alle samenwerkingen"].map((status) => <PageLink key={status} to="/admin/klanten" search={{ ...search, collaborationStatus: status, collaborationsPage: 1 }} aria-current={status === selectedCollaborationStatus ? "page" : undefined} className={`rounded-md border bg-card px-3 py-2 text-sm ${status === selectedCollaborationStatus ? "border-secondary text-foreground" : "border-transparent text-muted-foreground"}`}>{status}</PageLink>)}
+        </nav>
+        <p className="text-xs text-muted-foreground">Afgeronde trajecten en trajecten van gearchiveerde klanten staan bij Gearchiveerd. Trajecten zonder einddatum blijven bij Actief.</p>
+        {rows.length ? (
+          <div data-testid="collaboration-cards" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            {visibleCollaborations.map((p) => (
+              <Link key={p.id} to={`/admin/klanten/${p.client_id}#samenwerking-${p.id}`} className="group rounded-md border border-border bg-card p-4 transition-colors hover:border-primary">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
+                  <h3 className="text-base break-words">{p.hq_clients.name}</h3>
+                  <ArrowUpRight size={16} className="text-muted-foreground" aria-hidden="true" />
+                </div>
+                <p className="mt-2 text-sm">{offerLabel(p.offer)}</p>
+                <p className="mt-3 text-sm text-muted-foreground" aria-label="Start- en einddatum">{compactPeriod(p.start_date, p.end_date)}</p>
+                <p className="mt-2 text-xs text-muted-foreground">{collaborationStatus(p, timeline.today)}</p>
+              </Link>
+            ))}
+          </div>
+        ) : <p className="rounded-md border border-border bg-card p-5">Geen samenwerkingen gevonden. Voeg een traject toe op de klantkaart.</p>}
+        {rows.length > 12 && (
+          <div className="flex flex-wrap items-center gap-3">
+            {collaborationPage > 1 && <PageLink to="/admin/klanten" search={{ ...search, collaborationsPage: collaborationPage - 1 }} className={buttonClass}>Vorige samenwerkingen</PageLink>}
+            <span className="text-sm">Pagina {collaborationPage} van {Math.ceil(rows.length / 12)}</span>
+            {collaborationPage * 12 < rows.length && <PageLink to="/admin/klanten" search={{ ...search, collaborationsPage: collaborationPage + 1 }} className={buttonClass}>Volgende samenwerkingen</PageLink>}
+          </div>
+        )}
       </section>
+      {([{ title: "Aanvragen", kind: "Aanvraag" as const, rows: requests, page: activityPage, key: "activityPage" as const, description: "Gratis weggevers en andere gratis aanvragen." }, { title: "Aankopen", kind: "Aankoop" as const, rows: purchases, page: purchasesPage, key: "purchasesPage" as const, description: "Betaalde producten, zoals Nourish your body, los van de trajecten." }]).map((group) => (
+        <section key={group.key} aria-labelledby={`${group.key}-heading`} className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id={`${group.key}-heading`} className="font-serif text-2xl">{group.title}</h2>
+            <p className="text-sm text-muted-foreground">{group.rows.length} totaal · {group.rows.filter((row) => isNewActivity(row.date, timeline.today)).length} nieuw</p>
+          </div>
+          <p className="text-sm text-muted-foreground">{group.description} Nieuwste bovenaan; het label Nieuw geldt voor de laatste 30 dagen.</p>
+          {group.kind === "Aanvraag" && <p className="text-xs text-muted-foreground">Weggevers koppel je bij <Link to="/admin/leads" className="underline">Leads → Downloads en koppeling</Link>.</p>}
+          {group.rows.length ? <ActivityCards rows={group.rows.slice((group.page - 1) * 12, group.page * 12)} today={timeline.today} /> : <p className="rounded-md border border-border bg-card p-5">Nog geen {group.title.toLocaleLowerCase("nl")} beschikbaar.</p>}
+          {group.rows.length > 12 && <div className="flex flex-wrap items-center gap-3">
+            {group.page > 1 && <PageLink to="/admin/klanten" search={{ ...search, [group.key]: group.page - 1 }} className={buttonClass}>Vorige {group.title.toLocaleLowerCase("nl")}</PageLink>}
+            <span className="text-sm">Pagina {group.page} van {Math.ceil(group.rows.length / 12)}</span>
+            {group.page * 12 < group.rows.length && <PageLink to="/admin/klanten" search={{ ...search, [group.key]: group.page + 1 }} className={buttonClass}>Volgende {group.title.toLocaleLowerCase("nl")}</PageLink>}
+          </div>}
+        </section>
+      ))}
       <Dialog
         open={modal !== null}
         onOpenChange={(open) => {

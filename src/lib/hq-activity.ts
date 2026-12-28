@@ -12,6 +12,16 @@ export type PersonActivity = {
 type Client = { id: string; name: string; email: string | null };
 export const orderActivityKind = (amount: number): PersonActivity["kind"] => Number(amount) === 0 ? "Aanvraag" : "Aankoop";
 const normal = (value: string | null) => (value ?? "").trim().toLocaleLowerCase("nl");
+/** Thirty Dutch calendar days including today; unknown and future dates are not new. */
+export function isNewActivity(date: string | null, today: string) {
+  if (!date) return false;
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(date.length === 10 ? `${date}T12:00:00Z` : date));
+  const age = (Date.parse(today) - Date.parse(day)) / 86400000;
+  return age >= 0 && age < 30;
+}
+export function activityOfKind(rows: PersonActivity[], kind: PersonActivity["kind"]) {
+  return rows.filter((row) => row.kind === kind).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
+}
 /** Only unambiguous matches link activity; conflicting emails never fall back to names. */
 export function linkPersonActivity(rows: PersonActivity[], clients: Client[]) {
   const emails = new Map<string, Client[]>();

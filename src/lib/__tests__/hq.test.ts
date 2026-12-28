@@ -9,6 +9,8 @@ import {
   homeAttention,
   clientViewStatuses,
   collaborationRows,
+  collaborationStatus,
+  compactPeriod,
 } from "../hq";
 const purchase = {
   client_id: "00000000-0000-4000-8000-000000000000",
@@ -21,6 +23,20 @@ const purchase = {
   total_sessions: 5,
 };
 describe("Danique HQ bedrijfsregels", () => {
+  it("houdt eerdere trajecten gearchiveerd en een volgend traject actief voor dezelfde klant", () => {
+    const p = { ...purchase, id: "a", hq_clients: { name: "Voorbeeld", status: "Actief" } };
+    expect(collaborationStatus({ ...p, end_date: "2026-12-27" }, "2026-12-28")).toBe("Gearchiveerd");
+    expect(collaborationStatus({ ...p, end_date: "2026-12-28" }, "2026-12-28")).toBe("Actief");
+    expect(collaborationStatus({ ...p, start_date: "2027-01-03", end_date: null }, "2026-12-28")).toBe("Actief");
+    expect(collaborationStatus({ ...p, hq_clients: { name: "Voorbeeld", status: "Gearchiveerd" } }, "2026-12-28")).toBe("Gearchiveerd");
+  });
+  it("toont compacte periodes zonder ontbrekende datums te verzinnen", () => {
+    expect(compactPeriod("2027-01-03", "2027-04-03")).toBe("3 jan - 3 april");
+    expect(compactPeriod("2026-12-03", "2027-04-03")).toBe("3 dec 2026 - 3 april 2027");
+    expect(compactPeriod("2027-01-03", null)).toBe("Vanaf 3 jan");
+    expect(compactPeriod(null, "2027-04-03")).toBe("Tot 3 april");
+    expect(compactPeriod(null, null)).toBe("Datums nog niet ingesteld");
+  });
   it("houdt twee trajecten van dezelfde klant als afzonderlijke samenwerkingen", () => {
     const first = { ...purchase, id: "a", hq_clients: { name: "Voorbeeld", status: "Actief" } };
     const second = { ...first, id: "b", offer: "Darmtraject", start_date: "2027-04-01" };

@@ -1,7 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { distinctPersonActivity, linkPersonActivity, orderActivityKind, type PersonActivity } from "../hq-activity";
+import { activityOfKind, isNewActivity, distinctPersonActivity, linkPersonActivity, orderActivityKind, type PersonActivity } from "../hq-activity";
 const row: PersonActivity = { id: "1", name: "Voorbeeld", email: "persoon@example.nl", client_id: null, lead_id: null, title: "Nourish your body", date: null, kind: "Aankoop", source: "Plug&Pay" };
 describe("Aanvragen en kleine aankopen", () => {
+  it("scheidt aanvragen en aankopen met de nieuwste datum bovenaan", () => {
+    const items = [{ ...row, id: "oud", date: "2026-01-01" }, { ...row, id: "aanvraag", kind: "Aanvraag" as const }, { ...row, id: "nieuw", date: "2026-12-28" }];
+    expect(activityOfKind(items, "Aankoop").map((item) => item.id)).toEqual(["nieuw", "oud"]);
+    expect(activityOfKind(items, "Aanvraag").map((item) => item.id)).toEqual(["aanvraag"]);
+  });
+  it("markeert alleen aanvragen of aankopen van de laatste dertig dagen als nieuw", () => {
+    expect(isNewActivity("2026-11-29", "2026-12-28")).toBe(true);
+    expect(isNewActivity("2026-11-28", "2026-12-28")).toBe(false);
+    expect(isNewActivity("2026-12-28", "2026-12-28")).toBe(true);
+    expect(isNewActivity("2026-12-29", "2026-12-28")).toBe(false);
+    expect(isNewActivity(null, "2026-12-28")).toBe(false);
+    expect(isNewActivity("2026-11-28T23:30:00Z", "2026-12-28")).toBe(true);
+  });
   it("toont een gratis checkout als aanvraag en een betaald product als aankoop", () => {
     expect(orderActivityKind(0)).toBe("Aanvraag");
     expect(orderActivityKind(39.99)).toBe("Aankoop");

@@ -412,6 +412,20 @@ export type HQPurchaseRow = {
   total_sessions: number;
   hq_clients: { name: string; status: string };
 };
+export function collaborationStatus(p: HQPurchaseRow, today: string): "Actief" | "Gearchiveerd" {
+  return p.hq_clients.status === "Gearchiveerd" || (p.end_date !== null && p.end_date < today) ? "Gearchiveerd" : "Actief";
+}
+export function compactPeriod(start: string | null, end: string | null) {
+  const months = ["jan", "feb", "maart", "april", "mei", "juni", "juli", "aug", "sep", "okt", "nov", "dec"];
+  const short = (value: string) => {
+    const [year, month, day] = value.slice(0, 10).split("-");
+    return `${Number(day)} ${months[Number(month) - 1]}${start && end && start.slice(0, 4) !== end.slice(0, 4) ? ` ${year}` : ""}`;
+  };
+  if (start && end) return `${short(start)} - ${short(end)}`;
+  if (start) return `Vanaf ${short(start)}`;
+  if (end) return `Tot ${short(end)}`;
+  return "Datums nog niet ingesteld";
+}
 /** Each purchase remains a separate collaboration, even for the same client. */
 export function collaborationRows(purchases: HQPurchaseRow[], q: string, offer?: string) {
   const name = q.trim().toLocaleLowerCase("nl");

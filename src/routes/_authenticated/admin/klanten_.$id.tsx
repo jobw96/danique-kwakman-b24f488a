@@ -202,11 +202,15 @@ function Detail() {
           </p>
         )}
       </section>
-      <section className="space-y-4">
-        <h2 className="font-serif text-2xl">Aanvragen en aankopen</h2>
-        <p className="text-sm text-muted-foreground">Weggevers en betaalde producten van deze klant, los van de trajecten.</p>
-        {personActivity.length ? <ActivityCards rows={personActivity} /> : <p className="text-sm">Nog geen aanvragen of betaalde aankopen gevonden voor deze klant.</p>}
-      </section>
+      {(["Aanvraag", "Aankoop"] as const).map((kind) => {
+        const rows = personActivity.filter((row) => row.kind === kind);
+        const title = kind === "Aanvraag" ? "Aanvragen" : "Aankopen";
+        return <section key={kind} className="space-y-4">
+          <h2 className="font-serif text-2xl">{title}</h2>
+          <p className="text-sm text-muted-foreground">{kind === "Aanvraag" ? "Gratis weggevers van deze klant." : "Betaalde producten van deze klant, los van de trajecten."} Nieuw geldt voor de laatste 30 dagen.</p>
+          {rows.length ? <ActivityCards rows={rows} today={today} /> : <p className="text-sm">Nog geen {title.toLocaleLowerCase("nl")} gevonden voor deze klant.</p>}
+        </section>;
+      })}
       <ClientPayments id={id} />
       <ClientTests id={id} today={today} />
       <ClientReview
