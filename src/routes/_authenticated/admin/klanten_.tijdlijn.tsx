@@ -1,3 +1,4 @@
+import { offerLabel } from "@/lib/hq-import";
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getHQTimeline } from "@/lib/hq.functions";
@@ -279,7 +280,7 @@ function Timeline() {
                     className={`${nameCell} block text-sm`}
                   >
                     <span className="block truncate">{p.hq_clients.name}</span>
-                    <span className="block truncate text-xs">{p.offer}</span>
+                    <span className="block truncate text-xs">{offerLabel(p.offer)}</span>
                     {signals(p).map((s) => (
                       <span key={s} className="block text-xs underline">
                         {s}
@@ -363,7 +364,7 @@ function Timeline() {
                 <Link to={`/admin/klanten/${p.client_id}`} className="underline">
                   {p.hq_clients.name}
                 </Link>
-                <span>{p.offer}</span>
+                <span>{offerLabel(p.offer)}</span>
               </li>
             ))}
           </ul>

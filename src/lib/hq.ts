@@ -22,8 +22,13 @@ export const clientSchema = z.object({
     .string()
     .trim()
     .toLowerCase()
-    .email("Vul een geldig e-mailadres in")
-    .max(254),
+    .max(254)
+    .refine(
+      (v) => v === "" || z.string().email().safeParse(v).success,
+      "Vul een geldig e-mailadres in",
+    )
+    .transform((v) => v || null)
+    .nullable(),
   phone: z.string().trim().max(40).default(""),
   status: z.enum(statuses).default("Nieuw"),
   channel: z
@@ -142,7 +147,7 @@ export function parseCsv(text: string): {
   if (row.some((v) => v.trim())) result.push(row);
   const headers = result.shift()?.map((v) => v.trim()) ?? [];
   if (!headers.length || !result.length)
-    throw new Error("Het CSV-bestand bevat geen klanten.");
+    throw new Error("Het CSV-bestand bevat geen regels.");
   if (result.length > 200)
     throw new Error("Importeer maximaal 200 rijen per keer.");
   if (result.some((r) => r.length !== headers.length))
@@ -178,6 +183,7 @@ export const fieldLabels: Record<(typeof importFields)[number], string> = {
 export const importRowSchema = clientSchema
   .omit({ channel: true })
   .extend({
+    email: z.string().trim().toLowerCase().email("Vul een geldig e-mailadres in").max(254),
     offer: z.enum(offers).optional(),
     start_date: date.optional(),
     end_date: date.optional(),

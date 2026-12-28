@@ -285,7 +285,7 @@ function LeadList() {
                   ? lead.hq_lead_downloads
                       .map(
                         (d) =>
-                          `${names.get(d.download_id) ?? "Download"} (${formatDate(d.requested_at)})`,
+                          `${names.get(d.download_id) ?? "Download"} (${d.requested_at ? formatDate(d.requested_at) : "datum onbekend"})`,
                       )
                       .join(", ")
                   : lead.source}

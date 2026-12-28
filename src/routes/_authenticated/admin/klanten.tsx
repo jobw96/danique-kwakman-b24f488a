@@ -1,3 +1,4 @@
+import { offerLabel } from "@/lib/hq-import";
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -165,7 +166,7 @@ function Clients() {
                   <h2 className="font-serif text-xl break-words">{c.name}</h2>
                   <p className="text-sm break-all mt-1">{c.email}</p>
                   <p className="text-sm mt-3">
-                    {c.hq_purchases.map((p) => p.offer).join(" · ") ||
+                    {c.hq_purchases.map((p) => offerLabel(p.offer)).join(" · ") ||
                       "Nog geen aankopen"}
                   </p>
                 </div>

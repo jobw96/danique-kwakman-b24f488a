@@ -13,6 +13,7 @@ import {
   UserPlus,
   Users,
   Settings,
+  Upload,
   LogOut,
   ShieldCheck,
   ArrowUpRight,
@@ -59,6 +60,7 @@ const groups = [
   },
 ];
 const settings = { to: "/admin/instellingen", label: "Instellingen", icon: Settings };
+const importer = { to: "/admin/importeren", label: "Importeren", icon: Upload };
 const STORE = "hq-menu-ingeklapt";
 
 export function HQLayout() {
@@ -152,6 +154,7 @@ export function HQLayout() {
             </nav>
             <div className="mt-6 space-y-3 border-t border-border pt-4 lg:mt-auto">
               {item(settings)}
+              {item(importer)}
               <button
                 onClick={logout}
                 title="Uitloggen"

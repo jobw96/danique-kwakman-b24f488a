@@ -54,8 +54,8 @@ export function ClientForm({
         >
           <input
             type={key === "email" ? "email" : key === "phone" ? "tel" : "text"}
-            required={key !== "phone"}
-            value={values[key]}
+            required={key === "name"}
+            value={values[key] ?? ""}
             className={inputClass}
             onChange={(e) => setValues({ ...values, [key]: e.target.value })}
           />

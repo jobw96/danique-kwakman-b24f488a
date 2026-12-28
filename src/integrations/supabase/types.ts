@@ -82,7 +82,7 @@ export type Database = {
         Row: {
           channel: string | null
           created_at: string
-          email: string
+          email: string | null
           id: string
           name: string
           phone: string
@@ -95,7 +95,7 @@ export type Database = {
         Insert: {
           channel?: string | null
           created_at?: string
-          email: string
+          email?: string | null
           id?: string
           name: string
           phone?: string
@@ -107,7 +107,7 @@ export type Database = {
         Update: {
           channel?: string | null
           created_at?: string
-          email?: string
+          email?: string | null
           id?: string
           name?: string
           phone?: string
@@ -363,6 +363,70 @@ export type Database = {
         }
         Relationships: []
       }
+      hq_import_changes: {
+        Row: {
+          action: string
+          before: Json | null
+          id: number
+          import_id: string
+          row_id: string
+          seq: number
+          table_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          before?: Json | null
+          id?: never
+          import_id: string
+          row_id: string
+          seq: number
+          table_name: string
+        }
+        Update: {
+          action?: string
+          before?: Json | null
+          id?: never
+          import_id?: string
+          row_id?: string
+          seq?: number
+          table_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_import_changes_import_id_fkey"
+            columns: ["import_id"]
+            isOneToOne: false
+            referencedRelation: "hq_imports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hq_imports: {
+        Row: {
+          counts: NonNullable<Json>
+          created_at: string
+          id: string
+          kind: string
+          undone_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          counts?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          kind: string
+          undone_at?: string | null
+        }
+        Update: {
+          counts?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          kind?: string
+          undone_at?: string | null
+        }
+        Relationships: []
+      }
       hq_kb_items: {
         Row: {
           body: string
@@ -435,20 +499,20 @@ export type Database = {
           download_id: string
           id: string
           lead_id: string
-          requested_at: string
+          requested_at: string | null
         }
         ComputedFields: never
         Insert: {
           download_id: string
           id?: string
           lead_id: string
-          requested_at?: string
+          requested_at?: string | null
         }
         Update: {
           download_id?: string
           id?: string
           lead_id?: string
-          requested_at?: string
+          requested_at?: string | null
         }
         Relationships: [
           {
@@ -469,6 +533,7 @@ export type Database = {
       }
       hq_leads: {
         Row: {
+          bought: string[]
           channel: string | null
           client_id: string | null
           created_at: string
@@ -478,7 +543,9 @@ export type Database = {
           instagram: string
           interest: string | null
           intro_date: string | null
+          kind: string | null
           last_activity: string
+          last_bought: string | null
           lost_reason: string
           mb_contact_id: number | null
           name: string
@@ -489,6 +556,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          bought?: string[]
           channel?: string | null
           client_id?: string | null
           created_at?: string
@@ -498,7 +566,9 @@ export type Database = {
           instagram?: string
           interest?: string | null
           intro_date?: string | null
+          kind?: string | null
           last_activity?: string
+          last_bought?: string | null
           lost_reason?: string
           mb_contact_id?: number | null
           name: string
@@ -508,6 +578,7 @@ export type Database = {
           warmth?: string
         }
         Update: {
+          bought?: string[]
           channel?: string | null
           client_id?: string | null
           created_at?: string
@@ -517,7 +588,9 @@ export type Database = {
           instagram?: string
           interest?: string | null
           intro_date?: string | null
+          kind?: string | null
           last_activity?: string
+          last_bought?: string | null
           lost_reason?: string
           mb_contact_id?: number | null
           name?: string
@@ -1329,7 +1402,12 @@ export type Database = {
       hq_aftercare_sync: { Args: Record<PropertyKey, never>; Returns: number }
       hq_create_checklist: { Args: { _purchase: string }; Returns: number }
       hq_has_access: { Args: Record<PropertyKey, never>; Returns: boolean }
+      hq_import_apply: {
+        Args: { _counts: Json; _kind: string; _ops: Json }
+        Returns: string
+      }
       hq_import_clients: { Args: { rows: Json }; Returns: Json }
+      hq_import_undo: { Args: Record<PropertyKey, never>; Returns: string }
       hq_leads_import: { Args: { _rows: Json }; Returns: Json }
       hq_plan_week: {
         Args: { _source: string; _week_start: string }

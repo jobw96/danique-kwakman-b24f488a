@@ -1,3 +1,4 @@
+import { offerLabel } from "@/lib/hq-import";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -125,7 +126,7 @@ function Detail() {
               className="border border-border bg-card rounded-md p-5"
             >
               <div className="flex flex-wrap justify-between gap-3">
-                <h3 className="font-serif text-xl">{p.offer}</h3>
+                <h3 className="font-serif text-xl">{offerLabel(p.offer)}</h3>
                 <button
                   className="text-sm underline"
                   onClick={() => {

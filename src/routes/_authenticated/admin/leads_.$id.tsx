@@ -146,6 +146,11 @@ function Detail() {
               ["Status", lead.status],
               ["Opvolgdatum", lead.follow_up ? formatDate(lead.follow_up) : "Geen"],
               ["Lead sinds", formatDate(lead.created_at)],
+              ...(lead.kind ? ([["Type", lead.kind]] as const) : []),
+              ...(lead.bought.length ? ([["Aankopen", lead.bought.join(", ")]] as const) : []),
+              ...(lead.last_bought
+                ? ([["Laatste aankoop", formatDate(lead.last_bought)]] as const)
+                : []),
             ] as const
           ).map(([label, value]) => (
             <div key={label}>
@@ -166,7 +171,7 @@ function Detail() {
           <ul className="divide-y divide-border">
             {data.requests.map((r) => (
               <li key={r.id} className="py-3 text-sm flex flex-wrap gap-x-4">
-                <span>{formatDate(r.requested_at)}</span>
+                <span>{r.requested_at ? formatDate(r.requested_at) : "Datum onbekend"}</span>
                 <span>{r.hq_downloads?.name ?? "Download"}</span>
               </li>
             ))}

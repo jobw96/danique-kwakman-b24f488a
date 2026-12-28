@@ -1,6 +1,6 @@
 import { ChecklistEditor } from "@/components/hq/ChecklistEditor";
 import { MailSettings } from "@/components/hq/Extras";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -207,6 +207,16 @@ function Settings() {
       {message && <Message>{message}</Message>}
       <ChecklistEditor />
       <MailSettings />
+      <section className="rounded-md border border-border bg-card p-6">
+        <h2 className="font-serif text-2xl mb-3">Importeren</h2>
+        <p className="text-sm mb-4">
+          Zet klanten, leads en taken uit een CSV-bestand in HQ. Je ziet eerst
+          een voorbeeld.
+        </p>
+        <Link to="/admin/importeren" className={buttonClass}>
+          Naar importeren
+        </Link>
+      </section>
       <section className="text-sm">
         <h2 className="font-serif text-2xl mb-3">Gegevens en koppelingen</h2>
         <p>
