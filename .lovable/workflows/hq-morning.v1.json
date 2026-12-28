@@ -1,0 +1,46 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.4.0",
+  "workflowId": "hq-morning",
+  "description": "Kijkt elk uur of de ochtendmail van Danique HQ aan de beurt is en maakt ontbrekende opvolgtaken na een traject aan.",
+  "workflowVersion": "v1",
+  "triggers": [
+    {
+      "id": "hq-morning-every-hour",
+      "schedule": {
+        "cadence": {
+          "hourly": {}
+        },
+        "timeZone": "Europe/Amsterdam",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "Ochtendmail en opvolgtaken",
+        "step": {
+          "stepId": "morning",
+          "description": "Maakt per traject één keer de taken “Opvolging na 1 maand” en “Opvolging na 3 maanden” aan als die er nog niet zijn, en verstuurt daarna de ochtendmail als dag en uur kloppen.\n- Draait elk uur, omdat Danique zelf de dagen en het uur kiest; buiten dat uur gebeurt er niets met de mail.\n- Per dag gaat er hooguit één mail uit: de dag wordt eerst vastgelegd, dus een herhaalde run stuurt niets dubbel.\n- De mail gaat alleen naar de eigenaar van het project en bevat alleen voornamen.",
+          "executionPolicy": {
+            "maxAttempts": 2,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 5000,
+            "hasCustomShouldRetry": false
+          }
+        }
+      }
+    ],
+    "edges": [],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}
