@@ -2,12 +2,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { formatDate, type Attention } from "./hq";
 import { testState, vatReminder, type TestDates } from "./hq-extras";
+import { trajectAttention } from "./hq-traject";
 
 type DB = SupabaseClient<Database>;
 
 /** Phase 6 signals for Vandaag and the morning mail. Archived clients raise none. */
 export async function extraAttention(db: DB, today: string): Promise<Attention[]> {
-  const [tests, finished, filed] = await Promise.all([
+  const [tests, finished, filed, steps] = await Promise.all([
     db
       .from("hq_tests")
       .select(
@@ -27,8 +28,17 @@ export async function extraAttention(db: DB, today: string): Promise<Attention[]
       .order("end_date", { ascending: false })
       .limit(500),
     db.from("hq_vat_returns").select("quarter").limit(200),
+    db
+      .from("hq_traject_steps")
+      .select(
+        "id,purchase_id,position,title,kind,due_date,done,hq_purchases!inner(client_id,hq_clients!inner(name,status))",
+      )
+      .eq("done", false)
+      .order("purchase_id")
+      .order("position")
+      .limit(2000),
   ]);
-  if (tests.error || finished.error || filed.error)
+  if (tests.error || finished.error || filed.error || steps.error)
     throw new Error("De signalen konden niet worden geladen.");
   const items: Attention[] = [];
   const vat = vatReminder((filed.data ?? []).map((f) => f.quarter), today);
@@ -61,5 +71,17 @@ export async function extraAttention(db: DB, today: string): Promise<Attention[]
       client_id: p.client_id,
     });
   }
+  items.push(
+    ...trajectAttention(
+      (steps.data ?? [])
+        .filter((s) => s.hq_purchases.hq_clients.status !== "Gearchiveerd")
+        .map(({ hq_purchases, ...s }) => ({
+          ...s,
+          client_id: hq_purchases.client_id,
+          client: hq_purchases.hq_clients.name,
+        })),
+      today,
+    ),
+  );
   return items;
 }

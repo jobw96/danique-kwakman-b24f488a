@@ -23,6 +23,10 @@ import { ClientReview, ClientTests } from "@/components/hq/Extras";
 import { leadChannels, NO_CHANNEL } from "@/lib/hq-extras";
 import { getHQActivity } from "@/lib/hq-activity.functions";
 import { ActivityCards } from "@/components/hq/PersonActivity";
+import { listHQTrajectSteps } from "@/lib/hq-traject.functions";
+import { TrajectChecklist } from "@/components/hq/TrajectChecklist";
+const trajectSteps = (id: string) =>
+  queryOptions({ queryKey: ["hq", "traject-steps", id], queryFn: () => listHQTrajectSteps({ data: { client_id: id } }), retry: false });
 const activity = () => queryOptions({ queryKey: ["hq", "activity"], queryFn: () => getHQActivity(), retry: false });
 const details = (id: string) =>
   queryOptions({
@@ -36,7 +40,7 @@ const details = (id: string) =>
   });
 export const Route = createFileRoute("/_authenticated/admin/klanten_/$id")({
   loader: ({ context, params }) =>
-    Promise.all([context.queryClient.ensureQueryData(details(params.id)), context.queryClient.ensureQueryData(activity())]),
+    Promise.all([context.queryClient.ensureQueryData(details(params.id)), context.queryClient.ensureQueryData(activity()), context.queryClient.ensureQueryData(trajectSteps(params.id))]),
   head: () => hqHead("Klantkaart"),
   component: Detail,
   errorComponent: () => (
@@ -55,6 +59,7 @@ function Detail() {
   const { id } = Route.useParams();
   const { data } = useSuspenseQuery(details(id));
   const { data: allActivity } = useSuspenseQuery(activity());
+  const { data: steps } = useSuspenseQuery(trajectSteps(id));
   const personActivity = allActivity.filter((row) => row.client_id === id);
   const [modal, setModal] = useState<"client" | "purchase" | null>(null);
   const [purchase, setPurchase] = useState<
@@ -67,7 +72,7 @@ function Detail() {
   const checklist = useMutation({
     mutationFn: run,
     onSuccess: async (result) => {
-      setNotice(`${result.count} checklisttaken aangemaakt.`);
+      setNotice(`Checklist aangemaakt met ${result.count} stappen.`);
       await cache.invalidateQueries({ queryKey: ["hq"] });
     },
     onError: (e) => setNotice(e.message),
@@ -180,7 +185,11 @@ function Detail() {
                   className="w-full h-2 accent-primary"
                 />
               </div>
-              {!data.tasks.some(
+              {steps.some((s) => s.purchase_id === p.id) && (
+                <TrajectChecklist steps={steps.filter((s) => s.purchase_id === p.id)} today={today} />
+              )}
+              {!steps.some((s) => s.purchase_id === p.id) &&
+                !data.tasks.some(
                 (t) => t.purchase_id === p.id && t.from_checklist,
               ) && (
                 <button

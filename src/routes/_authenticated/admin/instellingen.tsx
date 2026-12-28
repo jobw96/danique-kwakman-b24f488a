@@ -1,4 +1,5 @@
 import { ChecklistEditor } from "@/components/hq/ChecklistEditor";
+import { TrajectTemplateEditor } from "@/components/hq/TrajectTemplateEditor";
 import { MailSettings } from "@/components/hq/Extras";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -205,6 +206,7 @@ function Settings() {
         </form>
       </section>
       {message && <Message>{message}</Message>}
+      <TrajectTemplateEditor />
       <ChecklistEditor />
       <MailSettings />
       <section className="rounded-md border border-border bg-card p-6">

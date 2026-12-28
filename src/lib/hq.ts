@@ -255,6 +255,7 @@ export const hqHead = (title: string) => ({
 export const taskStatuses = ["To do", "Mee bezig", "Wachten", "Klaar"] as const;
 export const estimates = [
   "5 minuten",
+  "10 minuten",
   "15 minuten",
   "30 minuten",
   "45 minuten",

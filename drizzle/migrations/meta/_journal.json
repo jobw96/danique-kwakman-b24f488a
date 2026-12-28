@@ -92,6 +92,20 @@
       "when": 1798483959310,
       "tag": "0012_hq_import_page",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798489977947,
+      "tag": "0013_hq_traject_checklist",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798490162665,
+      "tag": "0014_hq_traject_checklist_delete_fix",
+      "breakpoints": true
     }
   ]
 }

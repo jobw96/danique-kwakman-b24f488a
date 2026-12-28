@@ -12,6 +12,18 @@ import { ImportClients } from "@/components/hq/ImportClients";
 import { getHQActivity } from "@/lib/hq-activity.functions";
 import { activityOfKind, isNewActivity } from "@/lib/hq-activity";
 import { ActivityCards } from "@/components/hq/PersonActivity";
+import { getHQTrajectProgress } from "@/lib/hq-traject.functions";
+const trajectProgress = () => queryOptions({ queryKey: ["hq", "traject-progress"], queryFn: () => getHQTrajectProgress(), retry: false });
+type Progress = Awaited<ReturnType<typeof getHQTrajectProgress>>[number];
+function ProgressLine({ progress }: { progress: Progress | undefined }) {
+  if (!progress) return null;
+  return (
+    <p className="mt-1 text-xs" data-testid="traject-progress-line">
+      Checklist {progress.done} van {progress.total}
+      {progress.next ? ` · Volgende: ${progress.next.title}` : " · afgerond"}
+    </p>
+  );
+}
 import {
   Dialog,
   DialogContent,
@@ -59,6 +71,7 @@ export const Route = createFileRoute("/_authenticated/admin/klanten")({
       context.queryClient.ensureQueryData(clients(deps)),
       context.queryClient.ensureQueryData(collaborations()),
       context.queryClient.ensureQueryData(activity()),
+      context.queryClient.ensureQueryData(trajectProgress()),
     ]),
   head: () => hqHead("Klanten"),
   component: Clients,
@@ -81,6 +94,7 @@ function Clients() {
   const { data } = useSuspenseQuery(clients(deps));
   const { data: timeline } = useSuspenseQuery(collaborations());
   const { data: activityRows } = useSuspenseQuery(activity());
+  const { data: progress } = useSuspenseQuery(trajectProgress());
   const matchingActivity = activityRows.filter((row) => `${row.name} ${row.email ?? ""}`.toLocaleLowerCase("nl").includes(deps.q.trim().toLocaleLowerCase("nl")));
   const requests = activityOfKind(matchingActivity, "Aanvraag");
   const purchases = activityOfKind(matchingActivity, "Aankoop");
@@ -203,7 +217,7 @@ function Clients() {
                     <h3 className="text-base break-words">{c.name}</h3>
                   </div>
                   <div className="mt-3 space-y-2">
-                    {collaborationRows(timeline.purchases.filter((p) => p.client_id === c.id), "", deps.offer).map((p) => <div key={p.id} className="text-xs text-muted-foreground"><p>{offerLabel(p.offer)}</p><p className="mt-1" aria-label="Start- en einddatum">{compactPeriod(p.start_date, p.end_date)}</p></div>)}
+                    {collaborationRows(timeline.purchases.filter((p) => p.client_id === c.id), "", deps.offer).map((p) => <div key={p.id} className="text-xs text-muted-foreground"><p>{offerLabel(p.offer)}</p><p className="mt-1" aria-label="Start- en einddatum">{compactPeriod(p.start_date, p.end_date)}</p><ProgressLine progress={progress.find((x) => x.purchase_id === p.id)} /></div>)}
                   </div>
                   {c.email && <p className="text-xs text-muted-foreground break-all mt-2">{c.email}</p>}
                 </div>
@@ -258,6 +272,7 @@ function Clients() {
                 <p className="mt-2 text-sm">{offerLabel(p.offer)}</p>
                 <p className="mt-3 text-sm text-muted-foreground" aria-label="Start- en einddatum">{compactPeriod(p.start_date, p.end_date)}</p>
                 <p className="mt-2 text-xs text-muted-foreground">{collaborationStatus(p, timeline.today)}</p>
+                <ProgressLine progress={progress.find((x) => x.purchase_id === p.id)} />
               </Link>
             ))}
           </div>

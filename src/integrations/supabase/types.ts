@@ -1236,6 +1236,110 @@ export type Database = {
           },
         ]
       }
+      hq_traject_steps: {
+        Row: {
+          anchor: string
+          created_at: string
+          done: boolean
+          done_at: string | null
+          due_date: string | null
+          estimate: string | null
+          id: string
+          kind: string
+          offset_days: number
+          phase: string
+          position: number
+          purchase_id: string
+          task_id: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          anchor?: string
+          created_at?: string
+          done?: boolean
+          done_at?: string | null
+          due_date?: string | null
+          estimate?: string | null
+          id?: string
+          kind: string
+          offset_days?: number
+          phase: string
+          position: number
+          purchase_id: string
+          task_id?: string | null
+          title: string
+        }
+        Update: {
+          anchor?: string
+          created_at?: string
+          done?: boolean
+          done_at?: string | null
+          due_date?: string | null
+          estimate?: string | null
+          id?: string
+          kind?: string
+          offset_days?: number
+          phase?: string
+          position?: number
+          purchase_id?: string
+          task_id?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_traject_steps_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: false
+            referencedRelation: "hq_purchases"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "hq_traject_steps_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "hq_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hq_traject_template: {
+        Row: {
+          anchor: string
+          created_at: string
+          estimate: string | null
+          id: string
+          kind: string
+          offset_days: number
+          phase: string
+          position: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          anchor?: string
+          created_at?: string
+          estimate?: string | null
+          id?: string
+          kind: string
+          offset_days?: number
+          phase: string
+          position?: number
+          title: string
+        }
+        Update: {
+          anchor?: string
+          created_at?: string
+          estimate?: string | null
+          id?: string
+          kind?: string
+          offset_days?: number
+          phase?: string
+          position?: number
+          title?: string
+        }
+        Relationships: []
+      }
       hq_vat_returns: {
         Row: {
           filed_on: string
@@ -1417,6 +1521,16 @@ export type Database = {
       hq_save_week_review: {
         Args: { _source: string; _week_start: string }
         Returns: Json
+      }
+      hq_step_date: {
+        Args: {
+          _anchor: string
+          _created: string
+          _end: string
+          _offset: number
+          _start: string
+        }
+        Returns: string
       }
     }
     Enums: {
