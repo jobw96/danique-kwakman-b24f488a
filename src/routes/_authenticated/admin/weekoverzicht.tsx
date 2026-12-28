@@ -20,9 +20,11 @@ const reviews = () =>
   });
 const groups: { title: string; rows: [string, string][] }[] = [
   {
-    title: "Klanten",
+    title: "Klanten en leads",
     rows: [
       ["nieuwe_klanten", "Nieuwe klanten deze week"],
+      ["nieuwe_leads", "Nieuwe leads deze week"],
+      ["leads_open", "Open leads"],
       ["nieuwe_aankopen", "Nieuwe aankopen deze week"],
       ["klanten_nieuw", "Status Nieuw"],
       ["klanten_actief", "Status Actief"],

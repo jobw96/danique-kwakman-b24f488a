@@ -12,16 +12,18 @@ export function HQSelect({
   onChange,
   options,
   labels,
+  hideLabel,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   options: readonly string[];
   labels?: Record<string, string>;
+  hideLabel?: boolean;
 }) {
   return (
     <div className="space-y-1.5">
-      <span className="text-sm">{label}</span>
+      <span className={hideLabel ? "sr-only" : "text-sm"}>{label}</span>
       <Select value={value} onValueChange={onChange}>
         <SelectTrigger aria-label={label} className="bg-card">
           <SelectValue />

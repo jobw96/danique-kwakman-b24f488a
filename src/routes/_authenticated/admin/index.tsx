@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getHQSummary, getHQToday } from "@/lib/hq.functions";
-import { formatDay, formatTime, hqHead } from "@/lib/hq";
+import { formatDate, formatDay, formatTime, hqHead } from "@/lib/hq";
 import { Link } from "@/lib/router-compat";
 import { AddTask, TaskList } from "@/components/hq/Tasks";
 const summary = () =>
@@ -80,6 +80,22 @@ function Today() {
           <p className="text-sm">Geen afspraken vandaag.</p>
         )}
       </section>
+      {day.leads.length > 0 && (
+        <section className="rounded-md border border-border bg-card p-5">
+          <h2 className="font-serif text-2xl mb-3">Leads om op te volgen</h2>
+          <ul className="divide-y divide-border">
+            {day.leads.map((l) => (
+              <li key={l.id} className="py-3 text-sm flex flex-wrap gap-x-4">
+                <span>{formatDate(l.follow_up)}</span>
+                <Link to={`/admin/leads/${l.id}`} className="underline">
+                  {l.name}
+                </Link>
+                <span>{l.warmth}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="rounded-md border border-border bg-card p-5">
         <h2 className="font-serif text-2xl mb-3">Aandacht</h2>
         {day.attention.length ? (
@@ -90,9 +106,9 @@ function Today() {
                 className="py-3 text-sm grid sm:grid-cols-[220px_minmax(0,1fr)] gap-x-4 gap-y-1"
               >
                 <span>{a.label}</span>
-                {a.client_id ? (
+                {a.href || a.client_id ? (
                   <Link
-                    to={`/admin/klanten/${a.client_id}`}
+                    to={a.href ?? `/admin/klanten/${a.client_id}`}
                     className="underline break-words"
                   >
                     {a.detail}

@@ -6,6 +6,7 @@ import {
   ClipboardList,
   ListChecks,
   Wallet,
+  UserPlus,
   Users,
   Settings,
   LogOut,
@@ -58,6 +59,7 @@ export function HQLayout() {
             },
             { to: "/admin/klanten", label: "Klanten", icon: Users },
             { to: "/admin/taken", label: "Taken", icon: ListChecks },
+            { to: "/admin/leads", label: "Leads", icon: UserPlus },
             { to: "/admin/financien", label: "Financiën", icon: Wallet },
             {
               to: "/admin/instellingen",
@@ -77,7 +79,6 @@ export function HQLayout() {
           <div className="hidden lg:block pt-4 mt-2 border-t border-border">
             <p className="text-xs mb-3">Volgende fases</p>
             {[
-              "Leads",
               "Instagram",
               "Werkdagen",
               "Kennisbank",

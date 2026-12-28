@@ -159,6 +159,24 @@ function WeekPlan() {
         )}
       </section>
       <section className="rounded-md border border-border bg-card p-5">
+        <h2 className="font-serif text-2xl mb-3">Leads om op te volgen</h2>
+        {data.leads.length ? (
+          <ul className="divide-y divide-border">
+            {data.leads.map((l) => (
+              <li key={l.id} className="py-3 text-sm flex flex-wrap gap-x-4">
+                <span>{formatDate(l.follow_up)}</span>
+                <Link to={`/admin/leads/${l.id}`} className="underline">
+                  {l.name}
+                </Link>
+                <span>{l.warmth}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm">Geen leads met een opvolgdatum in deze week.</p>
+        )}
+      </section>
+      <section className="rounded-md border border-border bg-card p-5">
         <h2 className="font-serif text-2xl mb-2">Nog plannen</h2>
         <p className="text-xs mb-3">
           Nieuwe en actieve klanten zonder volgende afspraak.

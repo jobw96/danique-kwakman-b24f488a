@@ -50,6 +50,13 @@
       "when": 1798479823877,
       "tag": "0006_hq_pp_link_fix",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798480214669,
+      "tag": "0007_danique_hq_phase_four",
+      "breakpoints": true
     }
   ]
 }

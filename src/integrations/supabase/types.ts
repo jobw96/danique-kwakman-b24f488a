@@ -85,6 +85,25 @@ export type Database = {
         }
         Relationships: []
       }
+      hq_downloads: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
       hq_fixed_costs: {
         Row: {
           amount: number
@@ -139,6 +158,188 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      hq_lead_contacts: {
+        Row: {
+          channel: string
+          contact_date: string
+          created_at: string
+          id: string
+          lead_id: string
+          note: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel: string
+          contact_date: string
+          created_at?: string
+          id?: string
+          lead_id: string
+          note?: string
+        }
+        Update: {
+          channel?: string
+          contact_date?: string
+          created_at?: string
+          id?: string
+          lead_id?: string
+          note?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_lead_contacts_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "hq_leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hq_lead_downloads: {
+        Row: {
+          download_id: string
+          id: string
+          lead_id: string
+          requested_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          download_id: string
+          id?: string
+          lead_id: string
+          requested_at?: string
+        }
+        Update: {
+          download_id?: string
+          id?: string
+          lead_id?: string
+          requested_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_lead_downloads_download_id_fkey"
+            columns: ["download_id"]
+            isOneToOne: false
+            referencedRelation: "hq_downloads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "hq_lead_downloads_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "hq_leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hq_leads: {
+        Row: {
+          client_id: string | null
+          created_at: string
+          email: string | null
+          follow_up: string | null
+          id: string
+          instagram: string
+          interest: string | null
+          last_activity: string
+          mb_contact_id: number | null
+          name: string
+          source: string
+          status: string
+          updated_at: string
+          warmth: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_id?: string | null
+          created_at?: string
+          email?: string | null
+          follow_up?: string | null
+          id?: string
+          instagram?: string
+          interest?: string | null
+          last_activity?: string
+          mb_contact_id?: number | null
+          name: string
+          source?: string
+          status?: string
+          updated_at?: string
+          warmth?: string
+        }
+        Update: {
+          client_id?: string | null
+          created_at?: string
+          email?: string | null
+          follow_up?: string | null
+          id?: string
+          instagram?: string
+          interest?: string | null
+          last_activity?: string
+          mb_contact_id?: number | null
+          name?: string
+          source?: string
+          status?: string
+          updated_at?: string
+          warmth?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_leads_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "hq_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hq_mb_sources: {
+        Row: {
+          download_id: string | null
+          kind: string
+          mb_id: number
+          name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          download_id?: string | null
+          kind: string
+          mb_id: number
+          name?: string
+          updated_at?: string
+        }
+        Update: {
+          download_id?: string | null
+          kind?: string
+          mb_id?: number
+          name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_mb_sources_download_id_fkey"
+            columns: ["download_id"]
+            isOneToOne: false
+            referencedRelation: "hq_downloads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hq_mb_state: {
+        Row: {
+          singleton: boolean
+          synced_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          singleton?: boolean
+          synced_at?: string | null
+        }
+        Update: {
+          singleton?: boolean
+          synced_at?: string | null
+        }
+        Relationships: []
       }
       hq_owner: {
         Row: {
@@ -622,6 +823,7 @@ export type Database = {
       hq_create_checklist: { Args: { _purchase: string }; Returns: number }
       hq_has_access: { Args: Record<PropertyKey, never>; Returns: boolean }
       hq_import_clients: { Args: { rows: Json }; Returns: Json }
+      hq_leads_import: { Args: { _rows: Json }; Returns: Json }
       hq_plan_week: {
         Args: { _source: string; _week_start: string }
         Returns: Json

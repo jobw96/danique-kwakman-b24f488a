@@ -22,7 +22,9 @@ import {
   attentionItems,
   type HQTask,
   type HQPurchaseRow,
+  type Attention,
 } from "./hq";
+import { needsFollowUp } from "./hq-leads";
 
 const taskColumns =
   "id,title,client_id,purchase_id,planned_date,deadline,estimate,status,marker,optional,from_checklist,completed_at,hq_clients(name)";
@@ -367,6 +369,26 @@ export const getHQToday = createServerFn({ method: "GET" })
       .order("ordered_at", { ascending: false })
       .limit(50);
     if (failed.error) throw new Error("De betalingen konden niet worden geladen.");
+    const openLeads = await readAll<{
+      id: string;
+      name: string;
+      warmth: string;
+      status: string;
+      follow_up: string | null;
+      last_activity: string;
+    }>(
+      (from, to) =>
+        context.supabase
+          .from("hq_leads")
+          .select("id,name,warmth,status,follow_up,last_activity")
+          .eq("status", "Open")
+          .order("last_activity")
+          .order("id")
+          .range(from, to),
+      "De leads konden niet worden geladen.",
+      5000,
+    );
+    const waiting = openLeads.filter((l) => !l.follow_up && needsFollowUp(l, today));
     const start = amsterdamStart(today);
     const end = amsterdamStart(addDays(today, 1));
     return {
@@ -382,7 +404,21 @@ export const getHQToday = createServerFn({ method: "GET" })
         .sort((a, b) =>
           (a.next_appointment ?? "").localeCompare(b.next_appointment ?? ""),
         ),
-      attention: [
+      leads: openLeads
+        .filter((l) => l.follow_up && l.follow_up <= today)
+        .sort((a, b) => (a.follow_up ?? "").localeCompare(b.follow_up ?? "")),
+      attention: <Attention[]>[
+        ...(waiting.length
+          ? [
+              {
+                key: "leads-wachten",
+                label: "Lead niet opgevolgd",
+                detail: `${waiting.length} ${waiting.length === 1 ? "lead wacht" : "leads wachten"} langer dan 3 dagen`,
+                client_id: null,
+                href: "/admin/leads?opvolgen=ja",
+              },
+            ]
+          : []),
         ...(failed.data ?? []).map((o) => ({
           key: `pp-${o.order_id}`,
           label: "Betaling mislukt",
@@ -426,6 +462,16 @@ export const getHQWeek = createServerFn({ method: "GET" })
     ]);
     if (plan.error || weeks.error)
       throw new Error("De weekplanning kon niet worden geladen.");
+    const leads = await context.supabase
+      .from("hq_leads")
+      .select("id,name,warmth,follow_up")
+      .eq("status", "Open")
+      .gte("follow_up", week)
+      .lte("follow_up", addDays(week, 6))
+      .order("follow_up")
+      .order("id")
+      .limit(500);
+    if (leads.error) throw new Error("De leads konden niet worden geladen.");
     const start = amsterdamStart(week);
     const end = amsterdamStart(addDays(week, 7));
     const now = new Date().toISOString();
@@ -436,6 +482,7 @@ export const getHQWeek = createServerFn({ method: "GET" })
       weeks: (weeks.data ?? []).map((w) => w.week_start),
       canPlan: week === mondayOf(today) || week === nextWeekStart(today),
       tasks,
+      leads: leads.data ?? [],
       appointments: purchases
         .filter(
           (p) =>

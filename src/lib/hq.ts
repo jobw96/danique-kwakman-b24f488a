@@ -392,6 +392,7 @@ export type Attention = {
   label: string;
   detail: string;
   client_id: string | null;
+  href?: string;
 };
 /** Business signals for Vandaag. Archived clients never raise a signal. */
 export function attentionItems(
