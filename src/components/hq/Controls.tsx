@@ -57,6 +57,8 @@ export const inputClass =
   "w-full min-w-0 rounded-md border border-border bg-card px-3 py-2.5 text-sm focus:outline-2 focus:outline-primary";
 export const buttonClass =
   "inline-flex items-center justify-center gap-2 rounded-md border border-primary bg-card px-4 py-2.5 text-sm disabled:opacity-50";
+export const bigButtonClass =
+  "flex w-full items-center justify-center gap-3 rounded-md border border-primary bg-card px-4 py-5 text-lg";
 export function Message({ children }: { children: ReactNode }) {
   return (
     <p role="alert" className="text-sm border-l-2 border-primary pl-3 py-2">

@@ -13,12 +13,15 @@ import { formatDate, hqHead, hqLink } from "@/lib/hq";
 import { Link } from "@/lib/router-compat";
 import { buttonClass, Message } from "@/components/hq/Controls";
 import { FixedCosts, Pots, ProductRow } from "@/components/hq/Finance";
+import { Payout, VatQuarters } from "@/components/hq/Extras";
 
-const tabs = ["overzicht", "klanten", "potjes", "producten"] as const;
+const tabs = ["overzicht", "klanten", "uitbetalen", "btw", "potjes", "producten"] as const;
 type Tab = (typeof tabs)[number];
 const tabLabels: Record<Tab, string> = {
   overzicht: "Overzicht",
   klanten: "Per klant",
+  uitbetalen: "Uitbetalen",
+  btw: "Btw per kwartaal",
   potjes: "Potjes en vaste kosten",
   producten: "Producten en koppeling",
 };
@@ -413,6 +416,8 @@ function Finance() {
           </section>
         </>
       )}
+      {tab === "uitbetalen" && <Payout data={data} />}
+      {tab === "btw" && <VatQuarters data={data} />}
     </div>
   );
 }

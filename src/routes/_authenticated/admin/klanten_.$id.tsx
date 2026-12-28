@@ -18,6 +18,8 @@ import {
 } from "@/components/ui/dialog";
 import type { Database } from "@/integrations/supabase/types";
 import { ClientPayments } from "@/components/hq/Finance";
+import { ClientReview, ClientTests } from "@/components/hq/Extras";
+import { leadChannels, NO_CHANNEL } from "@/lib/hq-extras";
 const details = (id: string) =>
   queryOptions({
     queryKey: ["hq", "client", id],
@@ -90,6 +92,10 @@ function Detail() {
           <div>
             <dt>Telefoon</dt>
             <dd className="mt-1">{data.client.phone || "Niet ingevuld"}</dd>
+          </div>
+          <div>
+            <dt>Bron</dt>
+            <dd className="mt-1">{data.client.channel ?? NO_CHANNEL}</dd>
           </div>
         </dl>
       </section>
@@ -190,6 +196,14 @@ function Detail() {
         )}
       </section>
       <ClientPayments id={id} />
+      <ClientTests id={id} today={today} />
+      <ClientReview
+        key={`${data.client.review_asked_on}-${data.client.review_received}`}
+        id={id}
+        today={today}
+        askedOn={data.client.review_asked_on}
+        received={data.client.review_received}
+      />
       <section className="border border-border bg-card rounded-md p-5">
         <div className="flex flex-wrap justify-between gap-3 items-center mb-3">
           <h2 className="font-serif text-2xl">Taken</h2>
@@ -247,6 +261,8 @@ function Detail() {
                 ...data.client,
                 status: data.client.status as
                   "Nieuw" | "Actief" | "Nazorg" | "Gearchiveerd",
+                channel:
+                  leadChannels.find((c) => c === data.client.channel) ?? null,
               }}
               onSaved={() => setModal(null)}
             />

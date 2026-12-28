@@ -45,6 +45,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminFinancienRouteImport } from './routes/_authenticated/admin/financien'
 import { Route as AuthenticatedAdminInstagramRouteImport } from './routes/_authenticated/admin/instagram'
 import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin/instellingen'
+import { Route as AuthenticatedAdminInzichtenRouteImport } from './routes/_authenticated/admin/inzichten'
 import { Route as AuthenticatedAdminKennisbankRouteImport } from './routes/_authenticated/admin/kennisbank'
 import { Route as AuthenticatedAdminKlantenRouteImport } from './routes/_authenticated/admin/klanten'
 import { Route as AuthenticatedAdminLeadsRouteImport } from './routes/_authenticated/admin/leads'
@@ -250,6 +251,12 @@ const AuthenticatedAdminInstellingenRoute =
     path: '/instellingen',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminInzichtenRoute =
+  AuthenticatedAdminInzichtenRouteImport.update({
+    id: '/inzichten',
+    path: '/inzichten',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminKennisbankRoute =
   AuthenticatedAdminKennisbankRouteImport.update({
     id: '/kennisbank',
@@ -396,6 +403,7 @@ export interface FileRoutesByFullPath {
   '/admin/financien': typeof AuthenticatedAdminFinancienRoute
   '/admin/instagram': typeof AuthenticatedAdminInstagramRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/admin/inzichten': typeof AuthenticatedAdminInzichtenRoute
   '/admin/kennisbank': typeof AuthenticatedAdminKennisbankRoute
   '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/admin/leads': typeof AuthenticatedAdminLeadsRoute
@@ -451,6 +459,7 @@ export interface FileRoutesByTo {
   '/admin/financien': typeof AuthenticatedAdminFinancienRoute
   '/admin/instagram': typeof AuthenticatedAdminInstagramRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/admin/inzichten': typeof AuthenticatedAdminInzichtenRoute
   '/admin/kennisbank': typeof AuthenticatedAdminKennisbankRoute
   '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/admin/leads': typeof AuthenticatedAdminLeadsRoute
@@ -510,6 +519,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/financien': typeof AuthenticatedAdminFinancienRoute
   '/_authenticated/admin/instagram': typeof AuthenticatedAdminInstagramRoute
   '/_authenticated/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/_authenticated/admin/inzichten': typeof AuthenticatedAdminInzichtenRoute
   '/_authenticated/admin/kennisbank': typeof AuthenticatedAdminKennisbankRoute
   '/_authenticated/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/_authenticated/admin/leads': typeof AuthenticatedAdminLeadsRoute
@@ -568,6 +578,7 @@ export interface FileRouteTypes {
     | '/admin/financien'
     | '/admin/instagram'
     | '/admin/instellingen'
+    | '/admin/inzichten'
     | '/admin/kennisbank'
     | '/admin/klanten'
     | '/admin/leads'
@@ -623,6 +634,7 @@ export interface FileRouteTypes {
     | '/admin/financien'
     | '/admin/instagram'
     | '/admin/instellingen'
+    | '/admin/inzichten'
     | '/admin/kennisbank'
     | '/admin/klanten'
     | '/admin/leads'
@@ -681,6 +693,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/financien'
     | '/_authenticated/admin/instagram'
     | '/_authenticated/admin/instellingen'
+    | '/_authenticated/admin/inzichten'
     | '/_authenticated/admin/kennisbank'
     | '/_authenticated/admin/klanten'
     | '/_authenticated/admin/leads'
@@ -971,6 +984,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminInstellingenRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/inzichten': {
+      id: '/_authenticated/admin/inzichten'
+      path: '/inzichten'
+      fullPath: '/admin/inzichten'
+      preLoaderRoute: typeof AuthenticatedAdminInzichtenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/kennisbank': {
       id: '/_authenticated/admin/kennisbank'
       path: '/kennisbank'
@@ -1118,6 +1138,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminFinancienRoute: typeof AuthenticatedAdminFinancienRoute
   AuthenticatedAdminInstagramRoute: typeof AuthenticatedAdminInstagramRoute
   AuthenticatedAdminInstellingenRoute: typeof AuthenticatedAdminInstellingenRoute
+  AuthenticatedAdminInzichtenRoute: typeof AuthenticatedAdminInzichtenRoute
   AuthenticatedAdminKennisbankRoute: typeof AuthenticatedAdminKennisbankRoute
   AuthenticatedAdminKlantenRoute: typeof AuthenticatedAdminKlantenRoute
   AuthenticatedAdminLeadsRoute: typeof AuthenticatedAdminLeadsRoute
@@ -1135,6 +1156,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminFinancienRoute: AuthenticatedAdminFinancienRoute,
   AuthenticatedAdminInstagramRoute: AuthenticatedAdminInstagramRoute,
   AuthenticatedAdminInstellingenRoute: AuthenticatedAdminInstellingenRoute,
+  AuthenticatedAdminInzichtenRoute: AuthenticatedAdminInzichtenRoute,
   AuthenticatedAdminKennisbankRoute: AuthenticatedAdminKennisbankRoute,
   AuthenticatedAdminKlantenRoute: AuthenticatedAdminKlantenRoute,
   AuthenticatedAdminLeadsRoute: AuthenticatedAdminLeadsRoute,

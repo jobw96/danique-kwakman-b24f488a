@@ -7,6 +7,13 @@ export const Route = createFileRoute("/_authenticated/admin")({
     const { data, error } = await supabase.rpc("hq_has_access");
     if (error || !data) throw redirect({ to: "/auth" });
   },
-  head: () => hqHead("Privédashboard"),
+  // Home-screen install for HQ only; the public site keeps its own icons and has no manifest.
+  head: () => ({
+    ...hqHead("Privédashboard"),
+    links: [
+      { rel: "manifest", href: "/hq.webmanifest" },
+      { rel: "apple-touch-icon", href: "/hq-icon-180.png" },
+    ],
+  }),
   component: HQLayout,
 });

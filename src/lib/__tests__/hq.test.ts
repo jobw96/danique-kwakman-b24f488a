@@ -178,7 +178,7 @@ describe("Danique HQ fase 2", () => {
   });
   it("meldt een traject dat binnen 4 weken eindigt, niet daarna", () => {
     expect(labels([row({ end_date: "2027-01-25" })])).toEqual([
-      "Traject eindigt binnen 4 weken",
+      "Einde binnen 4 weken: nazorg of verlenging bespreken",
     ]);
     expect(labels([row({ end_date: "2027-01-26" })])).toEqual([]);
   });

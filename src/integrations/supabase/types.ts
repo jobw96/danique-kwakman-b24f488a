@@ -14,6 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
+      hq_aftercare: {
+        Row: {
+          created_at: string
+          purchase_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          purchase_id: string
+        }
+        Update: {
+          created_at?: string
+          purchase_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_aftercare_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: true
+            referencedRelation: "hq_purchases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       hq_checklist_items: {
         Row: {
           active: boolean
@@ -56,30 +80,39 @@ export type Database = {
       }
       hq_clients: {
         Row: {
+          channel: string | null
           created_at: string
           email: string
           id: string
           name: string
           phone: string
+          review_asked_on: string | null
+          review_received: boolean
           status: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          channel?: string | null
           created_at?: string
           email: string
           id?: string
           name: string
           phone?: string
+          review_asked_on?: string | null
+          review_received?: boolean
           status?: string
           updated_at?: string
         }
         Update: {
+          channel?: string | null
           created_at?: string
           email?: string
           id?: string
           name?: string
           phone?: string
+          review_asked_on?: string | null
+          review_received?: boolean
           status?: string
           updated_at?: string
         }
@@ -436,6 +469,7 @@ export type Database = {
       }
       hq_leads: {
         Row: {
+          channel: string | null
           client_id: string | null
           created_at: string
           email: string | null
@@ -443,7 +477,9 @@ export type Database = {
           id: string
           instagram: string
           interest: string | null
+          intro_date: string | null
           last_activity: string
+          lost_reason: string
           mb_contact_id: number | null
           name: string
           source: string
@@ -453,6 +489,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          channel?: string | null
           client_id?: string | null
           created_at?: string
           email?: string | null
@@ -460,7 +497,9 @@ export type Database = {
           id?: string
           instagram?: string
           interest?: string | null
+          intro_date?: string | null
           last_activity?: string
+          lost_reason?: string
           mb_contact_id?: number | null
           name: string
           source?: string
@@ -469,6 +508,7 @@ export type Database = {
           warmth?: string
         }
         Update: {
+          channel?: string | null
           client_id?: string | null
           created_at?: string
           email?: string | null
@@ -476,7 +516,9 @@ export type Database = {
           id?: string
           instagram?: string
           interest?: string | null
+          intro_date?: string | null
           last_activity?: string
+          lost_reason?: string
           mb_contact_id?: number | null
           name?: string
           source?: string
@@ -563,6 +605,7 @@ export type Database = {
         Row: {
           balance: number
           id: string
+          monthly: number
           name: string
           position: number
           target: number
@@ -572,6 +615,7 @@ export type Database = {
         Insert: {
           balance?: number
           id?: string
+          monthly?: number
           name: string
           position?: number
           target?: number
@@ -580,6 +624,7 @@ export type Database = {
         Update: {
           balance?: number
           id?: string
+          monthly?: number
           name?: string
           position?: number
           target?: number
@@ -880,6 +925,37 @@ export type Database = {
           },
         ]
       }
+      hq_settings: {
+        Row: {
+          capacity: number
+          mail_days: number[]
+          mail_enabled: boolean
+          mail_hour: number
+          mail_sent_on: string | null
+          singleton: boolean
+          tax_percent: number
+        }
+        ComputedFields: never
+        Insert: {
+          capacity?: number
+          mail_days?: number[]
+          mail_enabled?: boolean
+          mail_hour?: number
+          mail_sent_on?: string | null
+          singleton?: boolean
+          tax_percent?: number
+        }
+        Update: {
+          capacity?: number
+          mail_days?: number[]
+          mail_enabled?: boolean
+          mail_hour?: number
+          mail_sent_on?: string | null
+          singleton?: boolean
+          tax_percent?: number
+        }
+        Relationships: []
+      }
       hq_tasks: {
         Row: {
           client_id: string | null
@@ -946,6 +1022,76 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      hq_tests: {
+        Row: {
+          client_id: string
+          created_at: string
+          discussed_on: string | null
+          id: string
+          invoice_paid_on: string | null
+          invoice_received_on: string | null
+          kind: string
+          kit_sent_on: string | null
+          requested_on: string
+          result_in_on: string | null
+          returned_on: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          created_at?: string
+          discussed_on?: string | null
+          id?: string
+          invoice_paid_on?: string | null
+          invoice_received_on?: string | null
+          kind: string
+          kit_sent_on?: string | null
+          requested_on: string
+          result_in_on?: string | null
+          returned_on?: string | null
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          discussed_on?: string | null
+          id?: string
+          invoice_paid_on?: string | null
+          invoice_received_on?: string | null
+          kind?: string
+          kit_sent_on?: string | null
+          requested_on?: string
+          result_in_on?: string | null
+          returned_on?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_tests_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "hq_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hq_vat_returns: {
+        Row: {
+          filed_on: string
+          quarter: string
+        }
+        ComputedFields: never
+        Insert: {
+          filed_on: string
+          quarter: string
+        }
+        Update: {
+          filed_on?: string
+          quarter?: string
+        }
+        Relationships: []
       }
       hq_week_reviews: {
         Row: {
@@ -1072,6 +1218,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      hq_aftercare_sync: { Args: Record<PropertyKey, never>; Returns: number }
       hq_create_checklist: { Args: { _purchase: string }; Returns: number }
       hq_has_access: { Args: Record<PropertyKey, never>; Returns: boolean }
       hq_import_clients: { Args: { rows: Json }; Returns: Json }

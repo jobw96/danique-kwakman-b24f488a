@@ -135,7 +135,12 @@ function Detail() {
             [
               ["E-mail", lead.email ?? "Niet ingevuld"],
               ["Instagram", lead.instagram ? `@${lead.instagram}` : "Niet ingevuld"],
-              ["Bron", lead.source],
+              ["Bron", lead.channel ?? "Anders"],
+              ["Binnengekomen via", lead.source],
+              ["Kennismaking", lead.intro_date ? formatDate(lead.intro_date) : "Nog niet"],
+              ...(lead.status === "Afgesloten"
+                ? ([["Reden van afhaken", lead.lost_reason || "Niet ingevuld"]] as const)
+                : []),
               ["Interesse", lead.interest ?? NO_INTEREST],
               ["Warmte", lead.warmth],
               ["Status", lead.status],
@@ -229,6 +234,9 @@ function Detail() {
                 warmth: lead.warmth,
                 status: lead.status,
                 follow_up: lead.follow_up ?? "",
+                channel: lead.channel ?? "Anders",
+                intro_date: lead.intro_date ?? "",
+                lost_reason: lead.lost_reason,
               }}
               onSaved={() => setModal(null)}
             />

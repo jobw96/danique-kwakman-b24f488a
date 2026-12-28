@@ -4,6 +4,7 @@ import { getHQSummary, getHQToday } from "@/lib/hq.functions";
 import { formatDate, formatDay, formatTime, hqHead } from "@/lib/hq";
 import { Link } from "@/lib/router-compat";
 import { AddTask, TaskList } from "@/components/hq/Tasks";
+import { QuickAdd } from "@/components/hq/Extras";
 const summary = () =>
   queryOptions({
     queryKey: ["hq", "summary"],
@@ -47,6 +48,7 @@ function Today() {
         </div>
         <AddTask defaults={{ planned_date: day.today }} />
       </header>
+      <QuickAdd today={day.today} />
       <section className="rounded-md border border-border bg-card p-5">
         <h2 className="font-serif text-2xl mb-2">Taken van vandaag</h2>
         <TaskList

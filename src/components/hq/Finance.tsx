@@ -131,6 +131,7 @@ function PotForm({ pot, onDone }: { pot?: Pot; onDone: () => void }) {
     name: pot?.name ?? "",
     target: amountText(pot?.target ?? 0),
     balance: amountText(pot?.balance ?? 0),
+    monthly: amountText(pot?.monthly ?? 0),
   });
   const [error, setError] = useState("");
   const refresh = useRefresh();
@@ -141,7 +142,7 @@ function PotForm({ pot, onDone }: { pot?: Pot; onDone: () => void }) {
   const runSave = useServerFn(saveHQPot);
   const runDelete = useServerFn(deleteHQPot);
   const save = useMutation({
-    mutationFn: (data: { name: string; target: number; balance: number }) =>
+    mutationFn: (data: { name: string; target: number; balance: number; monthly: number }) =>
       runSave({ data: pot ? { ...data, id: pot.id } : data }),
     onSuccess: done,
     onError: (e) => setError(e.message),
@@ -159,11 +160,12 @@ function PotForm({ pot, onDone }: { pot?: Pot; onDone: () => void }) {
         e.preventDefault();
         const target = parseAmount(values.target);
         const balance = parseAmount(values.balance);
-        if (target === null || balance === null) {
+        const monthly = parseAmount(values.monthly);
+        if (target === null || balance === null || monthly === null) {
           setError("Vul bedragen in als 1250 of 1.250,50.");
           return;
         }
-        const parsed = potSchema.safeParse({ name: values.name, target, balance });
+        const parsed = potSchema.safeParse({ name: values.name, target, balance, monthly });
         if (!parsed.success) {
           setError(parsed.error.issues[0]?.message ?? "Controleer de velden.");
           return;
@@ -196,6 +198,16 @@ function PotForm({ pot, onDone }: { pot?: Pot; onDone: () => void }) {
             value={values.balance}
             onChange={(e) =>
               setValues((v) => ({ ...v, balance: e.target.value }))
+            }
+          />
+        </Field>
+        <Field label="Storting per maand (€)">
+          <input
+            className={inputClass}
+            inputMode="decimal"
+            value={values.monthly}
+            onChange={(e) =>
+              setValues((v) => ({ ...v, monthly: e.target.value }))
             }
           />
         </Field>

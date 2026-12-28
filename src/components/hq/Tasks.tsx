@@ -18,7 +18,7 @@ import {
   type HQTask,
 } from "@/lib/hq";
 import { Link } from "@/lib/router-compat";
-import { Field, HQSelect, inputClass, buttonClass, Message } from "./Controls";
+import { Field, HQSelect, inputClass, buttonClass, bigButtonClass, Message } from "./Controls";
 import {
   Dialog,
   DialogContent,
@@ -221,11 +221,13 @@ export function AddTask({
   lockClient,
   label = "Taak toevoegen",
   compact,
+  big,
 }: {
   defaults?: Defaults;
   lockClient?: boolean;
   label?: string;
   compact?: boolean;
+  big?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -233,11 +235,15 @@ export function AddTask({
       <button
         type="button"
         className={
-          compact ? "inline-flex items-center gap-1 text-sm underline" : buttonClass
+          big
+            ? bigButtonClass
+            : compact
+              ? "inline-flex items-center gap-1 text-sm underline"
+              : buttonClass
         }
         onClick={() => setOpen(true)}
       >
-        <Plus size={compact ? 14 : 16} />
+        <Plus size={big ? 22 : compact ? 14 : 16} />
         {label}
       </button>
       <TaskDialog

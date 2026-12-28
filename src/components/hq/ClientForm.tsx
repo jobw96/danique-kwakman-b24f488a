@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useNavigate } from "@tanstack/react-router";
 import { saveHQClient } from "@/lib/hq.functions";
 import { clientSchema, statuses } from "@/lib/hq";
+import { leadChannels, NO_CHANNEL } from "@/lib/hq-extras";
 import { Field, HQSelect, inputClass, buttonClass, Message } from "./Controls";
 import type { z } from "zod";
 export function ClientForm({
@@ -14,7 +15,7 @@ export function ClientForm({
   onSaved?: () => void;
 }) {
   const [values, setValues] = useState<z.infer<typeof clientSchema>>(
-    client ?? { name: "", email: "", phone: "", status: "Nieuw" },
+    client ?? { name: "", email: "", phone: "", status: "Nieuw", channel: null },
   );
   const [error, setError] = useState("");
   const cache = useQueryClient();
@@ -66,6 +67,17 @@ export function ClientForm({
         value={values.status}
         onChange={(status) =>
           setValues({ ...values, status: status as typeof values.status })
+        }
+      />
+      <HQSelect
+        label="Bron"
+        options={[NO_CHANNEL, ...leadChannels]}
+        value={values.channel ?? NO_CHANNEL}
+        onChange={(channel) =>
+          setValues({
+            ...values,
+            channel: leadChannels.find((c) => c === channel) ?? null,
+          })
         }
       />
       <p className="text-xs">

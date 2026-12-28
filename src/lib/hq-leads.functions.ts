@@ -27,10 +27,13 @@ export type HQLead = {
   client_id: string | null;
   last_activity: string;
   created_at: string;
+  channel: string | null;
+  intro_date: string | null;
+  lost_reason: string;
   hq_lead_downloads: { download_id: string; requested_at: string }[];
 };
 const leadColumns =
-  "id,name,email,instagram,source,interest,warmth,status,follow_up,client_id,last_activity,created_at";
+  "id,name,email,instagram,source,interest,warmth,status,follow_up,client_id,last_activity,created_at,channel,intro_date,lost_reason";
 
 export const listHQLeads = createServerFn({ method: "GET" })
   .middleware([requireHQ])

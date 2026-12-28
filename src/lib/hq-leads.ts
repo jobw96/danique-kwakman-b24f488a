@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { diffDays, dutchDate, isDate, offers } from "./hq";
+import { leadChannels } from "./hq-extras";
 
 // ---------- Fase 4: MailBlue en leads ----------
 export const warmths = ["Koud", "Lauw", "Warm", "Heet"] as const;
@@ -52,6 +53,9 @@ export const leadSchema = z
     warmth: z.enum(warmths),
     status: z.enum(leadStatuses),
     follow_up: optionalDate,
+    channel: z.enum(leadChannels).default("Anders"),
+    intro_date: optionalDate.default(null),
+    lost_reason: z.string().trim().max(120, "Houd de reden korter dan 120 tekens").default(""),
   })
   .superRefine((lead, ctx) => {
     if (!lead.email && !lead.instagram)

@@ -26,6 +26,10 @@ export const clientSchema = z.object({
     .max(254),
   phone: z.string().trim().max(40).default(""),
   status: z.enum(statuses).default("Nieuw"),
+  channel: z
+    .enum(["Website", "Instagram", "Doorverwijzing", "Gratis download", "Anders"])
+    .nullable()
+    .default(null),
 });
 export const isDate = (v: string) =>
   /^\d{4}-\d{2}-\d{2}$/.test(v) &&
@@ -172,6 +176,7 @@ export const fieldLabels: Record<(typeof importFields)[number], string> = {
   total_sessions: "Totaal afspraken",
 };
 export const importRowSchema = clientSchema
+  .omit({ channel: true })
   .extend({
     offer: z.enum(offers).optional(),
     start_date: date.optional(),
@@ -428,7 +433,7 @@ export function attentionItems(
       p.end_date >= today &&
       p.end_date <= addDays(today, 28)
     )
-      add(rest, "einde", "Traject eindigt binnen 4 weken");
+      add(rest, "einde", "Einde binnen 4 weken: nazorg of verlenging bespreken");
   }
   for (const t of overdueTasks)
     if (t.deadline && t.deadline < today)

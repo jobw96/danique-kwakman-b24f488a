@@ -12,6 +12,7 @@ import {
   type FinanceOrder,
   type FinanceSubscription,
 } from "./hq-finance";
+import { vatQuarters } from "./hq-extras";
 
 const orderColumns =
   "order_id,email,name,title,status,amount_excl,amount_incl,ordered_at,paid_at,client_id,subscription_id";
@@ -24,7 +25,7 @@ export const getHQFinance = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const db = context.supabase;
     const today = dutchToday();
-    const [orders, subscriptions, products, pots, costs, state, event] =
+    const [orders, subscriptions, products, pots, costs, state, event, settings, filed] =
       await Promise.all([
         readAll<FinanceOrder>(
           (from, to) =>
@@ -59,8 +60,13 @@ export const getHQFinance = createServerFn({ method: "GET" })
           .order("received_at", { ascending: false })
           .limit(1)
           .maybeSingle(),
+        db.from("hq_settings").select("tax_percent").single(),
+        db.from("hq_vat_returns").select("quarter,filed_on").limit(200),
       ]);
-    if (products.error || pots.error || costs.error || state.error || event.error)
+    if (
+      products.error || pots.error || costs.error || state.error || event.error ||
+      settings.error || filed.error
+    )
       throw new Error("Financiën kon niet worden geladen.");
     const months = financeMonths(orders, subscriptions, today);
     const clients = financeClients(orders, subscriptions, today);
@@ -86,6 +92,9 @@ export const getHQFinance = createServerFn({ method: "GET" })
       pots: pots.data ?? [],
       costs: costs.data ?? [],
       costTotals: costTotals(costs.data ?? []),
+      taxPercent: Number(settings.data.tax_percent),
+      vat: vatQuarters(orders, today),
+      filed: filed.data ?? [],
       syncedAt: state.data?.synced_at ?? null,
       lastEventAt: event.data?.received_at ?? null,
       webhookReady: Boolean(process.env["PLUGPAY_WEBHOOK_KEY"]),
@@ -96,7 +105,9 @@ export const syncHQPlugPay = createServerFn({ method: "POST" })
   .middleware([requireHQ])
   .handler(async ({ context }) => {
     const { syncPlugPay } = await import("./plugpay.server");
-    return await syncPlugPay(context.supabase);
+    const result = await syncPlugPay(context.supabase);
+    await context.supabase.rpc("hq_aftercare_sync");
+    return result;
   });
 
 export const saveHQProduct = createServerFn({ method: "POST" })
@@ -130,6 +141,7 @@ export const saveHQPot = createServerFn({ method: "POST" })
       name: data.name,
       target: data.target,
       balance: data.balance,
+      monthly: data.monthly,
       updated_at: new Date().toISOString(),
     };
     const { error } = data.id

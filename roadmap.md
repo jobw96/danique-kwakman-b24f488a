@@ -102,3 +102,21 @@
 
 - [x] Danique HQ fase 5: Instagram-pagina (volgers, groei, bereik, weergaven, posts, doel 5000, uitleg voor Meta, waarschuwing bij verlopen koppeling), Werkdagen als gewerkte uren per dag met totaal per week en maand (keuze Danique), Kennisbank met standaardteksten, veelgestelde vragen, aanbod en prijzen en snelle links; met Daniques account gecontroleerd op computer en telefoon, proefgegevens verwijderd.
 - [ ] Danique HQ fase 5: Instagram ophalen is alleen met nagebootste antwoorden getest; wacht op Daniques toegangscode van Meta (geheim INSTAGRAM_ACCESS_TOKEN) en daarna een echte proef. De vier snelle links zijn door mij ingevuld en door Danique na te lopen.
+
+- [x] Danique HQ fase 6.1: bron per lead en klant, overzicht van kennismaking naar klant per maand en per bron met afhakers en reden.
+- [x] Danique HQ fase 6.2: ruimte voor nieuwe klanten, 12 maanden vooruit, met instelbaar aantal actieve klanten.
+- [x] Danique HQ fase 6.3: onderzoeken volgen per klant (alleen status en datum, nooit uitslagen), Salt-factuur bij bloedonderzoek, signaal na 3 weken stilstand.
+- [x] Danique HQ fase 6.4: nazorg en verlenging: signaal 4 weken voor einde, taken na 1 en 3 maanden zonder dubbelingen met de checklist.
+- [x] Danique HQ fase 6.5: schatting "wat kan ik mezelf uitbetalen" bij Financiën, stap voor stap.
+- [x] Danique HQ fase 6.6: btw per kwartaal met herinnering voor de aangifte en CSV-export.
+- [x] Danique HQ fase 6.7: ochtendmail op werkdagen om 07:00 naar info@daniquekwakman.nl, alleen voornamen, dagen en tijd aanpasbaar en uit te zetten.
+- [x] Danique HQ fase 6.8: reviews per klant (gevraagd op, ontvangen) met signaal na afgerond traject.
+- [x] Danique HQ fase 6.9: /admin installeerbaar op het beginscherm met grote knoppen voor nieuwe lead en nieuwe taak; login verplicht, geen klantgegevens offline.
+
+- [ ] Danique HQ ontwerp: rustige, luchtige planner voor heel /admin (Soft White met subtiel stippenpatroon, witte kaarten met dunne Sand-randen, kleine labels in hoofdletters, één uitlegregel onder elke paginakop); functies blijven gelijk.
+- [ ] Danique HQ ontwerp: inklapbaar menu links met groepen PLANNEN, KLANTEN, BEDRIJF en onderaan Instellingen; actieve pagina met Water-rand of -balkje.
+- [ ] Danique HQ ontwerp: snelle invoerbalk "Nieuwe taak of lead" bovenaan elke pagina.
+- [ ] Danique HQ: Jaaroverzicht met 12 maandkaarten (startende en eindigende trajecten, verwachte inkomsten, lanceringen, belangrijke data), schakelen tussen jaren.
+- [ ] Danique HQ: Projecten als kaarten (foto, categorie, status, voortgangsbalk, "x van y stappen", volgende stap afvinken); stappen met een datum komen ook bij Taken.
+- [x] Danique HQ fase 6 gecontroleerd met Daniques account en een tijdelijke proefklant op computer en telefoon (proefklant verwijderd); opvolgtaken zonder dubbelingen getest in een teruggedraaide proefdraai; één proefmail verstuurd.
+- [ ] Danique HQ fase 6: ochtendmail en automatische opvolgtaken draaien pas na publiceren (elk uur een controle); Danique vult capaciteit, percentage inkomstenbelasting en stortingen per potje zelf in.

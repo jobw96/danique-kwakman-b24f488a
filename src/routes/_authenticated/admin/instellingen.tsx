@@ -1,4 +1,5 @@
 import { ChecklistEditor } from "@/components/hq/ChecklistEditor";
+import { MailSettings } from "@/components/hq/Extras";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -201,6 +202,7 @@ function Settings() {
       </section>
       {message && <Message>{message}</Message>}
       <ChecklistEditor />
+      <MailSettings />
       <section className="text-sm">
         <h2 className="font-serif text-2xl mb-3">Gegevens en koppelingen</h2>
         <p>

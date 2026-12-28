@@ -17,6 +17,7 @@ import {
   warmths,
 } from "@/lib/hq-leads";
 import { offers } from "@/lib/hq";
+import { leadChannels } from "@/lib/hq-extras";
 import { Field, HQSelect, inputClass, buttonClass, Message } from "./Controls";
 
 export type LeadValues = {
@@ -28,6 +29,9 @@ export type LeadValues = {
   warmth: string;
   status: string;
   follow_up: string;
+  channel: string;
+  intro_date: string;
+  lost_reason: string;
 };
 const empty: LeadValues = {
   name: "",
@@ -38,6 +42,9 @@ const empty: LeadValues = {
   warmth: "Koud",
   status: "Open",
   follow_up: "",
+  channel: "Instagram",
+  intro_date: "",
+  lost_reason: "",
 };
 export function LeadForm({
   lead,
@@ -106,6 +113,12 @@ export function LeadForm({
         </Field>
         <HQSelect
           label="Bron"
+          value={values.channel}
+          onChange={set("channel")}
+          options={leadChannels}
+        />
+        <HQSelect
+          label="Binnengekomen via"
           value={values.source}
           onChange={set("source")}
           options={leadSources}
@@ -136,7 +149,26 @@ export function LeadForm({
             onChange={(e) => set("follow_up")(e.target.value)}
           />
         </Field>
+        <Field label="Kennismaking gehad op (optioneel)">
+          <input
+            type="date"
+            className={inputClass}
+            value={values.intro_date}
+            onChange={(e) => set("intro_date")(e.target.value)}
+          />
+        </Field>
       </div>
+      {values.status === "Afgesloten" && (
+        <Field label="Reden van afhaken (optioneel, zakelijk)">
+          <input
+            className={inputClass}
+            maxLength={120}
+            placeholder="Bijvoorbeeld: prijs, timing, geen reactie"
+            value={values.lost_reason}
+            onChange={(e) => set("lost_reason")(e.target.value)}
+          />
+        </Field>
+      )}
       {error && <Message>{error}</Message>}
       <button className={buttonClass} disabled={save.isPending}>
         {save.isPending ? "Bezig…" : "Lead opslaan"}

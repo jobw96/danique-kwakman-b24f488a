@@ -33,6 +33,7 @@ export const potSchema = z.object({
   name: z.string().trim().min(1, "Vul een naam in").max(60),
   target: money.min(0, "Het doelbedrag kan niet negatief zijn"),
   balance: money,
+  monthly: money.min(0, "De storting kan niet negatief zijn").default(0),
 });
 export const costSchema = z.object({
   name: z.string().trim().min(1, "Vul een naam in").max(80),

@@ -26,6 +26,7 @@ import {
 } from "./hq";
 import { needsFollowUp } from "./hq-leads";
 import { linkWarning } from "./hq-instagram";
+import { extraAttention } from "./hq-signals.server";
 
 const taskColumns =
   "id,title,client_id,purchase_id,planned_date,deadline,estimate,status,marker,optional,from_checklist,completed_at,hq_clients(name)";
@@ -221,6 +222,8 @@ export const saveHQPurchase = createServerFn({ method: "POST" })
       });
       checklist = created.error ? null : created.data;
     }
+    // Follow-up tasks after the checklist, so the two never double up.
+    await context.supabase.rpc("hq_aftercare_sync");
     return { id: row.id, checklist };
   });
 export const importHQClients = createServerFn({ method: "POST" })
@@ -396,6 +399,7 @@ export const getHQToday = createServerFn({ method: "GET" })
       .maybeSingle();
     if (instagram.error) throw new Error("De Instagram-status kon niet worden geladen.");
     const igWarning = instagram.data ? linkWarning(instagram.data, Date.now()) : null;
+    const extras = await extraAttention(context.supabase, today);
     const start = amsterdamStart(today);
     const end = amsterdamStart(addDays(today, 1));
     return {
@@ -444,6 +448,7 @@ export const getHQToday = createServerFn({ method: "GET" })
           client_id: o.client_id,
         })),
         ...attentionItems(purchases, overdue, today, now),
+        ...extras,
       ],
     };
   });
