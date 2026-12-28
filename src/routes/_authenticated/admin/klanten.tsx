@@ -4,7 +4,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Plus, Upload, ArrowUpRight, CalendarRange, FileText, LayoutGrid } from "lucide-react";
 import { listHQClients } from "@/lib/hq.functions";
-import { hqHead, offers, statuses } from "@/lib/hq";
+import { hqHead, offers, statuses, clientViews } from "@/lib/hq";
 import { Link } from "@/lib/router-compat";
 import { HQSelect, inputClass, buttonClass } from "@/components/hq/Controls";
 import { ClientForm } from "@/components/hq/ClientForm";
@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dialog";
 const clients = (data: {
   q: string;
-  status?: (typeof statuses)[number];
+  status?: (typeof statuses)[number] | (typeof clientViews)[number];
   offer?: (typeof offers)[number];
   page: number;
 }) =>
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/_authenticated/admin/klanten")({
   }),
   loaderDeps: ({ search }) => ({
     q: (search.q ?? "").slice(0, 120),
-    status: statuses.find((s) => s === search.status),
+    status: [...clientViews, ...statuses].find((s) => s === search.status) ?? "Actieve klanten",
     offer: offers.find((o) => o === search.offer),
     page: Math.min(100000, Math.max(1, Math.floor(search.page ?? 1))),
   }),
@@ -57,7 +57,7 @@ function Clients() {
   const navigate = Route.useNavigate();
   const deps = {
     q: (search.q ?? "").slice(0, 120),
-    status: statuses.find((s) => s === search.status),
+    status: [...clientViews, ...statuses].find((s) => s === search.status) ?? "Actieve klanten",
     offer: offers.find((o) => o === search.offer),
     page: Math.min(100000, Math.max(1, Math.floor(search.page ?? 1))),
   };
@@ -136,12 +136,12 @@ function Clients() {
           <p className="text-sm text-muted-foreground">{data.count} klanten gevonden</p>
         </div>
         <nav aria-label="Klantstatus" className="flex flex-wrap gap-2 border-b border-border pb-4">
-          {["Alle klanten", ...statuses].map((status) => {
-            const active = status === (deps.status ?? "Alle klanten");
+          {clientViews.map((status) => {
+            const active = status === deps.status;
             const params = new URLSearchParams();
             if (deps.q) params.set("q", deps.q);
             if (deps.offer) params.set("offer", deps.offer);
-            if (status !== "Alle klanten") params.set("status", status);
+            params.set("status", status);
             return (
               <Link
                 key={status}

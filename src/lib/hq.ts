@@ -10,6 +10,12 @@ export const offers = [
   "Losse 1:1 call",
 ] as const;
 export const statuses = ["Nieuw", "Actief", "Nazorg", "Gearchiveerd"] as const;
+export const clientViews = ["Actieve klanten", "Nazorg", "Gearchiveerd", "Alle klanten"] as const;
+export function clientViewStatuses(view: string): (typeof statuses)[number][] {
+  if (view === "Actieve klanten") return ["Nieuw", "Actief"];
+  if (view === "Alle klanten") return [];
+  return statuses.filter((status) => status === view);
+}
 export const payments = [
   "Openstaand",
   "Deels betaald",

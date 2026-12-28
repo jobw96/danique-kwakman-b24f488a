@@ -9,6 +9,7 @@ import {
   importRowSchema,
   offers,
   statuses,
+  clientViewStatuses,
   taskSchema,
   taskStatuses,
   checklistItemSchema,
@@ -57,7 +58,7 @@ export const listHQClients = createServerFn({ method: "GET" })
   .inputValidator(
     z.object({
       q: z.string().max(120).default(""),
-      status: z.enum(statuses).optional(),
+      status: z.enum([...statuses, "Actieve klanten", "Alle klanten"]).optional(),
       offer: z.enum(offers).optional(),
       page: z.number().int().min(1).max(100000).default(1),
     }),
@@ -71,7 +72,8 @@ export const listHQClients = createServerFn({ method: "GET" })
       .select(columns, { count: "exact" })
       .order("name")
       .order("id");
-    if (data.status) query = query.eq("status", data.status);
+    const selectedStatuses = clientViewStatuses(data.status ?? "Alle klanten");
+    if (selectedStatuses.length) query = query.in("status", selectedStatuses);
     if (data.offer) query = query.eq("hq_purchases.offer", data.offer);
     if (data.q.trim())
       query = query.ilike("name", `%${data.q.replace(/[%_\\]/g, "")}%`);

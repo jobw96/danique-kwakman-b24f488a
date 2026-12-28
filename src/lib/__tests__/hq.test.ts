@@ -7,6 +7,7 @@ import {
   remainingWeeks,
   homeTasks,
   homeAttention,
+  clientViewStatuses,
 } from "../hq";
 const purchase = {
   client_id: "00000000-0000-4000-8000-000000000000",
@@ -19,6 +20,12 @@ const purchase = {
   total_sessions: 5,
 };
 describe("Danique HQ bedrijfsregels", () => {
+  it("neemt nieuwe klanten mee in actieve klanten en toont iedereen bij alle klanten", () => {
+    expect(clientViewStatuses("Actieve klanten")).toEqual(["Nieuw", "Actief"]);
+    expect(clientViewStatuses("Alle klanten")).toEqual([]);
+    expect(clientViewStatuses("Nazorg")).toEqual(["Nazorg"]);
+    expect(clientViewStatuses("Gearchiveerd")).toEqual(["Gearchiveerd"]);
+  });
   it("toont op de startpagina maximaal drie taken in totaal, ook met oudere taken", () => {
     const tasks = Array.from({ length: 8 }, (_, i) => ({
       title: `Taak ${i}`, status: "To do", planned_date: i < 3 ? "2026-12-27" : "2026-12-28",
