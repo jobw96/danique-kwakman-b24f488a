@@ -9,11 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as LayoutRouteImport } from './routes/_layout'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DarmtherapieTrajectRouteImport } from './routes/darmtherapie-traject'
 import { Route as EBookRouteImport } from './routes/e-book'
 import { Route as EBookReceptenSnacksRouteImport } from './routes/e-book-recepten-snacks'
 import { Route as LinktreeRouteImport } from './routes/linktree'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutBehandelingenRouteImport } from './routes/_layout/behandelingen'
 import { Route as LayoutBloedsuikertrajectRouteImport } from './routes/_layout/bloedsuikertraject'
@@ -37,6 +41,7 @@ import { Route as LayoutPrivacyRouteImport } from './routes/_layout/privacy'
 import { Route as LayoutSamenwerkingRouteImport } from './routes/_layout/samenwerking'
 import { Route as LayoutTermsRouteImport } from './routes/_layout/terms'
 import { Route as LayoutWebshopRouteImport } from './routes/_layout/webshop'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as LayoutBlogIndexRouteImport } from './routes/_layout/blog/index'
 import { Route as LayoutBlogSlugRouteImport } from './routes/_layout/blog/$slug'
 import { Route as LayoutKlachtenIndexRouteImport } from './routes/_layout/klachten/index'
@@ -46,8 +51,17 @@ import { Route as LayoutReceptenSlugRouteImport } from './routes/_layout/recepte
 import { Route as LayoutWebshopNourishYourBodyRouteImport } from './routes/_layout/webshop_.nourish-your-body'
 import { Route as LayoutKlachtenOnderdeelCategoryRouteImport } from './routes/_layout/klachten/onderdeel/$category'
 
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_layout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DarmtherapieTrajectRoute = DarmtherapieTrajectRouteImport.update({
@@ -69,6 +83,16 @@ const LinktreeRoute = LinktreeRouteImport.update({
   id: '/linktree',
   path: '/linktree',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const LayoutIndexRoute = LayoutIndexRouteImport.update({
   id: '/',
@@ -188,6 +212,11 @@ const LayoutWebshopRoute = LayoutWebshopRouteImport.update({
   path: '/webshop',
   getParentRoute: () => LayoutRoute,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const LayoutBlogIndexRoute = LayoutBlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -233,10 +262,13 @@ const LayoutKlachtenOnderdeelCategoryRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
+  '/auth': typeof AuthRoute
   '/darmtherapie-traject': typeof DarmtherapieTrajectRoute
   '/e-book': typeof EBookRoute
   '/e-book-recepten-snacks': typeof EBookReceptenSnacksRoute
   '/linktree': typeof LinktreeRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/behandelingen': typeof LayoutBehandelingenRoute
   '/bloedsuikertraject': typeof LayoutBloedsuikertrajectRoute
   '/contact': typeof LayoutContactRoute
@@ -263,16 +295,20 @@ export interface FileRoutesByFullPath {
   '/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/recepten/$slug': typeof LayoutReceptenSlugRoute
   '/webshop/nourish-your-body': typeof LayoutWebshopNourishYourBodyRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/blog/': typeof LayoutBlogIndexRoute
   '/klachten/': typeof LayoutKlachtenIndexRoute
   '/recepten/': typeof LayoutReceptenIndexRoute
   '/klachten/onderdeel/$category': typeof LayoutKlachtenOnderdeelCategoryRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof LayoutIndexRoute
+  '/auth': typeof AuthRoute
   '/darmtherapie-traject': typeof DarmtherapieTrajectRoute
   '/e-book': typeof EBookRoute
   '/e-book-recepten-snacks': typeof EBookReceptenSnacksRoute
   '/linktree': typeof LinktreeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/behandelingen': typeof LayoutBehandelingenRoute
   '/bloedsuikertraject': typeof LayoutBloedsuikertrajectRoute
   '/contact': typeof LayoutContactRoute
@@ -295,11 +331,11 @@ export interface FileRoutesByTo {
   '/samenwerking': typeof LayoutSamenwerkingRoute
   '/terms': typeof LayoutTermsRoute
   '/webshop': typeof LayoutWebshopRoute
-  '/': typeof LayoutIndexRoute
   '/blog/$slug': typeof LayoutBlogSlugRoute
   '/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/recepten/$slug': typeof LayoutReceptenSlugRoute
   '/webshop/nourish-your-body': typeof LayoutWebshopNourishYourBodyRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/blog': typeof LayoutBlogIndexRoute
   '/klachten': typeof LayoutKlachtenIndexRoute
   '/recepten': typeof LayoutReceptenIndexRoute
@@ -307,11 +343,15 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_layout': typeof LayoutRouteWithChildren
+  '/auth': typeof AuthRoute
   '/darmtherapie-traject': typeof DarmtherapieTrajectRoute
   '/e-book': typeof EBookRoute
   '/e-book-recepten-snacks': typeof EBookReceptenSnacksRoute
   '/linktree': typeof LinktreeRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_layout/behandelingen': typeof LayoutBehandelingenRoute
   '/_layout/bloedsuikertraject': typeof LayoutBloedsuikertrajectRoute
   '/_layout/contact': typeof LayoutContactRoute
@@ -339,6 +379,7 @@ export interface FileRoutesById {
   '/_layout/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/_layout/recepten/$slug': typeof LayoutReceptenSlugRoute
   '/_layout/webshop_/nourish-your-body': typeof LayoutWebshopNourishYourBodyRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_layout/blog/': typeof LayoutBlogIndexRoute
   '/_layout/klachten/': typeof LayoutKlachtenIndexRoute
   '/_layout/recepten/': typeof LayoutReceptenIndexRoute
@@ -348,10 +389,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/darmtherapie-traject'
     | '/e-book'
     | '/e-book-recepten-snacks'
     | '/linktree'
+    | '/reset-password'
+    | '/admin'
     | '/behandelingen'
     | '/bloedsuikertraject'
     | '/contact'
@@ -378,16 +422,20 @@ export interface FileRouteTypes {
     | '/klachten/$slug'
     | '/recepten/$slug'
     | '/webshop/nourish-your-body'
+    | '/admin/'
     | '/blog/'
     | '/klachten/'
     | '/recepten/'
     | '/klachten/onderdeel/$category'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
+    | '/auth'
     | '/darmtherapie-traject'
     | '/e-book'
     | '/e-book-recepten-snacks'
     | '/linktree'
+    | '/reset-password'
     | '/behandelingen'
     | '/bloedsuikertraject'
     | '/contact'
@@ -410,22 +458,26 @@ export interface FileRouteTypes {
     | '/samenwerking'
     | '/terms'
     | '/webshop'
-    | '/'
     | '/blog/$slug'
     | '/klachten/$slug'
     | '/recepten/$slug'
     | '/webshop/nourish-your-body'
+    | '/admin'
     | '/blog'
     | '/klachten'
     | '/recepten'
     | '/klachten/onderdeel/$category'
   id:
     | '__root__'
+    | '/_authenticated'
     | '/_layout'
+    | '/auth'
     | '/darmtherapie-traject'
     | '/e-book'
     | '/e-book-recepten-snacks'
     | '/linktree'
+    | '/reset-password'
+    | '/_authenticated/admin'
     | '/_layout/behandelingen'
     | '/_layout/bloedsuikertraject'
     | '/_layout/contact'
@@ -453,6 +505,7 @@ export interface FileRouteTypes {
     | '/_layout/klachten/$slug'
     | '/_layout/recepten/$slug'
     | '/_layout/webshop_/nourish-your-body'
+    | '/_authenticated/admin/'
     | '/_layout/blog/'
     | '/_layout/klachten/'
     | '/_layout/recepten/'
@@ -460,20 +513,37 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   LayoutRoute: typeof LayoutRouteWithChildren
+  AuthRoute: typeof AuthRoute
   DarmtherapieTrajectRoute: typeof DarmtherapieTrajectRoute
   EBookRoute: typeof EBookRoute
   EBookReceptenSnacksRoute: typeof EBookReceptenSnacksRoute
   LinktreeRoute: typeof LinktreeRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_layout': {
       id: '/_layout'
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof LayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/darmtherapie-traject': {
@@ -503,6 +573,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/linktree'
       preLoaderRoute: typeof LinktreeRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_layout/': {
       id: '/_layout/'
@@ -665,6 +749,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutWebshopRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_layout/blog/': {
       id: '/_layout/blog/'
       path: '/blog'
@@ -723,6 +814,28 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface LayoutRouteChildren {
   LayoutBehandelingenRoute: typeof LayoutBehandelingenRoute
@@ -796,11 +909,14 @@ const LayoutRouteWithChildren =
   LayoutRoute._addFileChildren(LayoutRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   LayoutRoute: LayoutRouteWithChildren,
+  AuthRoute: AuthRoute,
   DarmtherapieTrajectRoute: DarmtherapieTrajectRoute,
   EBookRoute: EBookRoute,
   EBookReceptenSnacksRoute: EBookReceptenSnacksRoute,
   LinktreeRoute: LinktreeRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

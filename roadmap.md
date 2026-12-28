@@ -1,6 +1,8 @@
 # Roadmap
 
-- [ ] MailBlue: veilig invoerveld voor API-sleutel en API-URL aanbieden; koppeling pas in fase 4.
+- [ ] Plug&Pay: veilig invoerveld voor API-token aanbieden; koppeling en webhook pas in fase 3.
+
+- [x] MailBlue: API-sleutel en API-URL veilig opgeslagen via het invoerveld; koppeling pas in fase 4.
 
 - [ ] Danique HQ fase 1: beveiligde toegang uitsluitend voor info@daniquekwakman.nl, zonder extra eigen profiel, en klantenbeheer met meerdere aankopen, voortgang en CSV-import. Na fase 1 stoppen voor haar test en akkoord.
 
