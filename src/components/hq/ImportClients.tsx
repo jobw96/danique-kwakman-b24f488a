@@ -47,6 +47,7 @@ export function ImportClients({ onSaved }: { onSaved: () => void }) {
     setResult("");
     setConfirmed(false);
     try {
+      if (file.size > 1_000_000) throw new Error("Het bestand is te groot. Importeer maximaal 200 rijen per keer.");
       const data = parseCsv(await file.text());
       setCsv(data);
       const initial: typeof mapping = {};
@@ -75,7 +76,7 @@ export function ImportClients({ onSaved }: { onSaved: () => void }) {
           rows.push(mapCsvRow(row, mapping));
         } catch {
           throw new Error(
-            `Rij ${i + 2}: controleer naam, e-mail, status, aanbod, datums en afspraken. Datums: JJJJ-MM-DD.`,
+            `Rij ${i + 2}: controleer naam, e-mail, status, aanbod, datums en afspraken. Datums: JJJJ-MM-DD. Een afspraak gebruikt bijvoorbeeld 2027-01-04T10:00:00+01:00.`,
           );
         }
       });

@@ -46,6 +46,16 @@ describe("Danique HQ bedrijfsregels", () => {
     expect(
       purchaseSchema.safeParse({ ...purchase, end_date: "2026-12-01" }).success,
     ).toBe(false));
+  it("weigert een ongeldige kalenderdatum zonder te crashen", () =>
+    expect(
+      purchaseSchema.safeParse({ ...purchase, end_date: "2027-02-30" }).success,
+    ).toBe(false));
+  it("neemt de volgende afspraak mee uit gekoppelde CSV-kolommen", () =>
+    expect(
+      mapCsvRow(["Test", "test@example.test", "2027-01-04T10:00:00+01:00"], {
+        name: "0", email: "1", next_appointment: "2",
+      }).next_appointment,
+    ).toBe("2027-01-04T10:00:00+01:00"));
   it("toont resterende weken en geen negatieve weken", () => {
     expect(remainingWeeks("2027-01-11", "2026-12-28")).toBe(2);
     expect(remainingWeeks("2026-12-01", "2026-12-28")).toBe(0);

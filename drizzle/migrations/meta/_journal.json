@@ -15,6 +15,13 @@
       "when": 1798475670729,
       "tag": "0001_danique_hq_phase_one",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798476458852,
+      "tag": "0002_hq_import_appointment_and_update_time",
+      "breakpoints": true
     }
   ]
 }
