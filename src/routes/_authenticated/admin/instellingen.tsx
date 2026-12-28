@@ -207,7 +207,8 @@ function Settings() {
           Alleen zakelijke gegevens horen in HQ. Gezondheidsgegevens blijven in
           MijnDiAd. Plug&Pay is gekoppeld bij Financiën en wordt alleen
           gelezen. MailBlue is gekoppeld bij Leads en wordt ook alleen
-          gelezen.
+          gelezen. Instagram is gekoppeld bij Instagram: HQ leest alleen je
+          cijfers en plaatst niets.
         </p>
       </section>
     </div>

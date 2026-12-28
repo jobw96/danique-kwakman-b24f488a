@@ -43,12 +43,15 @@ import { Route as LayoutTermsRouteImport } from './routes/_layout/terms'
 import { Route as LayoutWebshopRouteImport } from './routes/_layout/webshop'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminFinancienRouteImport } from './routes/_authenticated/admin/financien'
+import { Route as AuthenticatedAdminInstagramRouteImport } from './routes/_authenticated/admin/instagram'
 import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin/instellingen'
+import { Route as AuthenticatedAdminKennisbankRouteImport } from './routes/_authenticated/admin/kennisbank'
 import { Route as AuthenticatedAdminKlantenRouteImport } from './routes/_authenticated/admin/klanten'
 import { Route as AuthenticatedAdminLeadsRouteImport } from './routes/_authenticated/admin/leads'
 import { Route as AuthenticatedAdminTakenRouteImport } from './routes/_authenticated/admin/taken'
 import { Route as AuthenticatedAdminWeekoverzichtRouteImport } from './routes/_authenticated/admin/weekoverzicht'
 import { Route as AuthenticatedAdminWeekplanningRouteImport } from './routes/_authenticated/admin/weekplanning'
+import { Route as AuthenticatedAdminWerkdagenRouteImport } from './routes/_authenticated/admin/werkdagen'
 import { Route as LayoutBlogIndexRouteImport } from './routes/_layout/blog/index'
 import { Route as LayoutBlogSlugRouteImport } from './routes/_layout/blog/$slug'
 import { Route as LayoutKlachtenIndexRouteImport } from './routes/_layout/klachten/index'
@@ -235,10 +238,22 @@ const AuthenticatedAdminFinancienRoute =
     path: '/financien',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminInstagramRoute =
+  AuthenticatedAdminInstagramRouteImport.update({
+    id: '/instagram',
+    path: '/instagram',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminInstellingenRoute =
   AuthenticatedAdminInstellingenRouteImport.update({
     id: '/instellingen',
     path: '/instellingen',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminKennisbankRoute =
+  AuthenticatedAdminKennisbankRouteImport.update({
+    id: '/kennisbank',
+    path: '/kennisbank',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminKlantenRoute =
@@ -267,6 +282,12 @@ const AuthenticatedAdminWeekplanningRoute =
   AuthenticatedAdminWeekplanningRouteImport.update({
     id: '/weekplanning',
     path: '/weekplanning',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminWerkdagenRoute =
+  AuthenticatedAdminWerkdagenRouteImport.update({
+    id: '/werkdagen',
+    path: '/werkdagen',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const LayoutBlogIndexRoute = LayoutBlogIndexRouteImport.update({
@@ -373,12 +394,15 @@ export interface FileRoutesByFullPath {
   '/terms': typeof LayoutTermsRoute
   '/webshop': typeof LayoutWebshopRoute
   '/admin/financien': typeof AuthenticatedAdminFinancienRoute
+  '/admin/instagram': typeof AuthenticatedAdminInstagramRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/admin/kennisbank': typeof AuthenticatedAdminKennisbankRoute
   '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/admin/leads': typeof AuthenticatedAdminLeadsRoute
   '/admin/taken': typeof AuthenticatedAdminTakenRoute
   '/admin/weekoverzicht': typeof AuthenticatedAdminWeekoverzichtRoute
   '/admin/weekplanning': typeof AuthenticatedAdminWeekplanningRoute
+  '/admin/werkdagen': typeof AuthenticatedAdminWerkdagenRoute
   '/blog/$slug': typeof LayoutBlogSlugRoute
   '/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/recepten/$slug': typeof LayoutReceptenSlugRoute
@@ -425,12 +449,15 @@ export interface FileRoutesByTo {
   '/terms': typeof LayoutTermsRoute
   '/webshop': typeof LayoutWebshopRoute
   '/admin/financien': typeof AuthenticatedAdminFinancienRoute
+  '/admin/instagram': typeof AuthenticatedAdminInstagramRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/admin/kennisbank': typeof AuthenticatedAdminKennisbankRoute
   '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/admin/leads': typeof AuthenticatedAdminLeadsRoute
   '/admin/taken': typeof AuthenticatedAdminTakenRoute
   '/admin/weekoverzicht': typeof AuthenticatedAdminWeekoverzichtRoute
   '/admin/weekplanning': typeof AuthenticatedAdminWeekplanningRoute
+  '/admin/werkdagen': typeof AuthenticatedAdminWerkdagenRoute
   '/blog/$slug': typeof LayoutBlogSlugRoute
   '/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/recepten/$slug': typeof LayoutReceptenSlugRoute
@@ -481,12 +508,15 @@ export interface FileRoutesById {
   '/_layout/webshop': typeof LayoutWebshopRoute
   '/_layout/': typeof LayoutIndexRoute
   '/_authenticated/admin/financien': typeof AuthenticatedAdminFinancienRoute
+  '/_authenticated/admin/instagram': typeof AuthenticatedAdminInstagramRoute
   '/_authenticated/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/_authenticated/admin/kennisbank': typeof AuthenticatedAdminKennisbankRoute
   '/_authenticated/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/_authenticated/admin/leads': typeof AuthenticatedAdminLeadsRoute
   '/_authenticated/admin/taken': typeof AuthenticatedAdminTakenRoute
   '/_authenticated/admin/weekoverzicht': typeof AuthenticatedAdminWeekoverzichtRoute
   '/_authenticated/admin/weekplanning': typeof AuthenticatedAdminWeekplanningRoute
+  '/_authenticated/admin/werkdagen': typeof AuthenticatedAdminWerkdagenRoute
   '/_layout/blog/$slug': typeof LayoutBlogSlugRoute
   '/_layout/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/_layout/recepten/$slug': typeof LayoutReceptenSlugRoute
@@ -536,12 +566,15 @@ export interface FileRouteTypes {
     | '/terms'
     | '/webshop'
     | '/admin/financien'
+    | '/admin/instagram'
     | '/admin/instellingen'
+    | '/admin/kennisbank'
     | '/admin/klanten'
     | '/admin/leads'
     | '/admin/taken'
     | '/admin/weekoverzicht'
     | '/admin/weekplanning'
+    | '/admin/werkdagen'
     | '/blog/$slug'
     | '/klachten/$slug'
     | '/recepten/$slug'
@@ -588,12 +621,15 @@ export interface FileRouteTypes {
     | '/terms'
     | '/webshop'
     | '/admin/financien'
+    | '/admin/instagram'
     | '/admin/instellingen'
+    | '/admin/kennisbank'
     | '/admin/klanten'
     | '/admin/leads'
     | '/admin/taken'
     | '/admin/weekoverzicht'
     | '/admin/weekplanning'
+    | '/admin/werkdagen'
     | '/blog/$slug'
     | '/klachten/$slug'
     | '/recepten/$slug'
@@ -643,12 +679,15 @@ export interface FileRouteTypes {
     | '/_layout/webshop'
     | '/_layout/'
     | '/_authenticated/admin/financien'
+    | '/_authenticated/admin/instagram'
     | '/_authenticated/admin/instellingen'
+    | '/_authenticated/admin/kennisbank'
     | '/_authenticated/admin/klanten'
     | '/_authenticated/admin/leads'
     | '/_authenticated/admin/taken'
     | '/_authenticated/admin/weekoverzicht'
     | '/_authenticated/admin/weekplanning'
+    | '/_authenticated/admin/werkdagen'
     | '/_layout/blog/$slug'
     | '/_layout/klachten/$slug'
     | '/_layout/recepten/$slug'
@@ -918,11 +957,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminFinancienRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/instagram': {
+      id: '/_authenticated/admin/instagram'
+      path: '/instagram'
+      fullPath: '/admin/instagram'
+      preLoaderRoute: typeof AuthenticatedAdminInstagramRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/instellingen': {
       id: '/_authenticated/admin/instellingen'
       path: '/instellingen'
       fullPath: '/admin/instellingen'
       preLoaderRoute: typeof AuthenticatedAdminInstellingenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/kennisbank': {
+      id: '/_authenticated/admin/kennisbank'
+      path: '/kennisbank'
+      fullPath: '/admin/kennisbank'
+      preLoaderRoute: typeof AuthenticatedAdminKennisbankRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/klanten': {
@@ -958,6 +1011,13 @@ declare module '@tanstack/react-router' {
       path: '/weekplanning'
       fullPath: '/admin/weekplanning'
       preLoaderRoute: typeof AuthenticatedAdminWeekplanningRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/werkdagen': {
+      id: '/_authenticated/admin/werkdagen'
+      path: '/werkdagen'
+      fullPath: '/admin/werkdagen'
+      preLoaderRoute: typeof AuthenticatedAdminWerkdagenRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_layout/blog/': {
@@ -1056,12 +1116,15 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminFinancienRoute: typeof AuthenticatedAdminFinancienRoute
+  AuthenticatedAdminInstagramRoute: typeof AuthenticatedAdminInstagramRoute
   AuthenticatedAdminInstellingenRoute: typeof AuthenticatedAdminInstellingenRoute
+  AuthenticatedAdminKennisbankRoute: typeof AuthenticatedAdminKennisbankRoute
   AuthenticatedAdminKlantenRoute: typeof AuthenticatedAdminKlantenRoute
   AuthenticatedAdminLeadsRoute: typeof AuthenticatedAdminLeadsRoute
   AuthenticatedAdminTakenRoute: typeof AuthenticatedAdminTakenRoute
   AuthenticatedAdminWeekoverzichtRoute: typeof AuthenticatedAdminWeekoverzichtRoute
   AuthenticatedAdminWeekplanningRoute: typeof AuthenticatedAdminWeekplanningRoute
+  AuthenticatedAdminWerkdagenRoute: typeof AuthenticatedAdminWerkdagenRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminKlantenIdRoute: typeof AuthenticatedAdminKlantenIdRoute
   AuthenticatedAdminKlantenTijdlijnRoute: typeof AuthenticatedAdminKlantenTijdlijnRoute
@@ -1070,12 +1133,15 @@ interface AuthenticatedAdminRouteChildren {
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminFinancienRoute: AuthenticatedAdminFinancienRoute,
+  AuthenticatedAdminInstagramRoute: AuthenticatedAdminInstagramRoute,
   AuthenticatedAdminInstellingenRoute: AuthenticatedAdminInstellingenRoute,
+  AuthenticatedAdminKennisbankRoute: AuthenticatedAdminKennisbankRoute,
   AuthenticatedAdminKlantenRoute: AuthenticatedAdminKlantenRoute,
   AuthenticatedAdminLeadsRoute: AuthenticatedAdminLeadsRoute,
   AuthenticatedAdminTakenRoute: AuthenticatedAdminTakenRoute,
   AuthenticatedAdminWeekoverzichtRoute: AuthenticatedAdminWeekoverzichtRoute,
   AuthenticatedAdminWeekplanningRoute: AuthenticatedAdminWeekplanningRoute,
+  AuthenticatedAdminWerkdagenRoute: AuthenticatedAdminWerkdagenRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminKlantenIdRoute: AuthenticatedAdminKlantenIdRoute,
   AuthenticatedAdminKlantenTijdlijnRoute:

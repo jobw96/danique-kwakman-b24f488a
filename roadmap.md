@@ -99,3 +99,6 @@
 - [x] CIRCLE-methode op homepage als cirkeldiagram naar de aangeleverde visual: ring met zes genummerde knoppen, labels met handgetekende accenten erbuiten en de tekst van de gekozen stap in het midden van de cirkel; klik/tik kiest de stap, gecontroleerd op 1280px, 1024px, 768px en 390px
 - [x] Losse lijst met stapteksten onder de cirkel verwijderd; op tablet en telefoon staat de tekst van de gekozen stap onder de cirkel met een rij knoppen erboven
 - [x] CIRCLE-blok rustiger en beter passend bij de bestaande huisstijl maken, met olijfgroen behouden; computer en telefoon controleren
+
+- [x] Danique HQ fase 5: Instagram-pagina (volgers, groei, bereik, weergaven, posts, doel 5000, uitleg voor Meta, waarschuwing bij verlopen koppeling), Werkdagen als gewerkte uren per dag met totaal per week en maand (keuze Danique), Kennisbank met standaardteksten, veelgestelde vragen, aanbod en prijzen en snelle links; met Daniques account gecontroleerd op computer en telefoon, proefgegevens verwijderd.
+- [ ] Danique HQ fase 5: Instagram ophalen is alleen met nagebootste antwoorden getest; wacht op Daniques toegangscode van Meta (geheim INSTAGRAM_ACCESS_TOKEN) en daarna een echte proef. De vier snelle links zijn door mij ingevuld en door Danique na te lopen.

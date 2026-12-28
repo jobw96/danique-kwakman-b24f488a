@@ -8,6 +8,7 @@ import { hqWeekPlanning } from "./hq-week-planning";
 import { hqWeekReview } from "./hq-week-review";
 import { hqPlugPaySync } from "./hq-plugpay-sync";
 import { hqMailBlueSync } from "./hq-mailblue-sync";
+import { hqInstagramSync } from "./hq-instagram-sync";
 
 const sundayEvening = defineSchedule({
   id: "hq-week-planning-sunday-evening",
@@ -44,7 +45,16 @@ const twiceADay = defineSchedule({
   overlapPolicy: "skip",
 });
 
+const instagramEveryMorning = defineSchedule({
+  id: "hq-instagram-sync-every-morning",
+  workflow: hqInstagramSync,
+  cadence: daily({ at: [5] }),
+  timeZone: "Europe/Amsterdam",
+  input: {},
+  overlapPolicy: "skip",
+});
+
 export default registerWorkflows({
-  workflows: [hqWeekPlanning, hqWeekReview, hqPlugPaySync, hqMailBlueSync],
-  triggers: [sundayEvening, mondayMorning, everyMorning, twiceADay],
+  workflows: [hqWeekPlanning, hqWeekReview, hqPlugPaySync, hqMailBlueSync, hqInstagramSync],
+  triggers: [sundayEvening, mondayMorning, everyMorning, twiceADay, instagramEveryMorning],
 });

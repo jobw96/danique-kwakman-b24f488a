@@ -85,6 +85,34 @@ export type Database = {
         }
         Relationships: []
       }
+      hq_days_off: {
+        Row: {
+          created_at: string
+          from_day: string
+          id: string
+          kind: string
+          label: string
+          to_day: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          from_day: string
+          id?: string
+          kind: string
+          label?: string
+          to_day: string
+        }
+        Update: {
+          created_at?: string
+          from_day?: string
+          id?: string
+          kind?: string
+          label?: string
+          to_day?: string
+        }
+        Relationships: []
+      }
       hq_downloads: {
         Row: {
           created_at: string
@@ -158,6 +186,180 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      hq_ig_days: {
+        Row: {
+          day: string
+          followers: number
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          followers: number
+        }
+        Update: {
+          day?: string
+          followers?: number
+        }
+        Relationships: []
+      }
+      hq_ig_posts: {
+        Row: {
+          caption: string
+          comments: number | null
+          kind: string
+          likes: number | null
+          media_id: string
+          permalink: string
+          posted_at: string
+          reach: number | null
+          saves: number | null
+          shares: number | null
+          updated_at: string
+          views: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          caption?: string
+          comments?: number | null
+          kind?: string
+          likes?: number | null
+          media_id: string
+          permalink?: string
+          posted_at: string
+          reach?: number | null
+          saves?: number | null
+          shares?: number | null
+          updated_at?: string
+          views?: number | null
+        }
+        Update: {
+          caption?: string
+          comments?: number | null
+          kind?: string
+          likes?: number | null
+          media_id?: string
+          permalink?: string
+          posted_at?: string
+          reach?: number | null
+          saves?: number | null
+          shares?: number | null
+          updated_at?: string
+          views?: number | null
+        }
+        Relationships: []
+      }
+      hq_ig_state: {
+        Row: {
+          followers: number | null
+          goal: number
+          problem: string
+          singleton: boolean
+          synced_at: string | null
+          token_expires_at: string | null
+          token_kind: string
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          followers?: number | null
+          goal?: number
+          problem?: string
+          singleton?: boolean
+          synced_at?: string | null
+          token_expires_at?: string | null
+          token_kind?: string
+          username?: string
+        }
+        Update: {
+          followers?: number | null
+          goal?: number
+          problem?: string
+          singleton?: boolean
+          synced_at?: string | null
+          token_expires_at?: string | null
+          token_kind?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      hq_ig_token: {
+        Row: {
+          expires_at: string | null
+          refreshed_at: string
+          seed_hash: string
+          singleton: boolean
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          expires_at?: string | null
+          refreshed_at?: string
+          seed_hash: string
+          singleton?: boolean
+          token: string
+        }
+        Update: {
+          expires_at?: string | null
+          refreshed_at?: string
+          seed_hash?: string
+          singleton?: boolean
+          token?: string
+        }
+        Relationships: []
+      }
+      hq_ig_weeks: {
+        Row: {
+          reach: number | null
+          updated_at: string
+          views: number | null
+          week_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          reach?: number | null
+          updated_at?: string
+          views?: number | null
+          week_start: string
+        }
+        Update: {
+          reach?: number | null
+          updated_at?: string
+          views?: number | null
+          week_start?: string
+        }
+        Relationships: []
+      }
+      hq_kb_items: {
+        Row: {
+          body: string
+          category: string
+          created_at: string
+          id: string
+          title: string
+          updated_at: string
+          url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          category: string
+          created_at?: string
+          id?: string
+          title: string
+          updated_at?: string
+          url?: string | null
+        }
+        Update: {
+          body?: string
+          category?: string
+          created_at?: string
+          id?: string
+          title?: string
+          updated_at?: string
+          url?: string | null
+        }
+        Relationships: []
       }
       hq_lead_contacts: {
         Row: {
@@ -786,6 +988,56 @@ export type Database = {
           moved_tasks?: number
           source?: string
           week_start?: string
+        }
+        Relationships: []
+      }
+      hq_work_hours: {
+        Row: {
+          day: string
+          hours: number
+          note: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          hours: number
+          note?: string
+          updated_at?: string
+        }
+        Update: {
+          day?: string
+          hours?: number
+          note?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      hq_workdays: {
+        Row: {
+          end_time: string | null
+          kind: string
+          note: string
+          start_time: string | null
+          updated_at: string
+          weekday: number
+        }
+        ComputedFields: never
+        Insert: {
+          end_time?: string | null
+          kind: string
+          note?: string
+          start_time?: string | null
+          updated_at?: string
+          weekday: number
+        }
+        Update: {
+          end_time?: string | null
+          kind?: string
+          note?: string
+          start_time?: string | null
+          updated_at?: string
+          weekday?: number
         }
         Relationships: []
       }

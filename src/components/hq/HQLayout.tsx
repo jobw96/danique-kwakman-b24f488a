@@ -6,6 +6,9 @@ import {
   ClipboardList,
   ListChecks,
   Wallet,
+  Instagram,
+  Clock,
+  BookOpen,
   UserPlus,
   Users,
   Settings,
@@ -61,6 +64,9 @@ export function HQLayout() {
             { to: "/admin/taken", label: "Taken", icon: ListChecks },
             { to: "/admin/leads", label: "Leads", icon: UserPlus },
             { to: "/admin/financien", label: "Financiën", icon: Wallet },
+            { to: "/admin/instagram", label: "Instagram", icon: Instagram },
+            { to: "/admin/werkdagen", label: "Werkdagen", icon: Clock },
+            { to: "/admin/kennisbank", label: "Kennisbank", icon: BookOpen },
             {
               to: "/admin/instellingen",
               label: "Instellingen",
@@ -76,22 +82,6 @@ export function HQLayout() {
               {item.label}
             </Link>
           ))}
-          <div className="hidden lg:block pt-4 mt-2 border-t border-border">
-            <p className="text-xs mb-3">Volgende fases</p>
-            {[
-              "Instagram",
-              "Werkdagen",
-              "Kennisbank",
-            ].map((label) => (
-              <div
-                key={label}
-                className="flex justify-between px-3 py-2 text-sm text-muted-foreground"
-              >
-                <span>{label}</span>
-                <span className="text-xs">Later</span>
-              </div>
-            ))}
-          </div>
         </nav>
         <div className="mt-6 lg:mt-12 space-y-4">
           <p className="text-xs flex gap-2 items-center">

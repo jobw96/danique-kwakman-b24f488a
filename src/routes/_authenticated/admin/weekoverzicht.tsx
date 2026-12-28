@@ -11,6 +11,7 @@ import { listHQReviews, saveHQReview } from "@/lib/hq.functions";
 import { addDays, formatDate, hqHead, isoWeek } from "@/lib/hq";
 import { buttonClass, Message } from "@/components/hq/Controls";
 import { euro } from "@/lib/hq-finance";
+import { signed } from "@/lib/hq-instagram";
 
 const reviews = () =>
   queryOptions({
@@ -46,6 +47,15 @@ const groups: { title: string; rows: [string, string][] }[] = [
     rows: [
       ["afspraken_gepland", "Gepland in deze week"],
       ["afspraken_gedaan", "Daarvan afgevinkt"],
+    ],
+  },
+  {
+    title: "Instagram",
+    rows: [
+      ["ig_volgers", "Volgers eind van de week"],
+      ["ig_groei", "Groei deze week"],
+      ["ig_bereik", "Bereik"],
+      ["ig_weergaven", "Weergaven"],
     ],
   },
   {
@@ -91,8 +101,8 @@ function Reviews() {
         <p className="text-sm mb-2">Danique HQ</p>
         <h1 className="font-serif text-4xl">Weekoverzicht</h1>
         <p className="mt-3">
-          Een bewaarde terugblik per week op je klanten, betalingen, afspraken
-          en taken.
+          Een bewaarde terugblik per week op je klanten, betalingen, afspraken,
+          taken en Instagram.
         </p>
       </header>
       {!saved && (
@@ -129,7 +139,7 @@ function Reviews() {
           <p className="text-xs mt-1 mb-5">
             Bewaard op {formatDate(r.created_at)} ({r.source.toLowerCase()})
           </p>
-          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 xl:grid-cols-5 gap-6">
             {groups.map((g) => (
               <div key={g.title}>
                 <h3 className="font-serif text-lg mb-2">{g.title}</h3>
@@ -142,7 +152,13 @@ function Reviews() {
                           ? r.summary[key] === undefined
                             ? "–"
                             : euro(Number(r.summary[key]))
-                          : (r.summary[key] ?? 0)}
+                          : key.startsWith("ig_")
+                            ? r.summary[key] === undefined || r.summary[key] === null
+                              ? "–"
+                              : key === "ig_groei"
+                                ? signed(Number(r.summary[key]))
+                                : Number(r.summary[key]).toLocaleString("nl-NL")
+                            : (r.summary[key] ?? 0)}
                       </dd>
                     </div>
                   ))}

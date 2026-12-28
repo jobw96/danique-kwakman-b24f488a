@@ -25,6 +25,7 @@ import {
   type Attention,
 } from "./hq";
 import { needsFollowUp } from "./hq-leads";
+import { linkWarning } from "./hq-instagram";
 
 const taskColumns =
   "id,title,client_id,purchase_id,planned_date,deadline,estimate,status,marker,optional,from_checklist,completed_at,hq_clients(name)";
@@ -389,6 +390,12 @@ export const getHQToday = createServerFn({ method: "GET" })
       5000,
     );
     const waiting = openLeads.filter((l) => !l.follow_up && needsFollowUp(l, today));
+    const instagram = await context.supabase
+      .from("hq_ig_state")
+      .select("problem,token_expires_at")
+      .maybeSingle();
+    if (instagram.error) throw new Error("De Instagram-status kon niet worden geladen.");
+    const igWarning = instagram.data ? linkWarning(instagram.data, Date.now()) : null;
     const start = amsterdamStart(today);
     const end = amsterdamStart(addDays(today, 1));
     return {
@@ -408,6 +415,17 @@ export const getHQToday = createServerFn({ method: "GET" })
         .filter((l) => l.follow_up && l.follow_up <= today)
         .sort((a, b) => (a.follow_up ?? "").localeCompare(b.follow_up ?? "")),
       attention: <Attention[]>[
+        ...(igWarning
+          ? [
+              {
+                key: "instagram-koppeling",
+                label: "Instagram-koppeling",
+                detail: igWarning,
+                client_id: null,
+                href: "/admin/instagram",
+              },
+            ]
+          : []),
         ...(waiting.length
           ? [
               {
