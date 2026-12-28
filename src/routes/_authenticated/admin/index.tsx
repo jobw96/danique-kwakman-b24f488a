@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getHQSummary, getHQToday } from "@/lib/hq.functions";
-import { addDays, mondayOf, formatDate, formatDay, formatTime, hqHead, homeTasks } from "@/lib/hq";
+import { addDays, mondayOf, formatDate, formatDay, formatTime, hqHead, homeAttention, homeTasks } from "@/lib/hq";
 import { getHQFinance } from "@/lib/hq-finance.functions";
 import { euro } from "@/lib/hq-finance";
 import { ArrowUpRight, CalendarDays, Users, Wallet } from "lucide-react";
@@ -47,6 +47,7 @@ function Today() {
   const { data: day } = useSuspenseQuery(todayQuery());
   const { data: finance } = useSuspenseQuery(financeQuery());
   const visibleTasks = homeTasks(day.tasks);
+  const visibleAttention = homeAttention(day.attention);
   const week = mondayOf(day.today);
   return (
     <div className="space-y-6">
@@ -161,8 +162,9 @@ function Today() {
       <section className="rounded-md border border-border bg-card p-5">
         <h2 className="font-serif text-2xl mb-3">Aandacht</h2>
         {day.attention.length ? (
+          <>
           <ul className="divide-y divide-border">
-            {day.attention.map((a) => (
+            {visibleAttention.map((a) => (
               <li
                 key={a.key}
                 className="py-3 text-sm grid sm:grid-cols-[220px_minmax(0,1fr)] gap-x-4 gap-y-1"
@@ -181,6 +183,12 @@ function Today() {
               </li>
             ))}
           </ul>
+          {day.attention.length > visibleAttention.length && (
+            <p className="mt-3 text-xs text-muted-foreground">
+              Nog {day.attention.length - visibleAttention.length} andere punten die je aandacht vragen.
+            </p>
+          )}
+          </>
         ) : (
           <p className="text-sm">Niets dat nu je aandacht vraagt.</p>
         )}

@@ -390,6 +390,10 @@ export function sortTasks<
 export function homeTasks<T extends { status: string; planned_date: string; title: string }>(tasks: T[]) {
   return sortTasks(tasks).slice(0, 3);
 }
+/** Keep the home attention list short; the rest stays visible in its own pages. */
+export function homeAttention<T>(items: T[]) {
+  return items.slice(0, 3);
+}
 export type HQPurchaseRow = {
   id: string;
   client_id: string;

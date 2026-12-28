@@ -6,6 +6,7 @@ import {
   parseCsv,
   remainingWeeks,
   homeTasks,
+  homeAttention,
 } from "../hq";
 const purchase = {
   client_id: "00000000-0000-4000-8000-000000000000",
@@ -24,6 +25,11 @@ describe("Danique HQ bedrijfsregels", () => {
     }));
     expect(homeTasks(tasks).map((task) => task.title)).toEqual(["Taak 0", "Taak 1", "Taak 2"]);
     expect(homeTasks(tasks.slice(0, 2))).toHaveLength(2);
+  });
+  it("toont op de startpagina maximaal drie aandachtspunten", () => {
+    const items = Array.from({ length: 6 }, (_, i) => ({ key: `s${i}`, label: `Punt ${i}` }));
+    expect(homeAttention(items).map((item) => item.key)).toEqual(["s0", "s1", "s2"]);
+    expect(homeAttention(items.slice(0, 2))).toHaveLength(2);
   });
   it("normaliseert e-mail voor één klant met meerdere aankopen", () =>
     expect(
