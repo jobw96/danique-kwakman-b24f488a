@@ -63,6 +63,19 @@ const callDay = (p: HQPurchaseRow) =>
   p.next_appointment ? dutchDate(new Date(p.next_appointment)) : p.start_date;
 const firstDay = (p: HQPurchaseRow) => (isCall(p) ? callDay(p) : p.start_date);
 const ALL_STATUS = "Alle behalve archief";
+const longDate = (day: string) =>
+  new Intl.DateTimeFormat("nl-NL", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(Date.parse(day)));
+const shortDay = (day: string, withMonth: boolean) =>
+  new Intl.DateTimeFormat("nl-NL", {
+    timeZone: "UTC",
+    day: "numeric",
+    ...(withMonth ? { month: "short" } : {}),
+  }).format(new Date(Date.parse(day)));
 function Timeline() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -100,7 +113,12 @@ function Timeline() {
         return (a.end_date ?? "9").localeCompare(b.end_date ?? "9") || name;
       return name || (firstDay(a) ?? "9").localeCompare(firstDay(b) ?? "9");
     });
-  const dated = rows.filter((p) => firstDay(p));
+  const dated = rows.filter((p) => {
+    const start = firstDay(p);
+    if (!start) return false;
+    const end = isCall(p) ? start : (p.end_date ?? start);
+    return end >= from && start < until;
+  });
   const undated = rows.filter((p) => !firstDay(p));
   const monthList = Array.from({ length: months }, (_, i) => {
     const start = addMonths(from, i);
@@ -113,19 +131,13 @@ function Timeline() {
         month: scale === "jaar" ? "short" : "long",
         year: scale === "jaar" ? "2-digit" : "numeric",
       }).format(new Date(Date.parse(start))),
-      active: rows.filter(
-        (p) =>
-          !isCall(p) &&
-          p.start_date &&
-          p.start_date < end &&
-          (p.end_date ?? p.start_date) >= start,
-      ).length,
     };
   });
-  const mondays: string[] = [];
-  if (scale !== "jaar")
-    for (let d = addDays(mondayOf(from), 7); d < until; d = addDays(d, 7))
-      mondays.push(d);
+  const weekTicks: string[] = [];
+  if (scale !== "jaar") {
+    const firstMonday = mondayOf(from) < from ? addDays(mondayOf(from), 7) : mondayOf(from);
+    for (let d = firstMonday; d < until; d = addDays(d, 7)) weekTicks.push(d);
+  }
   const signals = (p: HQPurchaseRow) => {
     const out: string[] = [];
     const live = p.hq_clients.status === "Nieuw" || p.hq_clients.status === "Actief";
@@ -149,7 +161,7 @@ function Timeline() {
           style={{ left: x(m.start) }}
         />
       ))}
-      {mondays.map((d) => (
+      {weekTicks.map((d) => (
         <span
           key={d}
           aria-hidden
@@ -160,14 +172,12 @@ function Timeline() {
       {inside(data.today) && (
         <span
           aria-hidden
-          className="absolute inset-y-0 w-0.5 bg-foreground"
+          className="absolute inset-y-0 w-0.5 bg-destructive"
           style={{ left: x(data.today) + px / 2 }}
         />
       )}
     </>
   );
-  const nameCell =
-    "sticky left-0 z-10 w-36 sm:w-56 shrink-0 border-r border-border bg-card px-3 py-2";
   return (
     <div className="space-y-7">
       <Link to="/admin/klanten" className="text-sm">
@@ -246,88 +256,101 @@ function Timeline() {
           tabIndex={0}
         >
           <div className="w-max min-w-full">
-            <div className="flex border-b border-border text-xs">
-              <div className={nameCell}>Klant en aanbod</div>
-              <div className="relative h-12 shrink-0" style={{ width }}>
-                {monthList.map((m) => (
-                  <div
-                    key={m.start}
-                    className="absolute inset-y-0 overflow-hidden border-l border-border px-2 py-1.5 first:border-l-0"
-                    style={{ left: x(m.start), width: x(m.end) - x(m.start) }}
-                  >
-                    <span className="block truncate">{m.label}</span>
-                    <span className="block truncate">{m.active} actief</span>
-                  </div>
-                ))}
-              </div>
+            <div className="relative h-16 border-b border-border" style={{ width }}>
+              {monthList.map((m) => (
+                <div
+                  key={m.start}
+                  className="absolute inset-y-0 overflow-hidden border-l border-border px-3 py-2 first:border-l-0"
+                  style={{ left: x(m.start), width: x(m.end) - x(m.start) }}
+                >
+                  <span className="block truncate text-sm text-foreground">{m.label}</span>
+                </div>
+              ))}
+              {weekTicks.map((d, index) => (
+                <span
+                  key={d}
+                  className="absolute top-8 h-8 border-l border-border/50 px-2 pt-1 text-xs text-muted-foreground"
+                  style={{ left: x(d) }}
+                >
+                  {shortDay(d, index === 0 || d.endsWith("-01"))}
+                </span>
+              ))}
+              {inside(data.today) && (
+                <span
+                  aria-hidden
+                  className="absolute inset-y-0 w-0.5 bg-destructive"
+                  style={{ left: x(data.today) + px / 2 }}
+                >
+                  <span className="absolute -left-1 top-0 size-2 rounded-full bg-destructive" />
+                </span>
+              )}
             </div>
             {dated.map((p) => {
               const start = firstDay(p) ?? from;
               const end = isCall(p) ? start : (p.end_date ?? start);
               const left = Math.max(0, x(start));
-              const right = Math.min(width, x(end) + px);
+              const right = p.end_date && !isCall(p)
+                ? Math.min(width, x(end) + px)
+                : Math.min(width, left + px);
+              const available = Math.max(0, width - left);
+              const barWidth = Math.min(available, Math.max(right - left, 280));
+              const showDates = barWidth >= 320;
+              const showSignal = barWidth >= 560;
+              const showOffer = barWidth >= 560;
+              const clientStatus = p.hq_clients.status;
+              const live = clientStatus === "Nieuw" || clientStatus === "Actief";
+              const signal = signals(p).join(" · ");
               const next = p.next_appointment
                 ? dutchDate(new Date(p.next_appointment))
                 : null;
               return (
-                <div key={p.id} className="flex border-b border-border last:border-b-0">
-                  <Link
-                    to={`/admin/klanten/${p.client_id}`}
-                    className={`${nameCell} block text-sm`}
-                  >
-                    <span className="block truncate">{p.hq_clients.name}</span>
-                    <span className="block truncate text-xs">{offerLabel(p.offer)}</span>
-                    {signals(p).map((s) => (
-                      <span key={s} className="block text-xs underline">
-                        {s}
+                <div key={p.id} className="relative h-20 border-b border-border last:border-b-0" style={{ width }}>
+                  {lines}
+                  {right > left && (
+                    <Link
+                      to={`/admin/klanten/${p.client_id}`}
+                      title={`${p.hq_clients.name} · ${offerLabel(p.offer)} · ${longDate(start)}${p.end_date && !isCall(p) ? ` → ${longDate(end)}` : ""}${signal ? ` · ${signal}` : ""}`}
+                      className={`absolute top-2 flex h-12 min-w-0 items-center gap-2 overflow-hidden rounded-md border bg-card px-3 text-xs transition-colors hover:border-primary ${live ? "border-primary" : "border-border"}`}
+                      style={{ left, width: barWidth }}
+                    >
+                      <span className="max-w-56 shrink-0 truncate text-sm text-foreground">{p.hq_clients.name}</span>
+                      <span className={`shrink-0 rounded-sm border px-1.5 py-0.5 text-[10px] ${live ? "border-primary" : "border-border"}`}>
+                        {clientStatus}
+                      </span>
+                      {showDates && (
+                        <span className="shrink-0 text-muted-foreground">
+                          {longDate(start)}{p.end_date && !isCall(p) ? ` → ${longDate(end)}` : ""}
+                        </span>
+                      )}
+                      {showSignal && signal && (
+                        <span className="max-w-48 shrink-0 truncate text-[10px] text-destructive">{signal}</span>
+                      )}
+                      {showOffer && (
+                        <span className="ml-auto shrink-0 rounded-sm border border-border bg-background px-2 py-0.5 text-[10px] text-muted-foreground">
+                          {offerLabel(p.offer)}
+                        </span>
+                      )}
+                    </Link>
+                  )}
+                  {data.marks
+                    .filter((m) => m.purchase_id === p.id && inside(m.planned_date))
+                    .map((m) => (
+                      <span
+                        key={m.id}
+                        title={`${m.title} · ${formatDate(m.planned_date)} · ${m.status === "Klaar" ? "gedaan" : "gepland"}`}
+                        className={`absolute top-14 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full border border-foreground text-[9px] leading-none ${m.status === "Klaar" ? "bg-foreground text-background" : "bg-card"}`}
+                        style={{ left: x(m.planned_date) + px / 2 }}
+                      >
+                        {m.marker.slice(0, 1)}
                       </span>
                     ))}
-                  </Link>
-                  <div className="relative min-h-14 shrink-0" style={{ width }}>
-                    {lines}
-                    {right > left &&
-                      (isCall(p) || !p.end_date ? (
-                        <span
-                          title={`${p.offer} · ${formatDate(start)}`}
-                          className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-primary"
-                          style={{ left: x(start) + px / 2 }}
-                        />
-                      ) : (
-                        <span
-                          title={`${p.offer} · ${formatDate(start)} – ${formatDate(end)}`}
-                          className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-primary"
-                          style={{ left, width: right - left }}
-                        />
-                      ))}
-                    {!isCall(p) && p.end_date && inside(p.end_date) && (
-                      <span
-                        title={`Einde · ${formatDate(p.end_date)}`}
-                        className="absolute top-1/2 h-5 w-0.5 -translate-y-1/2 bg-foreground"
-                        style={{ left: x(p.end_date) + px }}
-                      />
-                    )}
-                    {data.marks
-                      .filter(
-                        (m) => m.purchase_id === p.id && inside(m.planned_date),
-                      )
-                      .map((m) => (
-                        <span
-                          key={m.id}
-                          title={`${m.title} · ${formatDate(m.planned_date)} · ${m.status === "Klaar" ? "gedaan" : "gepland"}`}
-                          className={`absolute top-1/2 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-foreground text-[9px] leading-none ${m.status === "Klaar" ? "bg-foreground text-background" : "bg-card"}`}
-                          style={{ left: x(m.planned_date) + px / 2 }}
-                        >
-                          {m.marker.slice(0, 1)}
-                        </span>
-                      ))}
-                    {!isCall(p) && next && inside(next) && (
-                      <span
-                        title={`Volgende afspraak · ${formatDate(next)}`}
-                        className="absolute top-1.5 h-2.5 w-2.5 -translate-x-1/2 rotate-45 border border-foreground bg-card"
-                        style={{ left: x(next) + px / 2 }}
-                      />
-                    )}
-                  </div>
+                  {!isCall(p) && next && inside(next) && (
+                    <span
+                      title={`Volgende afspraak · ${formatDate(next)}`}
+                      className="absolute top-14 h-2.5 w-2.5 -translate-x-1/2 rotate-45 border border-foreground bg-card"
+                      style={{ left: x(next) + px / 2 }}
+                    />
+                  )}
                 </div>
               );
             })}
@@ -340,12 +363,10 @@ function Timeline() {
       )}
       <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
         <li>Balk: looptijd van het traject</li>
-        <li>Ruit gevuld: losse call of traject zonder einddatum</li>
         <li>I intake · A afspraak · E evaluatie</li>
         <li>Donker rondje: gedaan · licht rondje: gepland</li>
         <li>Open ruitje: volgende afspraak</li>
-        <li>Korte streep: einde traject</li>
-        <li>Doorlopende lijn: vandaag</li>
+        <li>Rode lijn: vandaag</li>
       </ul>
       {undated.length > 0 && (
         <section className="rounded-md border border-border bg-card p-5">

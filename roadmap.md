@@ -135,3 +135,4 @@
 - [x] Danique HQ startpagina: ondertitel, "Ontvangen via Plug&Pay · exclusief btw", "Nieuwe en actieve klanten samen", "Vandaag en nog open", "Aanvragen en aankopen, laatste 30 dagen", het kopje Klanten met statusaantallen, de MijnDiAd-regel en "Nog x andere prio-punten." weg; 128 tests geslaagd en ingelogd op computer en telefoon gecontroleerd
 
 - [x] Danique HQ: op alle pagina’s herhalende HQ-labels, algemene uitlegregels en dubbele beschrijvingen verwijderd; functionele meldingen, aantallen en instelstappen behouden.
+- [x] Danique HQ: klantentijdlijn als Notion-achtige balkenweergave met maandkoppen, dagcijfers, rode vandaaglijn, klantnaam, status, datums en aanbod; desktop, mobiel en jaarweergave gecontroleerd.
