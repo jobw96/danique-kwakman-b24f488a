@@ -1,0 +1,51 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.4.0",
+  "workflowId": "hq-mailblue-sync",
+  "description": "Haalt elke ochtend en middag nieuwe aanvragen van gratis downloads uit MailBlue op voor Leads in Danique HQ.",
+  "workflowVersion": "v1",
+  "triggers": [
+    {
+      "id": "hq-mailblue-sync-twice-a-day",
+      "schedule": {
+        "cadence": {
+          "daily": {
+            "hours": [
+              5,
+              14
+            ]
+          }
+        },
+        "timeZone": "Europe/Amsterdam",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "Haal MailBlue op",
+        "step": {
+          "stepId": "sync-mailblue",
+          "description": "Leest tags, lijsten en contacten uit MailBlue en zet nieuwe aanvragen in de leadlijst.\n- Alleen lezen: er verandert niets in MailBlue en bestaande automatiseringen blijven ongemoeid.\n- Alleen tags en lijsten die aan een gratis download zijn gekoppeld leveren leads op.\n- Eén lead per e-mailadres; opnieuw draaien geeft geen dubbelingen.",
+          "executionPolicy": {
+            "maxAttempts": 3,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 5000,
+            "hasCustomShouldRetry": false
+          }
+        }
+      }
+    ],
+    "edges": [],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}
