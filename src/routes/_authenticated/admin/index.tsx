@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getHQSummary, getHQToday } from "@/lib/hq.functions";
-import { addDays, mondayOf, formatDate, formatDay, formatTime, hqHead } from "@/lib/hq";
+import { addDays, mondayOf, formatDate, formatDay, formatTime, hqHead, homeTasks } from "@/lib/hq";
 import { getHQFinance } from "@/lib/hq-finance.functions";
 import { euro } from "@/lib/hq-finance";
 import { ArrowUpRight, CalendarDays, Users, Wallet } from "lucide-react";
@@ -46,7 +46,7 @@ function Today() {
   const { data } = useSuspenseQuery(summary());
   const { data: day } = useSuspenseQuery(todayQuery());
   const { data: finance } = useSuspenseQuery(financeQuery());
-  const earlier = day.tasks.filter((t) => t.planned_date < day.today);
+  const visibleTasks = homeTasks(day.tasks);
   const week = mondayOf(day.today);
   return (
     <div className="space-y-6">
@@ -109,15 +109,19 @@ function Today() {
       <section className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-6">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="font-serif text-2xl">Taken</h2>
-          <Link to="/admin/taken" className="text-xs underline underline-offset-4">Alle taken</Link>
+          <Link to="/admin/taken" className="text-xs underline underline-offset-4">Bekijk alle taken</Link>
         </div>
-        <p className="hq-label mb-3">Vandaag</p>
+        <p className="hq-label mb-3">Vandaag en nog open</p>
         <TaskList
-          tasks={day.tasks.filter((t) => t.planned_date === day.today)}
+          tasks={visibleTasks}
           today={day.today}
-          showDate={false}
           empty="Geen taken voor vandaag."
         />
+        {day.tasks.length > visibleTasks.length && (
+          <Link to="/admin/taken" className="mt-4 flex items-center justify-between gap-2 rounded-md border border-border px-4 py-3 text-sm">
+            Meer taken bekijken <ArrowUpRight size={16} aria-hidden />
+          </Link>
+        )}
       </section>
       <section className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-6">
         <h2 className="font-serif text-2xl mb-3">Afspraken vandaag</h2>
@@ -138,12 +142,6 @@ function Today() {
         )}
       </section>
       </div>
-      {earlier.length > 0 && (
-        <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
-          <h2 className="font-serif text-2xl mb-2">Nog open van eerder</h2>
-          <TaskList tasks={earlier} today={day.today} />
-        </section>
-      )}
       {day.leads.length > 0 && (
         <section className="rounded-md border border-border bg-card p-5">
           <h2 className="font-serif text-2xl mb-3">Leads om op te volgen</h2>
