@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Danique HQ fase 1: beveiligde toegang en klantenbeheer met meerdere aankopen, voortgang en CSV-import. Toegang wacht op Daniques inlogadres en profielkeuze; na fase 1 stoppen voor haar test en akkoord.
+
 - [x] Vier trajectpagina’s: bovenaan ook “Start hier direct!” naast de kennismakingsknop; juiste bestellinks en onderste knoppen gecontroleerd op telefoon en computer
 
 - [x] Vier trajectpagina’s: knop “Start hier direct!” bij het onderste prijsblok met eigen Plug&Pay-link; computer en telefoon gecontroleerd
