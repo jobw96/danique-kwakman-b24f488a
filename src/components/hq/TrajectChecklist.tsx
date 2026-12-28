@@ -7,7 +7,6 @@ import {
   needsPlanning,
   ONGOING,
   stepsByPhase,
-  TRAJECT_NAME,
   trajectProgress,
   type TrajectStep,
 } from "@/lib/hq-traject";
@@ -17,7 +16,7 @@ import { Message } from "./Controls";
 const chip = "rounded-md border border-border px-2 py-0.5 text-xs whitespace-nowrap";
 
 /** The fixed checklist of one trajectory: steps per phase, progress and the next step. */
-export function TrajectChecklist({ steps, today }: { steps: TrajectStep[]; today: string }) {
+export function TrajectChecklist({ steps, today, name }: { steps: TrajectStep[]; today: string; name: string }) {
   const cache = useQueryClient();
   const [error, setError] = useState("");
   const refresh = () => cache.invalidateQueries({ queryKey: ["hq"] });
@@ -40,18 +39,18 @@ export function TrajectChecklist({ steps, today }: { steps: TrajectStep[]; today
   const next = progress.next;
   return (
     <section
-      aria-label={`Checklist ${TRAJECT_NAME}`}
+      aria-label={`Checklist ${name}`}
       data-testid="traject-checklist"
       className="mt-6 border-t border-border pt-5 space-y-5"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h4 className="font-serif text-lg">Checklist {TRAJECT_NAME}</h4>
+        <h4 className="font-serif text-lg">Checklist {name}</h4>
         <p className="text-sm" data-testid="traject-progress">
           {progress.done} van {progress.total} stappen
         </p>
       </div>
       <progress
-        aria-label={`Voortgang checklist ${TRAJECT_NAME}`}
+        aria-label={`Voortgang checklist ${name}`}
         value={progress.done}
         max={Math.max(1, progress.total)}
         className="w-full h-2 accent-primary"
@@ -101,9 +100,10 @@ export function TrajectChecklist({ steps, today }: { steps: TrajectStep[]; today
                       <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
                         <span className={chip}>{s.kind}</span>
                         {s.estimate && <span className={chip}>{s.estimate}</span>}
+                        {s.optional && <span className={chip}>Optioneel</span>}
                         {s.id === next?.id && <span className={`${chip} border-primary`}>Volgende stap</span>}
                         {late && <span className={`${chip} border-primary`}>Te laat</span>}
-                        {needsPlanning(s) && <span className="text-xs">Nog inplannen</span>}
+                        {needsPlanning(s) && !s.optional && <span className="text-xs">Nog inplannen</span>}
                         {s.done && s.done_at && (
                           <span className="text-xs text-muted-foreground">Gedaan op {formatDate(s.done_at)}</span>
                         )}

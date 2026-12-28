@@ -1247,6 +1247,7 @@ export type Database = {
           id: string
           kind: string
           offset_days: number
+          optional: boolean
           phase: string
           position: number
           purchase_id: string
@@ -1264,6 +1265,7 @@ export type Database = {
           id?: string
           kind: string
           offset_days?: number
+          optional?: boolean
           phase: string
           position: number
           purchase_id: string
@@ -1280,6 +1282,7 @@ export type Database = {
           id?: string
           kind?: string
           offset_days?: number
+          optional?: boolean
           phase?: string
           position?: number
           purchase_id?: string
@@ -1310,7 +1313,9 @@ export type Database = {
           estimate: string | null
           id: string
           kind: string
+          offer: string
           offset_days: number
+          optional: boolean
           phase: string
           position: number
           title: string
@@ -1322,7 +1327,9 @@ export type Database = {
           estimate?: string | null
           id?: string
           kind: string
+          offer?: string
           offset_days?: number
+          optional?: boolean
           phase: string
           position?: number
           title: string
@@ -1333,7 +1340,9 @@ export type Database = {
           estimate?: string | null
           id?: string
           kind?: string
+          offer?: string
           offset_days?: number
+          optional?: boolean
           phase?: string
           position?: number
           title?: string

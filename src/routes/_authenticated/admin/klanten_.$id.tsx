@@ -25,6 +25,7 @@ import { getHQActivity } from "@/lib/hq-activity.functions";
 import { ActivityCards } from "@/components/hq/PersonActivity";
 import { listHQTrajectSteps } from "@/lib/hq-traject.functions";
 import { TrajectChecklist } from "@/components/hq/TrajectChecklist";
+import { trajectName } from "@/lib/hq-traject";
 const trajectSteps = (id: string) =>
   queryOptions({ queryKey: ["hq", "traject-steps", id], queryFn: () => listHQTrajectSteps({ data: { client_id: id } }), retry: false });
 const activity = () => queryOptions({ queryKey: ["hq", "activity"], queryFn: () => getHQActivity(), retry: false });
@@ -186,7 +187,7 @@ function Detail() {
                 />
               </div>
               {steps.some((s) => s.purchase_id === p.id) && (
-                <TrajectChecklist steps={steps.filter((s) => s.purchase_id === p.id)} today={today} />
+                <TrajectChecklist steps={steps.filter((s) => s.purchase_id === p.id)} today={today} name={trajectName(p.offer)} />
               )}
               {!steps.some((s) => s.purchase_id === p.id) &&
                 !data.tasks.some(

@@ -17,7 +17,9 @@ import {
   stepPhases,
   stepsByPhase,
   templateStepSchema,
-  TRAJECT_NAME,
+  trajectNames,
+  trajectOffers,
+  type TrajectOffer,
   whenLabel,
 } from "@/lib/hq-traject";
 import { estimates } from "@/lib/hq";
@@ -26,7 +28,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 
 type Step = Awaited<ReturnType<typeof listHQTrajectTemplate>>[number];
 
-function StepForm({ step, onDone }: { step?: Step; onDone: () => void }) {
+function StepForm({ step, offer, onDone }: { step?: Step; offer: TrajectOffer; onDone: () => void }) {
   const [values, setValues] = useState({
     title: step?.title ?? "",
     phase: step?.phase ?? "Tijdens het traject",
@@ -34,6 +36,7 @@ function StepForm({ step, onDone }: { step?: Step; onDone: () => void }) {
     estimate: step?.estimate ?? NO_ESTIMATE,
     anchor: step?.anchor ?? "Geen",
     offset_days: step?.offset_days ?? 0,
+    optional: step?.optional ?? false,
   });
   const [error, setError] = useState("");
   const cache = useQueryClient();
@@ -59,6 +62,7 @@ function StepForm({ step, onDone }: { step?: Step; onDone: () => void }) {
         e.preventDefault();
         const parsed = templateStepSchema.safeParse({
           ...values,
+          offer,
           estimate: values.estimate === NO_ESTIMATE ? null : values.estimate,
         });
         if (!parsed.success) {
@@ -108,6 +112,14 @@ function StepForm({ step, onDone }: { step?: Step; onDone: () => void }) {
           />
         </Field>
       )}
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={values.optional}
+          onChange={(e) => setValues({ ...values, optional: e.target.checked })}
+        />
+        Optioneel, alleen afvinken als het van toepassing is
+      </label>
       {error && <Message>{error}</Message>}
       <div className="flex flex-wrap gap-3 justify-between">
         <button className={buttonClass} disabled={busy}>
@@ -146,21 +158,35 @@ export function TrajectTemplateEditor() {
     onSuccess: () => cache.invalidateQueries({ queryKey: ["hq", "traject-template"] }),
     onError: (e) => setError(e.message),
   });
-  const all = data ?? [];
+  const [offer, setOffer] = useState<TrajectOffer>("Hormoontraject");
+  const all = (data ?? []).filter((s) => s.offer === offer);
   const order = all.map((s) => s.id);
   let number = 0;
   return (
     <section className="rounded-md border border-border bg-card p-6" data-testid="traject-template">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-        <h2 className="font-serif text-2xl">Checklist {TRAJECT_NAME}</h2>
+        <h2 className="font-serif text-2xl">Checklists per traject</h2>
         <button className="text-sm underline" onClick={() => setOpen({})}>
           Stap toevoegen
         </button>
       </div>
       <p className="text-sm mb-5">
-        Deze checklist wordt aangemaakt zodra een klant instapt in het hormoontraject, één keer per traject.
-        Wijzigingen gelden voor nieuwe checklists; bestaande checklists blijven zoals ze zijn.
+        De checklist wordt aangemaakt zodra een klant instapt in dat traject, één keer per traject. Wijzigingen
+        gelden voor nieuwe checklists; bestaande checklists blijven zoals ze zijn.
       </p>
+      <nav aria-label="Traject van de checklist" className="flex flex-wrap gap-2 mb-5">
+        {trajectOffers.map((o) => (
+          <button
+            key={o}
+            type="button"
+            aria-pressed={o === offer}
+            className={`rounded-md border px-3 py-2 text-sm ${o === offer ? "border-primary" : "border-border"}`}
+            onClick={() => setOffer(o)}
+          >
+            {trajectNames[o]}
+          </button>
+        ))}
+      </nav>
       {isPending && <p className="text-sm">Laden…</p>}
       {isError && <Message>De checklist kon niet worden geladen.</Message>}
       {error && <Message>{error}</Message>}
@@ -178,7 +204,7 @@ export function TrajectTemplateEditor() {
                       {number}. {s.title}
                     </p>
                     <p className="text-xs mt-0.5">
-                      {[s.kind, s.estimate, whenLabel(s.anchor, s.offset_days)].filter(Boolean).join(" · ")}
+                      {[s.kind, s.estimate, whenLabel(s.anchor, s.offset_days), s.optional && "optioneel"].filter(Boolean).join(" · ")}
                     </p>
                   </div>
                   <div className="flex items-start gap-1">
@@ -217,7 +243,7 @@ export function TrajectTemplateEditor() {
         <DialogContent className="hq max-h-[90dvh] overflow-y-auto shadow-none">
           <DialogTitle className="font-serif text-2xl">{open?.step ? "Stap bewerken" : "Stap toevoegen"}</DialogTitle>
           <DialogDescription>Alleen zakelijke stappen. Gezondheidsgegevens blijven in MijnDiAd.</DialogDescription>
-          {open && <StepForm {...(open.step ? { step: open.step } : {})} onDone={() => setOpen(null)} />}
+          {open && <StepForm {...(open.step ? { step: open.step } : {})} offer={offer} onDone={() => setOpen(null)} />}
         </DialogContent>
       </Dialog>
     </section>

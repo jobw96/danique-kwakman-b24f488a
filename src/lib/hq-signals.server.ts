@@ -31,7 +31,7 @@ export async function extraAttention(db: DB, today: string): Promise<Attention[]
     db
       .from("hq_traject_steps")
       .select(
-        "id,purchase_id,position,title,kind,due_date,done,hq_purchases!inner(client_id,hq_clients!inner(name,status))",
+        "id,purchase_id,position,title,kind,due_date,done,optional,hq_purchases!inner(client_id,hq_clients!inner(name,status))",
       )
       .eq("done", false)
       .order("purchase_id")

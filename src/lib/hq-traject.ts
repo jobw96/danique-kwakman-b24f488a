@@ -3,8 +3,16 @@ import { estimates, formatDate, isDate, type Attention } from "./hq";
 
 // ---------- Vaste checklist "1:1 hormoontraject" ----------
 // Alleen of een stap gedaan is en wanneer; nooit inhoud of gezondheidsgegevens.
-export const TRAJECT_OFFER = "Hormoontraject";
-export const TRAJECT_NAME = "1:1 hormoontraject";
+export const trajectOffers = ["Hormoontraject", "Mommy (to be)", "Darmtraject"] as const;
+export type TrajectOffer = (typeof trajectOffers)[number];
+export const trajectNames: Record<TrajectOffer, string> = {
+  Hormoontraject: "1:1 hormoontraject",
+  "Mommy (to be)": "1:1 Mommy (to be) traject",
+  Darmtraject: "1:1 darmtraject",
+};
+/** The checklist name of an offer; other offers have no fixed checklist. */
+export const trajectName = (offer: string) =>
+  trajectNames[offer as TrajectOffer] ?? offer;
 export const ONGOING =
   "Doorlopend, niet om af te vinken: wekelijkse reflectie op vrijdag (automatisch) en vragen beantwoorden via WhatsApp.";
 export const stepKinds = ["Ik", "Klant", "Afspraak", "Automatisch"] as const;
@@ -20,6 +28,8 @@ export const stepAnchorLabels: Record<(typeof stepAnchors)[number], string> = {
 export const NO_ESTIMATE = "Geen tijd";
 
 export const templateStepSchema = z.object({
+  offer: z.enum(trajectOffers),
+  optional: z.boolean(),
   phase: z.enum(stepPhases),
   title: z.string().trim().min(1, "Vul een stap in").max(160),
   kind: z.enum(stepKinds),
@@ -44,8 +54,9 @@ export type TrajectStep = {
   due_date: string | null;
   done: boolean;
   done_at: string | null;
+  optional: boolean;
 };
-type Core = Pick<TrajectStep, "position" | "title" | "kind" | "due_date" | "done">;
+type Core = Pick<TrajectStep, "position" | "title" | "kind" | "due_date" | "done" | "optional">;
 
 /** When a template step is planned, in words. */
 export function whenLabel(anchor: string, offset: number) {
@@ -55,13 +66,16 @@ export function whenLabel(anchor: string, offset: number) {
   return `${amount} ${amount === 1 ? "dag" : "dagen"} ${offset < 0 ? "voor" : "na"}: ${base.toLowerCase()}`;
 }
 
-/** Progress such as "7 van 19" and the first step that is not done yet. */
+/**
+ * Progress such as "7 van 19" and the first step that is not done yet.
+ * An optional step never holds things up: it counts only once it is ticked and is never the next step.
+ */
 export function trajectProgress<T extends Core>(steps: T[]) {
   const sorted = [...steps].sort((a, b) => a.position - b.position);
   return {
     done: sorted.filter((s) => s.done).length,
-    total: sorted.length,
-    next: sorted.find((s) => !s.done) ?? null,
+    total: sorted.filter((s) => s.done || !s.optional).length,
+    next: sorted.find((s) => !s.done && !s.optional) ?? null,
   };
 }
 

@@ -128,3 +128,4 @@
 - [ ] Danique HQ fase 6: ochtendmail en automatische opvolgtaken draaien pas na publiceren (elk uur een controle); Danique vult capaciteit, percentage inkomstenbelasting en stortingen per potje zelf in.
 - [x] Nieuw HQ-ontwerp, Jaaroverzicht en Projecten met Daniques account gecontroleerd op computer en telefoon (menu in- en uitklappen, invoerbalk, project met foto en stappen, stap als taak, jaren wisselen); proefgegevens verwijderd.
 - [x] Danique HQ: vaste checklist "1:1 hormoontraject" (19 stappen, aanpasbaar bij Instellingen, automatisch bij instappen, voortgang en volgende stap op klantkaart en in klantenoverzicht, stappen als taak in de planning, Aandacht bij te laat of nog inplannen); gecontroleerd met een proefklant.
+- [x] Danique HQ: vaste checklist ook voor Mommy (to be) traject en darmtraject, elk eigen lijst bij Instellingen; darmtraject met "Testen bestellen" en optioneel "Check of testen al zijn uitgevoerd".

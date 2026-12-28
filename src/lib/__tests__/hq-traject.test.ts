@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLate, needsPlanning, stepsByPhase, trajectAttention, trajectProgress, whenLabel } from "../hq-traject";
+import { isLate, needsPlanning, stepsByPhase, trajectAttention, trajectName, trajectOffers, trajectProgress, whenLabel } from "../hq-traject";
 
 const step = (position: number, kind: string, done: boolean, due_date: string | null = null) => ({
   id: `s${position}`,
@@ -12,6 +12,7 @@ const step = (position: number, kind: string, done: boolean, due_date: string | 
   kind,
   due_date,
   done,
+  optional: false,
 });
 
 describe("checklist 1:1 hormoontraject", () => {
@@ -20,6 +21,18 @@ describe("checklist 1:1 hormoontraject", () => {
     const progress = trajectProgress(steps);
     expect([progress.done, progress.total, progress.next?.title]).toEqual([2, 3, "Stap 3"]);
     expect(trajectProgress([step(1, "Ik", true)]).next).toBeNull();
+  });
+  it("laat een optionele stap de voortgang en de volgende stap niet tegenhouden", () => {
+    const optional = { ...step(2, "Ik", false), optional: true };
+    const open = trajectProgress([step(1, "Ik", true), optional, step(3, "Ik", false)]);
+    expect([open.done, open.total, open.next?.title]).toEqual([1, 2, "Stap 3"]);
+    const ticked = trajectProgress([step(1, "Ik", true), { ...optional, done: true }, step(3, "Ik", true)]);
+    expect([ticked.done, ticked.total, ticked.next]).toEqual([3, 3, null]);
+  });
+  it("geeft elk traject met een vaste checklist zijn eigen naam", () => {
+    expect(trajectOffers).toEqual(["Hormoontraject", "Mommy (to be)", "Darmtraject"]);
+    expect(trajectName("Darmtraject")).toBe("1:1 darmtraject");
+    expect(trajectName("Mommy (to be)")).toBe("1:1 Mommy (to be) traject");
   });
   it("vraagt alleen eigen stappen en afspraken zonder datum in te plannen", () => {
     expect(needsPlanning(step(1, "Ik", false))).toBe(true);

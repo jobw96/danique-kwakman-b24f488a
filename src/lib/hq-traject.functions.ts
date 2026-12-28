@@ -4,8 +4,8 @@ import { requireHQ, readAll } from "./hq-access";
 import { stepDate, templateStepSchema, trajectProgress, type TrajectStep } from "./hq-traject";
 
 const id = z.object({ id: z.string().uuid() });
-const templateColumns = "id,position,phase,title,kind,estimate,anchor,offset_days";
-const stepColumns = "id,purchase_id,position,phase,title,kind,estimate,due_date,done,done_at";
+const templateColumns = "id,offer,position,phase,title,kind,estimate,anchor,offset_days,optional";
+const stepColumns = "id,purchase_id,position,phase,title,kind,estimate,due_date,done,done_at,optional";
 
 export const listHQTrajectTemplate = createServerFn({ method: "GET" })
   .middleware([requireHQ])
@@ -13,9 +13,10 @@ export const listHQTrajectTemplate = createServerFn({ method: "GET" })
     const { data, error } = await context.supabase
       .from("hq_traject_template")
       .select(templateColumns)
+      .order("offer")
       .order("position")
       .order("id")
-      .limit(200);
+      .limit(600);
     if (error) throw new Error("De checklist kon niet worden geladen.");
     return data ?? [];
   });
@@ -36,6 +37,7 @@ export const saveHQTrajectTemplateStep = createServerFn({ method: "POST" })
     const all = await context.supabase
       .from("hq_traject_template")
       .select("position,phase")
+      .eq("offer", data.step.offer)
       .order("position")
       .limit(200);
     if (all.error) throw new Error("De stap kon niet worden opgeslagen.");
@@ -62,14 +64,21 @@ export const deleteHQTrajectTemplateStep = createServerFn({ method: "POST" })
     return { id: data.id };
   });
 
-/** Moves a step one place up or down by renumbering the whole list. */
+/** Moves a step one place up or down by renumbering the list of its trajectory. */
 export const moveHQTrajectTemplateStep = createServerFn({ method: "POST" })
   .middleware([requireHQ])
   .inputValidator(z.object({ id: z.string().uuid(), direction: z.enum(["up", "down"]) }))
   .handler(async ({ context, data }) => {
+    const own = await context.supabase
+      .from("hq_traject_template")
+      .select("offer")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (own.error || !own.data) throw new Error("De volgorde kon niet worden aangepast.");
     const all = await context.supabase
       .from("hq_traject_template")
       .select("id,position")
+      .eq("offer", own.data.offer)
       .order("position")
       .order("id")
       .limit(200);
@@ -158,13 +167,14 @@ export const getHQTrajectProgress = createServerFn({ method: "GET" })
       kind: string;
       due_date: string | null;
       done: boolean;
+      optional: boolean;
       hq_purchases: { client_id: string };
     };
     const rows = await readAll<Row>(
       (from, to) =>
         context.supabase
           .from("hq_traject_steps")
-          .select("id,purchase_id,position,title,kind,due_date,done,hq_purchases!inner(client_id)")
+          .select("id,purchase_id,position,title,kind,due_date,done,optional,hq_purchases!inner(client_id)")
           .order("purchase_id")
           .order("position")
           .range(from, to),
