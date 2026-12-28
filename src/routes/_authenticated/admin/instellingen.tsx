@@ -1,3 +1,4 @@
+import { ChecklistEditor } from "@/components/hq/ChecklistEditor";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -199,6 +200,7 @@ function Settings() {
         </form>
       </section>
       {message && <Message>{message}</Message>}
+      <ChecklistEditor />
       <section className="text-sm">
         <h2 className="font-serif text-2xl mb-3">Gegevens en koppelingen</h2>
         <p>

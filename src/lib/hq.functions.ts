@@ -1,6 +1,8 @@
 import { createMiddleware, createServerFn } from "@tanstack/react-start";
 import { setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {
   clientSchema,
@@ -8,7 +10,45 @@ import {
   importRowSchema,
   offers,
   statuses,
+  taskSchema,
+  taskStatuses,
+  checklistItemSchema,
+  isDate,
+  dutchToday,
+  addDays,
+  mondayOf,
+  nextWeekStart,
+  previousWeekStart,
+  amsterdamStart,
+  attentionItems,
+  type HQTask,
+  type HQPurchaseRow,
 } from "./hq";
+
+const taskColumns =
+  "id,title,client_id,purchase_id,planned_date,deadline,estimate,status,marker,optional,from_checklist,completed_at,hq_clients(name)";
+const purchaseColumns =
+  "id,client_id,offer,start_date,end_date,next_appointment,payment_status,completed_sessions,total_sessions,hq_clients!inner(name,status)";
+/** Reads every matching row in pages, because one response can be capped. */
+async function readAll<T>(
+  read: (
+    from: number,
+    to: number,
+  ) => PromiseLike<{ data: unknown; error: unknown }>,
+  message: string,
+  max = 3000,
+): Promise<T[]> {
+  const rows: T[] = [];
+  while (rows.length < max) {
+    const result = await read(rows.length, Math.min(rows.length + 499, max - 1));
+    if (result.error) throw new Error(message);
+    const batch = (result.data ?? []) as T[];
+    if (!batch.length) break;
+    rows.push(...batch);
+  }
+  return rows;
+}
+const day = z.string().refine(isDate);
 
 const requireHQ = createMiddleware({ type: "function" })
   .middleware([requireSupabaseAuth])
@@ -142,13 +182,25 @@ export const getHQClient = createServerFn({ method: "GET" })
       historyBatch = next.data ?? [];
       history.data?.push(...historyBatch);
     }
-    return client.data
-      ? {
-          client: client.data,
-          purchases: purchases.data ?? [],
-          history: history.data ?? [],
-        }
-      : null;
+    if (!client.data) return null;
+    const tasks = await readAll<HQTask>(
+      (from, to) =>
+        context.supabase
+          .from("hq_tasks")
+          .select(taskColumns)
+          .eq("client_id", data.id)
+          .order("planned_date")
+          .order("id")
+          .range(from, to),
+      "De taken konden niet worden geladen.",
+      500,
+    );
+    return {
+      client: client.data,
+      purchases: purchases.data ?? [],
+      history: history.data ?? [],
+      tasks,
+    };
   });
 export const saveHQClient = createServerFn({ method: "POST" })
   .middleware([requireHQ])
@@ -189,7 +241,15 @@ export const saveHQPurchase = createServerFn({ method: "POST" })
       throw new Error(
         "De aankoop kon niet worden opgeslagen. Controleer de datums en afspraken.",
       );
-    return row;
+    // A new purchase starts with its checklist; the purchase stays saved if that fails.
+    let checklist: number | null = 0;
+    if (!data.id) {
+      const created = await context.supabase.rpc("hq_create_checklist", {
+        _purchase: row.id,
+      });
+      checklist = created.error ? null : created.data;
+    }
+    return { id: row.id, checklist };
   });
 export const importHQClients = createServerFn({ method: "POST" })
   .middleware([requireHQ])
@@ -203,4 +263,329 @@ export const importHQClients = createServerFn({ method: "POST" })
         "De import is niet opgeslagen. Controleer alle rijen en probeer opnieuw.",
       );
     return result.data as { clients: number; purchases: number };
+  });
+
+// ---------- Fase 2 ----------
+const allPurchases = (supabase: SupabaseClient<Database>) =>
+  readAll<HQPurchaseRow>(
+    (from, to) =>
+      supabase
+        .from("hq_purchases")
+        .select(purchaseColumns)
+        .order("created_at")
+        .order("id")
+        .range(from, to),
+    "De aankopen konden niet worden geladen.",
+  );
+export const listHQTasks = createServerFn({ method: "GET" })
+  .middleware([requireHQ])
+  .inputValidator(z.object({ from: day.optional(), to: day.optional() }))
+  .handler(async ({ context, data }) => {
+    const since = new Date(Date.now() - 30 * 86400000).toISOString();
+    return readAll<HQTask>((from, to) => {
+      let query = context.supabase.from("hq_tasks").select(taskColumns);
+      query =
+        data.from && data.to
+          ? query.gte("planned_date", data.from).lte("planned_date", data.to)
+          : query.or(`status.neq.Klaar,completed_at.gte.${since}`);
+      return query.order("planned_date").order("id").range(from, to);
+    }, "De taken konden niet worden geladen.");
+  });
+export const listHQClientOptions = createServerFn({ method: "GET" })
+  .middleware([requireHQ])
+  .handler(async ({ context }) =>
+    readAll<{ id: string; name: string }>(
+      (from, to) =>
+        context.supabase
+          .from("hq_clients")
+          .select("id,name")
+          .neq("status", "Gearchiveerd")
+          .order("name")
+          .order("id")
+          .range(from, to),
+      "De klanten konden niet worden geladen.",
+    ),
+  );
+export const saveHQTask = createServerFn({ method: "POST" })
+  .middleware([requireHQ])
+  .inputValidator(
+    z.object({ id: z.string().uuid().optional(), task: taskSchema }),
+  )
+  .handler(async ({ context, data }) => {
+    const query = data.id
+      ? context.supabase.from("hq_tasks").update(data.task).eq("id", data.id)
+      : context.supabase.from("hq_tasks").insert(data.task);
+    const { data: row, error } = await query.select("id").single();
+    if (error) throw new Error("De taak kon niet worden opgeslagen.");
+    return row;
+  });
+export const setHQTaskStatus = createServerFn({ method: "POST" })
+  .middleware([requireHQ])
+  .inputValidator(
+    z.object({ id: z.string().uuid(), status: z.enum(taskStatuses) }),
+  )
+  .handler(async ({ context, data }) => {
+    const { data: row, error } = await context.supabase
+      .from("hq_tasks")
+      .update({ status: data.status })
+      .eq("id", data.id)
+      .select("id")
+      .single();
+    if (error) throw new Error("De status kon niet worden opgeslagen.");
+    return row;
+  });
+export const deleteHQTask = createServerFn({ method: "POST" })
+  .middleware([requireHQ])
+  .inputValidator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ context, data }) => {
+    const { error } = await context.supabase
+      .from("hq_tasks")
+      .delete()
+      .eq("id", data.id);
+    if (error) throw new Error("De taak kon niet worden verwijderd.");
+    return { id: data.id };
+  });
+export const createHQChecklist = createServerFn({ method: "POST" })
+  .middleware([requireHQ])
+  .inputValidator(z.object({ purchase_id: z.string().uuid() }))
+  .handler(async ({ context, data }) => {
+    const { data: count, error } = await context.supabase.rpc(
+      "hq_create_checklist",
+      { _purchase: data.purchase_id },
+    );
+    if (error) throw new Error("De checklist kon niet worden aangemaakt.");
+    return { count };
+  });
+export const getHQToday = createServerFn({ method: "GET" })
+  .middleware([requireHQ])
+  .handler(async ({ context }) => {
+    const today = dutchToday();
+    const now = new Date().toISOString();
+    const [tasks, overdue, purchases] = await Promise.all([
+      readAll<HQTask>(
+        (from, to) =>
+          context.supabase
+            .from("hq_tasks")
+            .select(taskColumns)
+            .lte("planned_date", today)
+            .or(`status.neq.Klaar,planned_date.eq.${today}`)
+            .order("planned_date")
+            .order("id")
+            .range(from, to),
+        "De taken konden niet worden geladen.",
+      ),
+      readAll<HQTask>(
+        (from, to) =>
+          context.supabase
+            .from("hq_tasks")
+            .select(taskColumns)
+            .lt("deadline", today)
+            .neq("status", "Klaar")
+            .order("deadline")
+            .order("id")
+            .range(from, to),
+        "De taken konden niet worden geladen.",
+      ),
+      allPurchases(context.supabase),
+    ]);
+    const start = amsterdamStart(today);
+    const end = amsterdamStart(addDays(today, 1));
+    return {
+      today,
+      tasks,
+      appointments: purchases
+        .filter(
+          (p) =>
+            p.next_appointment &&
+            p.next_appointment >= start &&
+            p.next_appointment < end,
+        )
+        .sort((a, b) =>
+          (a.next_appointment ?? "").localeCompare(b.next_appointment ?? ""),
+        ),
+      attention: attentionItems(purchases, overdue, today, now),
+    };
+  });
+export const getHQWeek = createServerFn({ method: "GET" })
+  .middleware([requireHQ])
+  .inputValidator(z.object({ week: day.optional() }))
+  .handler(async ({ context, data }) => {
+    const today = dutchToday();
+    const week = mondayOf(data.week ?? today);
+    const [tasks, purchases, plan, weeks] = await Promise.all([
+      readAll<HQTask>(
+        (from, to) =>
+          context.supabase
+            .from("hq_tasks")
+            .select(taskColumns)
+            .gte("planned_date", week)
+            .lte("planned_date", addDays(week, 6))
+            .order("planned_date")
+            .order("id")
+            .range(from, to),
+        "De taken konden niet worden geladen.",
+      ),
+      allPurchases(context.supabase),
+      context.supabase
+        .from("hq_weeks")
+        .select("week_start,source,moved_tasks,created_at")
+        .eq("week_start", week)
+        .maybeSingle(),
+      context.supabase
+        .from("hq_weeks")
+        .select("week_start")
+        .order("week_start", { ascending: false })
+        .limit(26),
+    ]);
+    if (plan.error || weeks.error)
+      throw new Error("De weekplanning kon niet worden geladen.");
+    const start = amsterdamStart(week);
+    const end = amsterdamStart(addDays(week, 7));
+    const now = new Date().toISOString();
+    return {
+      today,
+      week,
+      plan: plan.data,
+      weeks: (weeks.data ?? []).map((w) => w.week_start),
+      canPlan: week === mondayOf(today) || week === nextWeekStart(today),
+      tasks,
+      appointments: purchases
+        .filter(
+          (p) =>
+            p.hq_clients.status !== "Gearchiveerd" &&
+            p.next_appointment &&
+            p.next_appointment >= start &&
+            p.next_appointment < end,
+        )
+        .sort((a, b) =>
+          (a.next_appointment ?? "").localeCompare(b.next_appointment ?? ""),
+        ),
+      toPlan: purchases.filter(
+        (p) =>
+          (p.hq_clients.status === "Nieuw" ||
+            p.hq_clients.status === "Actief") &&
+          p.completed_sessions < p.total_sessions &&
+          (!p.next_appointment || p.next_appointment < now),
+      ),
+    };
+  });
+export const planHQWeek = createServerFn({ method: "POST" })
+  .middleware([requireHQ])
+  .inputValidator(z.object({ week: day }))
+  .handler(async ({ context, data }) => {
+    const today = dutchToday();
+    if (data.week !== mondayOf(today) && data.week !== nextWeekStart(today))
+      throw new Error(
+        "Je kunt alleen deze week of volgende week een planning aanmaken.",
+      );
+    const { data: result, error } = await context.supabase.rpc("hq_plan_week", {
+      _week_start: data.week,
+      _source: "Handmatig",
+    });
+    if (error) throw new Error("De weekplanning kon niet worden aangemaakt.");
+    return result as { created: boolean; moved: number };
+  });
+export const listHQReviews = createServerFn({ method: "GET" })
+  .middleware([requireHQ])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase
+      .from("hq_week_reviews")
+      .select("week_start,source,summary,created_at")
+      .order("week_start", { ascending: false })
+      .limit(52);
+    if (error)
+      throw new Error("De weekoverzichten konden niet worden geladen.");
+    return {
+      previousWeek: previousWeekStart(dutchToday()),
+      reviews: (data ?? []).map((r) => ({
+        week_start: r.week_start,
+        source: r.source,
+        created_at: r.created_at,
+        summary: r.summary as Record<string, number>,
+      })),
+    };
+  });
+export const saveHQReview = createServerFn({ method: "POST" })
+  .middleware([requireHQ])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase.rpc("hq_save_week_review", {
+      _week_start: previousWeekStart(dutchToday()),
+      _source: "Handmatig",
+    });
+    if (error) throw new Error("Het weekoverzicht kon niet worden opgeslagen.");
+    return data as { created: boolean };
+  });
+export type HQMark = {
+  id: string;
+  purchase_id: string;
+  planned_date: string;
+  status: string;
+  marker: string;
+  title: string;
+};
+export const getHQTimeline = createServerFn({ method: "GET" })
+  .middleware([requireHQ])
+  .handler(async ({ context }) => {
+    const [purchases, marks] = await Promise.all([
+      allPurchases(context.supabase),
+      readAll<HQMark>(
+        (from, to) =>
+          context.supabase
+            .from("hq_tasks")
+            .select("id,purchase_id,planned_date,status,marker,title")
+            .not("marker", "is", null)
+            .not("purchase_id", "is", null)
+            .order("planned_date")
+            .order("id")
+            .range(from, to),
+        "De tijdlijn kon niet worden geladen.",
+        6000,
+      ),
+    ]);
+    return {
+      today: dutchToday(),
+      now: new Date().toISOString(),
+      purchases,
+      marks,
+    };
+  });
+export const listHQChecklist = createServerFn({ method: "GET" })
+  .middleware([requireHQ])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase
+      .from("hq_checklist_items")
+      .select("id,list,position,title,anchor,offset_days,marker,optional,active")
+      .order("list")
+      .order("position")
+      .order("id")
+      .limit(400);
+    if (error) throw new Error("De checklist kon niet worden geladen.");
+    return data ?? [];
+  });
+export const saveHQChecklistItem = createServerFn({ method: "POST" })
+  .middleware([requireHQ])
+  .inputValidator(
+    z.object({ id: z.string().uuid().optional(), item: checklistItemSchema }),
+  )
+  .handler(async ({ context, data }) => {
+    const query = data.id
+      ? context.supabase
+          .from("hq_checklist_items")
+          .update(data.item)
+          .eq("id", data.id)
+      : context.supabase.from("hq_checklist_items").insert(data.item);
+    const { data: row, error } = await query.select("id").single();
+    if (error) throw new Error("De stap kon niet worden opgeslagen.");
+    return row;
+  });
+export const deleteHQChecklistItem = createServerFn({ method: "POST" })
+  .middleware([requireHQ])
+  .inputValidator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ context, data }) => {
+    const { error } = await context.supabase
+      .from("hq_checklist_items")
+      .delete()
+      .eq("id", data.id);
+    if (error) throw new Error("De stap kon niet worden verwijderd.");
+    return { id: data.id };
   });

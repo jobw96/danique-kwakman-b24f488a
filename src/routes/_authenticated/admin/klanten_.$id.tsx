@@ -1,12 +1,15 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { getHQClient } from "@/lib/hq.functions";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { createHQChecklist, getHQClient } from "@/lib/hq.functions";
+import { AddTask, TaskList } from "@/components/hq/Tasks";
 import { hqHead, remainingWeeks, dutchToday, formatDate } from "@/lib/hq";
 import { Link } from "@/lib/router-compat";
 import { ClientForm } from "@/components/hq/ClientForm";
 import { PurchaseForm } from "@/components/hq/PurchaseForm";
-import { buttonClass } from "@/components/hq/Controls";
+import { buttonClass, Message } from "@/components/hq/Controls";
 import {
   Dialog,
   DialogContent,
@@ -49,6 +52,17 @@ function Detail() {
     Database["public"]["Tables"]["hq_purchases"]["Row"] | undefined
   >();
   const today = dutchToday();
+  const cache = useQueryClient();
+  const [notice, setNotice] = useState("");
+  const run = useServerFn(createHQChecklist);
+  const checklist = useMutation({
+    mutationFn: run,
+    onSuccess: async (result) => {
+      setNotice(`${result.count} checklisttaken aangemaakt.`);
+      await cache.invalidateQueries({ queryKey: ["hq"] });
+    },
+    onError: (e) => setNotice(e.message),
+  });
   return (
     <div className="space-y-7">
       <Link to="/admin/klanten" className="text-sm">
@@ -152,6 +166,19 @@ function Detail() {
                   className="w-full h-2 accent-primary"
                 />
               </div>
+              {!data.tasks.some(
+                (t) => t.purchase_id === p.id && t.from_checklist,
+              ) && (
+                <button
+                  className="text-sm underline mt-4"
+                  disabled={checklist.isPending}
+                  onClick={() =>
+                    checklist.mutate({ data: { purchase_id: p.id } })
+                  }
+                >
+                  Checklist aanmaken
+                </button>
+              )}
             </article>
           ))}
         </div>
@@ -162,10 +189,21 @@ function Detail() {
         )}
       </section>
       <section className="border border-border bg-card rounded-md p-5">
-        <h2 className="font-serif text-2xl mb-3">Taken</h2>
-        <p className="text-sm">
-          Taken en de automatische checklist volgen in fase 2.
-        </p>
+        <div className="flex flex-wrap justify-between gap-3 items-center mb-3">
+          <h2 className="font-serif text-2xl">Taken</h2>
+          <AddTask lockClient defaults={{ client_id: id }} />
+        </div>
+        {notice && (
+          <div className="mb-3">
+            <Message>{notice}</Message>
+          </div>
+        )}
+        <TaskList
+          tasks={data.tasks}
+          today={today}
+          showClient={false}
+          empty="Nog geen taken voor deze klant."
+        />
       </section>
       <section className="border border-border bg-card rounded-md p-5">
         <h2 className="font-serif text-2xl mb-4">Historie</h2>

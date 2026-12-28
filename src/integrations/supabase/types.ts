@@ -14,6 +14,46 @@ export type Database = {
   }
   public: {
     Tables: {
+      hq_checklist_items: {
+        Row: {
+          active: boolean
+          anchor: string
+          created_at: string
+          id: string
+          list: string
+          marker: string | null
+          offset_days: number
+          optional: boolean
+          position: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          anchor: string
+          created_at?: string
+          id?: string
+          list: string
+          marker?: string | null
+          offset_days?: number
+          optional?: boolean
+          position?: number
+          title: string
+        }
+        Update: {
+          active?: boolean
+          anchor?: string
+          created_at?: string
+          id?: string
+          list?: string
+          marker?: string | null
+          offset_days?: number
+          optional?: boolean
+          position?: number
+          title?: string
+        }
+        Relationships: []
+      }
       hq_clients: {
         Row: {
           created_at: string
@@ -142,6 +182,117 @@ export type Database = {
           },
         ]
       }
+      hq_tasks: {
+        Row: {
+          client_id: string | null
+          completed_at: string | null
+          created_at: string
+          deadline: string | null
+          estimate: string | null
+          from_checklist: boolean
+          id: string
+          marker: string | null
+          optional: boolean
+          planned_date: string
+          purchase_id: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          deadline?: string | null
+          estimate?: string | null
+          from_checklist?: boolean
+          id?: string
+          marker?: string | null
+          optional?: boolean
+          planned_date?: string
+          purchase_id?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          deadline?: string | null
+          estimate?: string | null
+          from_checklist?: boolean
+          id?: string
+          marker?: string | null
+          optional?: boolean
+          planned_date?: string
+          purchase_id?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_tasks_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "hq_clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "hq_tasks_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: false
+            referencedRelation: "hq_purchases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hq_week_reviews: {
+        Row: {
+          created_at: string
+          source: string
+          summary: NonNullable<Json>
+          week_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          source: string
+          summary: NonNullable<Json>
+          week_start: string
+        }
+        Update: {
+          created_at?: string
+          source?: string
+          summary?: NonNullable<Json>
+          week_start?: string
+        }
+        Relationships: []
+      }
+      hq_weeks: {
+        Row: {
+          created_at: string
+          moved_tasks: number
+          source: string
+          week_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          moved_tasks?: number
+          source: string
+          week_start: string
+        }
+        Update: {
+          created_at?: string
+          moved_tasks?: number
+          source?: string
+          week_start?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -173,8 +324,17 @@ export type Database = {
         }
         Returns: boolean
       }
+      hq_create_checklist: { Args: { _purchase: string }; Returns: number }
       hq_has_access: { Args: Record<PropertyKey, never>; Returns: boolean }
       hq_import_clients: { Args: { rows: Json }; Returns: Json }
+      hq_plan_week: {
+        Args: { _source: string; _week_start: string }
+        Returns: Json
+      }
+      hq_save_week_review: {
+        Args: { _source: string; _week_start: string }
+        Returns: Json
+      }
     }
     Enums: {
       app_role: "admin"

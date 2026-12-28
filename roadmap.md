@@ -5,7 +5,10 @@
 - [x] MailBlue: API-sleutel en API-URL veilig opgeslagen via het invoerveld; koppeling pas in fase 4.
 
 - [x] Danique HQ fase 1: inlogscherm, klantenbeheer, meerdere aankopen, voortgang, zakelijke historie, CSV-controle en tweestapsverificatie toegevoegd. Afscherming voor bezoekers en een tijdelijk onbevoegd testaccount gecontroleerd op telefoon en computer; privépagina’s niet in sitemap.
-- [ ] Danique HQ fase 1: echte toegang, klant opslaan/bewerken, aankopen, CSV-import en tweestapsverificatie met Daniques eigen account controleren. Wacht op aanmaken van info@daniquekwakman.nl via More → Users → Add user → Create new user. Geen extra eigen profiel. Daarna wacht fase 2 op Daniques test en expliciet akkoord.
+- [x] Danique HQ fase 1: Danique is ingelogd; klant toevoegen en aankoop koppelen met haar account gecontroleerd.
+- [ ] Danique HQ fase 1: CSV-import en tweestapsverificatie nog door Danique zelf te testen.
+- [x] Danique HQ fase 2: taken (dag/week/klant), automatische en aanpasbare checklists, klantentijdlijn, weekplanning, Vandaag met aandachtspunten en weekoverzicht; met Daniques account en een tijdelijke testklant gecontroleerd op computer en telefoon, testgegevens verwijderd.
+- [ ] Danique HQ fase 2: automatische weekplanning (zondagavond) en weekoverzicht (maandagochtend) starten pas na publiceren; daarna wacht fase 3 op Daniques test en expliciet akkoord.
 
 - [x] Vier trajectpagina’s: bovenaan ook “Start hier direct!” naast de kennismakingsknop; juiste bestellinks en onderste knoppen gecontroleerd op telefoon en computer
 

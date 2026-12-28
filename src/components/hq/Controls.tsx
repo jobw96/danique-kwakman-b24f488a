@@ -11,11 +11,13 @@ export function HQSelect({
   value,
   onChange,
   options,
+  labels,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   options: readonly string[];
+  labels?: Record<string, string>;
 }) {
   return (
     <div className="space-y-1.5">
@@ -27,7 +29,7 @@ export function HQSelect({
         <SelectContent className="shadow-none">
           {options.map((v) => (
             <SelectItem key={v} value={v}>
-              {v}
+              {labels?.[v] ?? v}
             </SelectItem>
           ))}
         </SelectContent>

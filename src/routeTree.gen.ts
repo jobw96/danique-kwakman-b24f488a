@@ -44,6 +44,9 @@ import { Route as LayoutWebshopRouteImport } from './routes/_layout/webshop'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin/instellingen'
 import { Route as AuthenticatedAdminKlantenRouteImport } from './routes/_authenticated/admin/klanten'
+import { Route as AuthenticatedAdminTakenRouteImport } from './routes/_authenticated/admin/taken'
+import { Route as AuthenticatedAdminWeekoverzichtRouteImport } from './routes/_authenticated/admin/weekoverzicht'
+import { Route as AuthenticatedAdminWeekplanningRouteImport } from './routes/_authenticated/admin/weekplanning'
 import { Route as LayoutBlogIndexRouteImport } from './routes/_layout/blog/index'
 import { Route as LayoutBlogSlugRouteImport } from './routes/_layout/blog/$slug'
 import { Route as LayoutKlachtenIndexRouteImport } from './routes/_layout/klachten/index'
@@ -52,7 +55,9 @@ import { Route as LayoutReceptenIndexRouteImport } from './routes/_layout/recept
 import { Route as LayoutReceptenSlugRouteImport } from './routes/_layout/recepten/$slug'
 import { Route as LayoutWebshopNourishYourBodyRouteImport } from './routes/_layout/webshop_.nourish-your-body'
 import { Route as AuthenticatedAdminKlantenIdRouteImport } from './routes/_authenticated/admin/klanten_.$id'
+import { Route as AuthenticatedAdminKlantenTijdlijnRouteImport } from './routes/_authenticated/admin/klanten_.tijdlijn'
 import { Route as LayoutKlachtenOnderdeelCategoryRouteImport } from './routes/_layout/klachten/onderdeel/$category'
+import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
@@ -232,6 +237,23 @@ const AuthenticatedAdminKlantenRoute =
     path: '/klanten',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminTakenRoute = AuthenticatedAdminTakenRouteImport.update({
+  id: '/taken',
+  path: '/taken',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminWeekoverzichtRoute =
+  AuthenticatedAdminWeekoverzichtRouteImport.update({
+    id: '/weekoverzicht',
+    path: '/weekoverzicht',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminWeekplanningRoute =
+  AuthenticatedAdminWeekplanningRouteImport.update({
+    id: '/weekplanning',
+    path: '/weekplanning',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const LayoutBlogIndexRoute = LayoutBlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -274,11 +296,23 @@ const AuthenticatedAdminKlantenIdRoute =
     path: '/klanten/$id',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminKlantenTijdlijnRoute =
+  AuthenticatedAdminKlantenTijdlijnRouteImport.update({
+    id: '/klanten_/tijdlijn',
+    path: '/klanten/tijdlijn',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const LayoutKlachtenOnderdeelCategoryRoute =
   LayoutKlachtenOnderdeelCategoryRouteImport.update({
     id: '/klachten/onderdeel/$category',
     path: '/klachten/onderdeel/$category',
     getParentRoute: () => LayoutRoute,
+  } as any)
+const ApiWorkflowsWorkflowIdStepsRoute =
+  ApiWorkflowsWorkflowIdStepsRouteImport.update({
+    id: '/api/workflows/$workflowId/steps',
+    path: '/api/workflows/$workflowId/steps',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -314,6 +348,9 @@ export interface FileRoutesByFullPath {
   '/webshop': typeof LayoutWebshopRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
+  '/admin/taken': typeof AuthenticatedAdminTakenRoute
+  '/admin/weekoverzicht': typeof AuthenticatedAdminWeekoverzichtRoute
+  '/admin/weekplanning': typeof AuthenticatedAdminWeekplanningRoute
   '/blog/$slug': typeof LayoutBlogSlugRoute
   '/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/recepten/$slug': typeof LayoutReceptenSlugRoute
@@ -323,7 +360,9 @@ export interface FileRoutesByFullPath {
   '/klachten/': typeof LayoutKlachtenIndexRoute
   '/recepten/': typeof LayoutReceptenIndexRoute
   '/admin/klanten/$id': typeof AuthenticatedAdminKlantenIdRoute
+  '/admin/klanten/tijdlijn': typeof AuthenticatedAdminKlantenTijdlijnRoute
   '/klachten/onderdeel/$category': typeof LayoutKlachtenOnderdeelCategoryRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof LayoutIndexRoute
@@ -357,6 +396,9 @@ export interface FileRoutesByTo {
   '/webshop': typeof LayoutWebshopRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
+  '/admin/taken': typeof AuthenticatedAdminTakenRoute
+  '/admin/weekoverzicht': typeof AuthenticatedAdminWeekoverzichtRoute
+  '/admin/weekplanning': typeof AuthenticatedAdminWeekplanningRoute
   '/blog/$slug': typeof LayoutBlogSlugRoute
   '/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/recepten/$slug': typeof LayoutReceptenSlugRoute
@@ -366,7 +408,9 @@ export interface FileRoutesByTo {
   '/klachten': typeof LayoutKlachtenIndexRoute
   '/recepten': typeof LayoutReceptenIndexRoute
   '/admin/klanten/$id': typeof AuthenticatedAdminKlantenIdRoute
+  '/admin/klanten/tijdlijn': typeof AuthenticatedAdminKlantenTijdlijnRoute
   '/klachten/onderdeel/$category': typeof LayoutKlachtenOnderdeelCategoryRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -404,6 +448,9 @@ export interface FileRoutesById {
   '/_layout/': typeof LayoutIndexRoute
   '/_authenticated/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/_authenticated/admin/klanten': typeof AuthenticatedAdminKlantenRoute
+  '/_authenticated/admin/taken': typeof AuthenticatedAdminTakenRoute
+  '/_authenticated/admin/weekoverzicht': typeof AuthenticatedAdminWeekoverzichtRoute
+  '/_authenticated/admin/weekplanning': typeof AuthenticatedAdminWeekplanningRoute
   '/_layout/blog/$slug': typeof LayoutBlogSlugRoute
   '/_layout/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/_layout/recepten/$slug': typeof LayoutReceptenSlugRoute
@@ -413,7 +460,9 @@ export interface FileRoutesById {
   '/_layout/klachten/': typeof LayoutKlachtenIndexRoute
   '/_layout/recepten/': typeof LayoutReceptenIndexRoute
   '/_authenticated/admin/klanten_/$id': typeof AuthenticatedAdminKlantenIdRoute
+  '/_authenticated/admin/klanten_/tijdlijn': typeof AuthenticatedAdminKlantenTijdlijnRoute
   '/_layout/klachten/onderdeel/$category': typeof LayoutKlachtenOnderdeelCategoryRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -450,6 +499,9 @@ export interface FileRouteTypes {
     | '/webshop'
     | '/admin/instellingen'
     | '/admin/klanten'
+    | '/admin/taken'
+    | '/admin/weekoverzicht'
+    | '/admin/weekplanning'
     | '/blog/$slug'
     | '/klachten/$slug'
     | '/recepten/$slug'
@@ -459,7 +511,9 @@ export interface FileRouteTypes {
     | '/klachten/'
     | '/recepten/'
     | '/admin/klanten/$id'
+    | '/admin/klanten/tijdlijn'
     | '/klachten/onderdeel/$category'
+    | '/api/workflows/$workflowId/steps'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -493,6 +547,9 @@ export interface FileRouteTypes {
     | '/webshop'
     | '/admin/instellingen'
     | '/admin/klanten'
+    | '/admin/taken'
+    | '/admin/weekoverzicht'
+    | '/admin/weekplanning'
     | '/blog/$slug'
     | '/klachten/$slug'
     | '/recepten/$slug'
@@ -502,7 +559,9 @@ export interface FileRouteTypes {
     | '/klachten'
     | '/recepten'
     | '/admin/klanten/$id'
+    | '/admin/klanten/tijdlijn'
     | '/klachten/onderdeel/$category'
+    | '/api/workflows/$workflowId/steps'
   id:
     | '__root__'
     | '/_authenticated'
@@ -539,6 +598,9 @@ export interface FileRouteTypes {
     | '/_layout/'
     | '/_authenticated/admin/instellingen'
     | '/_authenticated/admin/klanten'
+    | '/_authenticated/admin/taken'
+    | '/_authenticated/admin/weekoverzicht'
+    | '/_authenticated/admin/weekplanning'
     | '/_layout/blog/$slug'
     | '/_layout/klachten/$slug'
     | '/_layout/recepten/$slug'
@@ -548,7 +610,9 @@ export interface FileRouteTypes {
     | '/_layout/klachten/'
     | '/_layout/recepten/'
     | '/_authenticated/admin/klanten_/$id'
+    | '/_authenticated/admin/klanten_/tijdlijn'
     | '/_layout/klachten/onderdeel/$category'
+    | '/api/workflows/$workflowId/steps'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -560,6 +624,7 @@ export interface RootRouteChildren {
   EBookReceptenSnacksRoute: typeof EBookReceptenSnacksRoute
   LinktreeRoute: typeof LinktreeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -809,6 +874,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminKlantenRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/taken': {
+      id: '/_authenticated/admin/taken'
+      path: '/taken'
+      fullPath: '/admin/taken'
+      preLoaderRoute: typeof AuthenticatedAdminTakenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/weekoverzicht': {
+      id: '/_authenticated/admin/weekoverzicht'
+      path: '/weekoverzicht'
+      fullPath: '/admin/weekoverzicht'
+      preLoaderRoute: typeof AuthenticatedAdminWeekoverzichtRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/weekplanning': {
+      id: '/_authenticated/admin/weekplanning'
+      path: '/weekplanning'
+      fullPath: '/admin/weekplanning'
+      preLoaderRoute: typeof AuthenticatedAdminWeekplanningRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_layout/blog/': {
       id: '/_layout/blog/'
       path: '/blog'
@@ -865,6 +951,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminKlantenIdRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/klanten_/tijdlijn': {
+      id: '/_authenticated/admin/klanten_/tijdlijn'
+      path: '/klanten/tijdlijn'
+      fullPath: '/admin/klanten/tijdlijn'
+      preLoaderRoute: typeof AuthenticatedAdminKlantenTijdlijnRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_layout/klachten/onderdeel/$category': {
       id: '/_layout/klachten/onderdeel/$category'
       path: '/klachten/onderdeel/$category'
@@ -872,21 +965,37 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutKlachtenOnderdeelCategoryRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/api/workflows/$workflowId/steps': {
+      id: '/api/workflows/$workflowId/steps'
+      path: '/api/workflows/$workflowId/steps'
+      fullPath: '/api/workflows/$workflowId/steps'
+      preLoaderRoute: typeof ApiWorkflowsWorkflowIdStepsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminInstellingenRoute: typeof AuthenticatedAdminInstellingenRoute
   AuthenticatedAdminKlantenRoute: typeof AuthenticatedAdminKlantenRoute
+  AuthenticatedAdminTakenRoute: typeof AuthenticatedAdminTakenRoute
+  AuthenticatedAdminWeekoverzichtRoute: typeof AuthenticatedAdminWeekoverzichtRoute
+  AuthenticatedAdminWeekplanningRoute: typeof AuthenticatedAdminWeekplanningRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminKlantenIdRoute: typeof AuthenticatedAdminKlantenIdRoute
+  AuthenticatedAdminKlantenTijdlijnRoute: typeof AuthenticatedAdminKlantenTijdlijnRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminInstellingenRoute: AuthenticatedAdminInstellingenRoute,
   AuthenticatedAdminKlantenRoute: AuthenticatedAdminKlantenRoute,
+  AuthenticatedAdminTakenRoute: AuthenticatedAdminTakenRoute,
+  AuthenticatedAdminWeekoverzichtRoute: AuthenticatedAdminWeekoverzichtRoute,
+  AuthenticatedAdminWeekplanningRoute: AuthenticatedAdminWeekplanningRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminKlantenIdRoute: AuthenticatedAdminKlantenIdRoute,
+  AuthenticatedAdminKlantenTijdlijnRoute:
+    AuthenticatedAdminKlantenTijdlijnRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =
@@ -983,6 +1092,7 @@ const rootRouteChildren: RootRouteChildren = {
   EBookReceptenSnacksRoute: EBookReceptenSnacksRoute,
   LinktreeRoute: LinktreeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

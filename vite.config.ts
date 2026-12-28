@@ -6,6 +6,7 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { sitemapPlugin } from "./vite-plugin-sitemap";
+import { workflowsPlugin } from "@lovable.dev/workflows-sdk/vite";
 
 export default defineConfig({
   tanstackStart: {
@@ -15,6 +16,6 @@ export default defineConfig({
   },
   vite: {
     // ported from the old vite.config.ts: generates public/sitemap.xml at dev-start and build
-    plugins: [sitemapPlugin()],
+    plugins: [workflowsPlugin(), sitemapPlugin()],
   },
 });

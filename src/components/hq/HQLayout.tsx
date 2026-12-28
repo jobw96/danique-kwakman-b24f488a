@@ -2,6 +2,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Outlet, useNavigate } from "@tanstack/react-router";
 import {
   CalendarDays,
+  CalendarRange,
+  ClipboardList,
+  ListChecks,
   Users,
   Settings,
   LogOut,
@@ -42,7 +45,18 @@ export function HQLayout() {
         >
           {[
             { to: "/admin", label: "Vandaag", icon: CalendarDays },
+            {
+              to: "/admin/weekplanning",
+              label: "Weekplanning",
+              icon: CalendarRange,
+            },
+            {
+              to: "/admin/weekoverzicht",
+              label: "Weekoverzicht",
+              icon: ClipboardList,
+            },
             { to: "/admin/klanten", label: "Klanten", icon: Users },
+            { to: "/admin/taken", label: "Taken", icon: ListChecks },
             {
               to: "/admin/instellingen",
               label: "Instellingen",
@@ -52,7 +66,7 @@ export function HQLayout() {
             <Link
               key={item.to}
               to={item.to}
-              className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-sm border ${location.pathname === item.to ? "border-primary" : "border-transparent"}`}
+              className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-sm border ${location.pathname === item.to || (item.to !== "/admin" && location.pathname.startsWith(`${item.to}/`)) ? "border-primary" : "border-transparent"}`}
             >
               <item.icon size={17} />
               {item.label}
@@ -61,9 +75,6 @@ export function HQLayout() {
           <div className="hidden lg:block pt-4 mt-2 border-t border-border">
             <p className="text-xs mb-3">Volgende fases</p>
             {[
-              "Weekplanning",
-              "Weekoverzicht",
-              "Taken",
               "Leads",
               "Financiën",
               "Instagram",

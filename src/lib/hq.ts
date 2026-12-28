@@ -27,16 +27,13 @@ export const clientSchema = z.object({
   phone: z.string().trim().max(40).default(""),
   status: z.enum(statuses).default("Nieuw"),
 });
+export const isDate = (v: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+  !Number.isNaN(Date.parse(v)) &&
+  new Date(v).toISOString().slice(0, 10) === v;
 const date = z
   .string()
-  .refine(
-    (v) =>
-      v === "" ||
-      (/^\d{4}-\d{2}-\d{2}$/.test(v) &&
-        !Number.isNaN(Date.parse(v)) &&
-        new Date(v).toISOString().slice(0, 10) === v),
-    "Gebruik een geldige datum",
-  )
+  .refine((v) => v === "" || isDate(v), "Gebruik een geldige datum")
   .transform((v) => v || null)
   .nullable();
 export const purchaseSchema = z
@@ -236,3 +233,223 @@ export const hqHead = (title: string) => ({
     { name: "twitter:card", content: "summary" },
   ],
 });
+
+// ---------- Fase 2: taken, checklists, weken en tijdlijn ----------
+export const taskStatuses = ["To do", "Mee bezig", "Wachten", "Klaar"] as const;
+export const estimates = [
+  "5 minuten",
+  "15 minuten",
+  "30 minuten",
+  "45 minuten",
+  "1 uur",
+  "1,5 uur",
+  "2+ uur",
+] as const;
+export const markers = ["Intake", "Afspraak", "Evaluatie"] as const;
+export const anchors = [
+  "Aanmaak",
+  "Start",
+  "Halverwege",
+  "Einde",
+  "Afspraken",
+] as const;
+export const anchorLabels: Record<(typeof anchors)[number], string> = {
+  Aanmaak: "Dag van aanmaken",
+  Start: "Startdatum",
+  Halverwege: "Halverwege het traject",
+  Einde: "Einddatum",
+  Afspraken: "Verdeeld over het traject, per afspraak",
+};
+export const checklistLists = ["Traject", "Losse call"] as const;
+export const taskSchema = z.object({
+  title: z.string().trim().min(1, "Vul een taak in").max(200),
+  client_id: z.string().uuid().nullable(),
+  planned_date: z.string().refine(isDate, "Kies een geplande datum"),
+  deadline: date,
+  estimate: z.enum(estimates).nullable(),
+  status: z.enum(taskStatuses),
+});
+export const checklistItemSchema = z.object({
+  list: z.enum(checklistLists),
+  title: z.string().trim().min(1, "Vul een stap in").max(160),
+  anchor: z.enum(anchors),
+  offset_days: z.number().int().min(-365).max(365),
+  marker: z.enum(markers).nullable(),
+  optional: z.boolean(),
+  active: z.boolean(),
+  position: z.number().int().min(0).max(100000),
+});
+export type HQTask = {
+  id: string;
+  title: string;
+  client_id: string | null;
+  purchase_id: string | null;
+  planned_date: string;
+  deadline: string | null;
+  estimate: string | null;
+  status: string;
+  marker: string | null;
+  optional: boolean;
+  from_checklist: boolean;
+  completed_at: string | null;
+  hq_clients: { name: string } | null;
+};
+export function addDays(day: string, amount: number) {
+  return new Date(Date.parse(day) + amount * 86400000)
+    .toISOString()
+    .slice(0, 10);
+}
+export function diffDays(from: string, to: string) {
+  return Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
+}
+export function dutchDate(value: Date) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Amsterdam",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(value);
+}
+/** Monday of the ISO week that holds this day. */
+export function mondayOf(day: string) {
+  const weekday = new Date(Date.parse(day)).getUTCDay();
+  return addDays(day, -((weekday + 6) % 7));
+}
+export function isoWeek(day: string) {
+  const thursday = addDays(mondayOf(day), 3);
+  const year = Number(thursday.slice(0, 4));
+  return {
+    year,
+    week: Math.floor(diffDays(`${year}-01-01`, thursday) / 7) + 1,
+  };
+}
+/** The week a Sunday-evening planning prepares: the Monday after today. */
+export function nextWeekStart(today: string) {
+  return addDays(mondayOf(today), 7);
+}
+/** The week a Monday-morning overview closes: the week before today's. */
+export function previousWeekStart(today: string) {
+  return addDays(mondayOf(today), -7);
+}
+/** First moment of a Dutch calendar day, as a UTC timestamp. */
+export function amsterdamStart(day: string) {
+  const utc = Date.parse(`${day}T00:00:00Z`);
+  for (const hours of [1, 2]) {
+    const candidate = new Date(utc - hours * 3600000);
+    const local = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Amsterdam",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      hourCycle: "h23",
+    }).format(candidate);
+    if (local.startsWith(day) && local.endsWith("00"))
+      return candidate.toISOString();
+  }
+  return new Date(utc - 3600000).toISOString();
+}
+export function formatDay(day: string) {
+  return new Intl.DateTimeFormat("nl-NL", {
+    timeZone: "UTC",
+    weekday: "long",
+    day: "numeric",
+    month: "short",
+  }).format(new Date(Date.parse(day)));
+}
+export function formatTime(value: string) {
+  return new Date(value).toLocaleTimeString("nl-NL", {
+    timeZone: "Europe/Amsterdam",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+/** Open tasks first by planned date; finished tasks at the bottom. */
+export function sortTasks<
+  T extends { status: string; planned_date: string; title: string },
+>(tasks: T[]) {
+  return [...tasks].sort(
+    (a, b) =>
+      Number(a.status === "Klaar") - Number(b.status === "Klaar") ||
+      a.planned_date.localeCompare(b.planned_date) ||
+      a.title.localeCompare(b.title, "nl"),
+  );
+}
+export type HQPurchaseRow = {
+  id: string;
+  client_id: string;
+  offer: string;
+  start_date: string | null;
+  end_date: string | null;
+  next_appointment: string | null;
+  payment_status: string;
+  completed_sessions: number;
+  total_sessions: number;
+  hq_clients: { name: string; status: string };
+};
+export type Attention = {
+  key: string;
+  label: string;
+  detail: string;
+  client_id: string | null;
+};
+/** Business signals for Vandaag. Archived clients never raise a signal. */
+export function attentionItems(
+  purchases: HQPurchaseRow[],
+  overdueTasks: Pick<HQTask, "id" | "title" | "deadline" | "client_id" | "hq_clients">[],
+  today: string,
+  now: string,
+): Attention[] {
+  const failed: Attention[] = [];
+  const rest: Attention[] = [];
+  for (const p of purchases) {
+    const status = p.hq_clients.status;
+    if (status === "Gearchiveerd") continue;
+    const detail = `${p.hq_clients.name} · ${p.offer}`;
+    const add = (list: Attention[], kind: string, label: string) =>
+      list.push({ key: `${kind}-${p.id}`, label, detail, client_id: p.client_id });
+    const open = p.completed_sessions < p.total_sessions;
+    if (p.payment_status === "Mislukt") add(failed, "mislukt", "Betaling mislukt");
+    if (p.payment_status === "Openstaand")
+      add(rest, "open", "Betaling openstaand");
+    if (!p.start_date) add(rest, "start", "Aankoop zonder startdatum");
+    if (status === "Nieuw" && open && !p.next_appointment)
+      add(rest, "afspraak", "Aankoop zonder afspraak");
+    if (
+      status === "Actief" &&
+      open &&
+      (!p.next_appointment || p.next_appointment < now)
+    )
+      add(rest, "actief", "Actief zonder volgende afspraak");
+    if (
+      (status === "Nieuw" || status === "Actief") &&
+      p.end_date &&
+      p.end_date >= today &&
+      p.end_date <= addDays(today, 28)
+    )
+      add(rest, "einde", "Traject eindigt binnen 4 weken");
+  }
+  for (const t of overdueTasks)
+    if (t.deadline && t.deadline < today)
+      rest.push({
+        key: `deadline-${t.id}`,
+        label: "Taak over deadline",
+        detail: t.hq_clients ? `${t.title} · ${t.hq_clients.name}` : t.title,
+        client_id: t.client_id,
+      });
+  return [...failed, ...rest];
+}
+/** Internal HQ link with only the filled-in search values. */
+export function hqLink(path: string, params: Record<string, string | undefined>) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params))
+    if (value) query.set(key, value);
+  const text = query.toString();
+  return text ? `${path}?${text}` : path;
+}
+/** First day of the month `amount` months after the month of `day`. */
+export function addMonths(day: string, amount: number) {
+  const date = new Date(Date.parse(`${day.slice(0, 7)}-01`));
+  date.setUTCMonth(date.getUTCMonth() + amount);
+  return date.toISOString().slice(0, 10);
+}

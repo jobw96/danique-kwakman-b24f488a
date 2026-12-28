@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Plus, Upload, ArrowUpRight } from "lucide-react";
+import { Plus, Upload, ArrowUpRight, CalendarRange } from "lucide-react";
 import { listHQClients } from "@/lib/hq.functions";
 import { hqHead, offers, statuses } from "@/lib/hq";
 import { Link } from "@/lib/router-compat";
@@ -74,6 +74,10 @@ function Clients() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
+          <Link to="/admin/klanten/tijdlijn" className={buttonClass}>
+            <CalendarRange size={16} />
+            Tijdlijn
+          </Link>
           <button className={buttonClass} onClick={() => setModal("import")}>
             <Upload size={16} />
             Importeer CSV

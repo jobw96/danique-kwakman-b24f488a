@@ -95,3 +95,113 @@ describe("Danique HQ bedrijfsregels", () => {
       ),
     ).toThrow());
 });
+
+import {
+  attentionItems,
+  amsterdamStart,
+  isoWeek,
+  mondayOf,
+  nextWeekStart,
+  previousWeekStart,
+  sortTasks,
+  taskSchema,
+  type HQPurchaseRow,
+} from "../hq";
+const row = (over: Partial<HQPurchaseRow> & { status?: string }): HQPurchaseRow => ({
+  id: "p1",
+  client_id: "c1",
+  offer: "Hormoontraject",
+  start_date: "2026-12-01",
+  end_date: "2027-06-01",
+  next_appointment: "2027-01-10T09:00:00.000Z",
+  payment_status: "Betaald",
+  completed_sessions: 1,
+  total_sessions: 5,
+  hq_clients: { name: "Klant", status: over.status ?? "Actief" },
+  ...over,
+});
+const labels = (rows: HQPurchaseRow[]) =>
+  attentionItems(rows, [], "2026-12-28", "2026-12-28T12:00:00.000Z").map(
+    (a) => a.label,
+  );
+describe("Danique HQ fase 2", () => {
+  it("vereist een geplande datum bij een taak", () => {
+    const task = {
+      title: "Bellen",
+      client_id: null,
+      planned_date: "",
+      deadline: "",
+      estimate: null,
+      status: "To do",
+    };
+    expect(taskSchema.safeParse(task).success).toBe(false);
+    expect(
+      taskSchema.safeParse({ ...task, planned_date: "2026-12-28" }).success,
+    ).toBe(true);
+  });
+  it("zet afgeronde taken onderaan", () =>
+    expect(
+      sortTasks([
+        { status: "Klaar", planned_date: "2026-12-01", title: "a" },
+        { status: "Wachten", planned_date: "2026-12-05", title: "b" },
+        { status: "To do", planned_date: "2026-12-03", title: "c" },
+      ]).map((t) => t.title),
+    ).toEqual(["c", "b", "a"]));
+  it("plant op zondag de week die maandag begint", () => {
+    expect(nextWeekStart("2026-12-27")).toBe("2026-12-28");
+    expect(mondayOf("2026-12-27")).toBe("2026-12-21");
+    expect(previousWeekStart("2026-12-28")).toBe("2026-12-21");
+  });
+  it("rekent met ISO-weken rond de jaarwisseling", () => {
+    expect(isoWeek("2026-12-28")).toEqual({ year: 2026, week: 53 });
+    expect(isoWeek("2027-01-04")).toEqual({ year: 2027, week: 1 });
+  });
+  it("begint een Nederlandse dag in winter- en zomertijd op middernacht", () => {
+    expect(amsterdamStart("2026-12-28")).toBe("2026-12-27T23:00:00.000Z");
+    expect(amsterdamStart("2026-07-01")).toBe("2026-06-30T22:00:00.000Z");
+  });
+  it("meldt een mislukte betaling als eerste", () =>
+    expect(
+      labels([
+        row({ payment_status: "Openstaand" }),
+        row({ id: "p2", payment_status: "Mislukt" }),
+      ]),
+    ).toEqual(["Betaling mislukt", "Betaling openstaand"]));
+  it("meldt een actieve klant zonder volgende afspraak", () => {
+    expect(labels([row({ next_appointment: null })])).toEqual([
+      "Actief zonder volgende afspraak",
+    ]);
+    expect(labels([row({ next_appointment: "2026-12-20T09:00:00.000Z" })])).toEqual(
+      ["Actief zonder volgende afspraak"],
+    );
+    expect(labels([row({})])).toEqual([]);
+  });
+  it("meldt een traject dat binnen 4 weken eindigt, niet daarna", () => {
+    expect(labels([row({ end_date: "2027-01-25" })])).toEqual([
+      "Traject eindigt binnen 4 weken",
+    ]);
+    expect(labels([row({ end_date: "2027-01-26" })])).toEqual([]);
+  });
+  it("meldt een aankoop zonder start of afspraak en slaat archief over", () => {
+    expect(
+      labels([row({ status: "Nieuw", start_date: null, next_appointment: null })]),
+    ).toEqual(["Aankoop zonder startdatum", "Aankoop zonder afspraak"]);
+    expect(
+      labels([
+        row({ status: "Gearchiveerd", payment_status: "Mislukt", start_date: null }),
+      ]),
+    ).toEqual([]);
+  });
+  it("meldt alleen taken waarvan de deadline voorbij is", () =>
+    expect(
+      attentionItems(
+        [],
+        [
+          { id: "t1", title: "Factuur", deadline: "2026-12-27", client_id: null, hq_clients: null },
+          { id: "t2", title: "Mail", deadline: "2026-12-28", client_id: null, hq_clients: null },
+        ],
+        "2026-12-28",
+        "2026-12-28T12:00:00.000Z",
+      ).map((a) => a.detail),
+    ).toEqual(["Factuur"]));
+});
