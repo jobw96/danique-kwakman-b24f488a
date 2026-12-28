@@ -388,7 +388,7 @@ export function sortTasks<
 }
 /** Keep the home overview compact, including tasks left open from earlier days. */
 export function homeTasks<T extends { status: string; planned_date: string; title: string }>(tasks: T[]) {
-  return sortTasks(tasks).slice(0, 5);
+  return sortTasks(tasks).slice(0, 3);
 }
 export type HQPurchaseRow = {
   id: string;

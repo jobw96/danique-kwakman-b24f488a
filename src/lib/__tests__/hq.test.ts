@@ -18,11 +18,11 @@ const purchase = {
   total_sessions: 5,
 };
 describe("Danique HQ bedrijfsregels", () => {
-  it("toont op de startpagina maximaal vijf taken in totaal, ook met oudere taken", () => {
+  it("toont op de startpagina maximaal drie taken in totaal, ook met oudere taken", () => {
     const tasks = Array.from({ length: 8 }, (_, i) => ({
       title: `Taak ${i}`, status: "To do", planned_date: i < 3 ? "2026-12-27" : "2026-12-28",
     }));
-    expect(homeTasks(tasks).map((task) => task.title)).toEqual(["Taak 0", "Taak 1", "Taak 2", "Taak 3", "Taak 4"]);
+    expect(homeTasks(tasks).map((task) => task.title)).toEqual(["Taak 0", "Taak 1", "Taak 2"]);
     expect(homeTasks(tasks.slice(0, 2))).toHaveLength(2);
   });
   it("normaliseert e-mail voor één klant met meerdere aankopen", () =>
