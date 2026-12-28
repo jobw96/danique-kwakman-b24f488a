@@ -1,5 +1,7 @@
 # Project Architecture
 
+- Keep Danique HQ in `src/components/hq`, protected routes in `_authenticated/admin` and authenticated RPCs in `hq.functions.ts`; enforce the pinned owner role and MFA in database policies and every RPC, because public pages must stay unchanged and private access must never rely on UI checks.
+
 - Keep traject total prices and promotion deadlines in shared browser-safe data reused by price displays and service schema, because all website price references must stay consistent.
 - Derive the promotion countdown from shared price data, ending after the full final Dutch calendar day; keep the mobile menu outside the translated header wrapper so viewport overlays remain correctly positioned.
 

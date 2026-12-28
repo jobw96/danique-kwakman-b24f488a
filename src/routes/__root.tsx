@@ -23,6 +23,7 @@ import NotFound from "@/pages/NotFound";
 import { useLocation } from "@/lib/router-compat";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { reportWebVitals } from "@/lib/reportWebVitals";
+import { supabase } from "@/integrations/supabase/client";
 import appCss from "../styles.css?url";
 
 const SITE_TITLE = "Danique Kwakman | Orthomoleculair Therapeut & Hormoonbalans";
@@ -165,6 +166,18 @@ function RootComponent() {
   }, []);
 
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const location = useLocation();
+  const isHQ = location.pathname === '/auth' || location.pathname === '/reset-password' || location.pathname === '/admin' || location.pathname.startsWith('/admin/');
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
+      void router.invalidate();
+      if (event !== 'SIGNED_OUT') void queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
 
   return (
     // Componenten gebruiken <m.*> in plaats van <motion.*>; LazyMotion laadt
@@ -184,7 +197,7 @@ function RootComponent() {
               <ErrorBoundary>
                 <Outlet />
               </ErrorBoundary>
-              <MobileContactBar />
+              {!isHQ && <MobileContactBar />}
             </BookingModalProvider>
           </TooltipProvider>
         </QueryClientProvider>

@@ -1,6 +1,8 @@
 # Roadmap
 
-- [ ] Danique HQ fase 1: beveiligde toegang en klantenbeheer met meerdere aankopen, voortgang en CSV-import. Toegang wacht op Daniques inlogadres en profielkeuze; na fase 1 stoppen voor haar test en akkoord.
+- [ ] MailBlue: veilig invoerveld voor API-sleutel en API-URL aanbieden; koppeling pas in fase 4.
+
+- [ ] Danique HQ fase 1: beveiligde toegang uitsluitend voor info@daniquekwakman.nl, zonder extra eigen profiel, en klantenbeheer met meerdere aankopen, voortgang en CSV-import. Na fase 1 stoppen voor haar test en akkoord.
 
 - [x] Vier trajectpagina’s: bovenaan ook “Start hier direct!” naast de kennismakingsknop; juiste bestellinks en onderste knoppen gecontroleerd op telefoon en computer
 

@@ -14,16 +14,170 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      hq_clients: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string
+          phone: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          phone?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          phone?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      hq_history: {
+        Row: {
+          action: string
+          client_id: string
+          created_at: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          client_id: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          action?: string
+          client_id?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_history_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "hq_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hq_owner: {
+        Row: {
+          singleton: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          singleton?: boolean
+          user_id: string
+        }
+        Update: {
+          singleton?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
+      hq_purchases: {
+        Row: {
+          client_id: string
+          completed_sessions: number
+          created_at: string
+          end_date: string | null
+          id: string
+          next_appointment: string | null
+          offer: string
+          payment_status: string
+          start_date: string | null
+          total_sessions: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          completed_sessions?: number
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          next_appointment?: string | null
+          offer: string
+          payment_status?: string
+          start_date?: string | null
+          total_sessions?: number
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string
+          completed_sessions?: number
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          next_appointment?: string | null
+          offer?: string
+          payment_status?: string
+          start_date?: string | null
+          total_sessions?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hq_purchases_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "hq_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      hq_has_access: { Args: Record<PropertyKey, never>; Returns: boolean }
+      hq_import_clients: { Args: { rows: Json }; Returns: Json }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +304,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const
