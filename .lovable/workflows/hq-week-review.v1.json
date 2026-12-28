@@ -1,0 +1,53 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.4.0",
+  "workflowId": "hq-week-review",
+  "description": "Bewaart op maandagochtend het weekoverzicht van Danique HQ over de afgelopen week.",
+  "workflowVersion": "v1",
+  "triggers": [
+    {
+      "id": "hq-week-review-monday-morning",
+      "schedule": {
+        "cadence": {
+          "weekly": {
+            "days": [
+              "WORKFLOW_MANIFEST_WEEKDAY_V1_MONDAY"
+            ],
+            "hours": [
+              6
+            ]
+          }
+        },
+        "timeZone": "Europe/Amsterdam",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "Bewaar het weekoverzicht",
+        "step": {
+          "stepId": "save-week-review",
+          "description": "Bewaart het overzicht van de week die net voorbij is, volgens Nederlandse tijd.\n- Telt nieuwe klanten en aankopen, klanten per status, open en mislukte betalingen, afspraken en taken.\n- Elke week wordt maar één keer bewaard; bestaat het overzicht al, dan verandert er niets.\n- Er wordt niets naar klanten gestuurd.",
+          "executionPolicy": {
+            "maxAttempts": 3,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 2000,
+            "hasCustomShouldRetry": false
+          }
+        }
+      }
+    ],
+    "edges": [],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}
