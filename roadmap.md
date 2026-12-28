@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Klantenpagina: aparte kopjes Samenwerkingen (één kaart per traject) en Klanten (één kaart per persoon), met eigen paginering en link naar het juiste traject; gecontroleerd op computer en telefoon.
+- [x] Aanvragen en aankopen: beschikbare weggeveraanvragen en Plug&Pay-aankopen automatisch tonen, ook op de bijbehorende klantkaart; geen extra traject of dubbele klant aanmaken. Getest met bestaande gegevens en tests voor koppelen en ontdubbelen.
+- [ ] Nieuwe MailBlue-aanvragen ophalen wacht op de toewijzing van tags/lijsten aan weggevers door Danique onder Leads → Downloads en koppeling; stappen uitgelegd. Bestaande aanvragen en Plug&Pay-bestellingen zijn al zichtbaar.
+
 - [x] Plug&Pay: API-token veilig opgeslagen via het invoerveld; koppeling en webhook pas in fase 3.
 
 - [x] MailBlue: API-sleutel en API-URL veilig opgeslagen via het invoerveld; koppeling pas in fase 4.

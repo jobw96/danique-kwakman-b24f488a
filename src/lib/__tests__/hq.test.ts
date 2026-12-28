@@ -8,6 +8,7 @@ import {
   homeTasks,
   homeAttention,
   clientViewStatuses,
+  collaborationRows,
 } from "../hq";
 const purchase = {
   client_id: "00000000-0000-4000-8000-000000000000",
@@ -20,6 +21,12 @@ const purchase = {
   total_sessions: 5,
 };
 describe("Danique HQ bedrijfsregels", () => {
+  it("houdt twee trajecten van dezelfde klant als afzonderlijke samenwerkingen", () => {
+    const first = { ...purchase, id: "a", hq_clients: { name: "Voorbeeld", status: "Actief" } };
+    const second = { ...first, id: "b", offer: "Darmtraject", start_date: "2027-04-01" };
+    expect(collaborationRows([first, second], "").map((p) => p.id)).toEqual(["b", "a"]);
+    expect(collaborationRows([first, second], "voorbeeld", "Darmtraject").map((p) => p.id)).toEqual(["b"]);
+  });
   it("neemt nieuwe klanten mee in actieve klanten en toont iedereen bij alle klanten", () => {
     expect(clientViewStatuses("Actieve klanten")).toEqual(["Nieuw", "Actief"]);
     expect(clientViewStatuses("Alle klanten")).toEqual([]);

@@ -21,6 +21,9 @@ import type { Database } from "@/integrations/supabase/types";
 import { ClientPayments } from "@/components/hq/Finance";
 import { ClientReview, ClientTests } from "@/components/hq/Extras";
 import { leadChannels, NO_CHANNEL } from "@/lib/hq-extras";
+import { getHQActivity } from "@/lib/hq-activity.functions";
+import { ActivityCards } from "@/components/hq/PersonActivity";
+const activity = () => queryOptions({ queryKey: ["hq", "activity"], queryFn: () => getHQActivity(), retry: false });
 const details = (id: string) =>
   queryOptions({
     queryKey: ["hq", "client", id],
@@ -33,7 +36,7 @@ const details = (id: string) =>
   });
 export const Route = createFileRoute("/_authenticated/admin/klanten_/$id")({
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(details(params.id)),
+    Promise.all([context.queryClient.ensureQueryData(details(params.id)), context.queryClient.ensureQueryData(activity())]),
   head: () => hqHead("Klantkaart"),
   component: Detail,
   errorComponent: () => (
@@ -51,6 +54,8 @@ export const Route = createFileRoute("/_authenticated/admin/klanten_/$id")({
 function Detail() {
   const { id } = Route.useParams();
   const { data } = useSuspenseQuery(details(id));
+  const { data: allActivity } = useSuspenseQuery(activity());
+  const personActivity = allActivity.filter((row) => row.client_id === id);
   const [modal, setModal] = useState<"client" | "purchase" | null>(null);
   const [purchase, setPurchase] = useState<
     Database["public"]["Tables"]["hq_purchases"]["Row"] | undefined
@@ -102,7 +107,7 @@ function Detail() {
       </section>
       <section>
         <div className="flex flex-wrap justify-between gap-3 items-center mb-4">
-          <h2 className="font-serif text-2xl">Aankopen en begeleiding</h2>
+          <h2 className="font-serif text-2xl">Samenwerkingen</h2>
           <button
             className={buttonClass}
             onClick={() => {
@@ -123,7 +128,8 @@ function Detail() {
           {data.purchases.map((p) => (
             <article
               key={p.id}
-              className="border border-border bg-card rounded-md p-5"
+              id={`samenwerking-${p.id}`}
+              className="scroll-mt-6 border border-border bg-card rounded-md p-5"
             >
               <div className="flex flex-wrap justify-between gap-3">
                 <h3 className="font-serif text-xl">{offerLabel(p.offer)}</h3>
@@ -195,6 +201,11 @@ function Detail() {
             De 100 nieuwste aankopen worden getoond.
           </p>
         )}
+      </section>
+      <section className="space-y-4">
+        <h2 className="font-serif text-2xl">Aanvragen en aankopen</h2>
+        <p className="text-sm text-muted-foreground">Weggevers en betaalde producten van deze klant, los van de trajecten.</p>
+        {personActivity.length ? <ActivityCards rows={personActivity} /> : <p className="text-sm">Nog geen aanvragen of betaalde aankopen gevonden voor deze klant.</p>}
       </section>
       <ClientPayments id={id} />
       <ClientTests id={id} today={today} />

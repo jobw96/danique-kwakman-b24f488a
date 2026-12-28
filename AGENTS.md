@@ -19,3 +19,4 @@
 - Keep project rules in browser-safe `hq-projects.ts`; a dated project step owns exactly one task that the server functions create, rename and delete with it, because steps and Taken must never drift apart.
 - Keep files that scheduled workflows load (`src/lib/workflows`, `*.server.ts` they import, `hq-read.ts`) free of `@tanstack/react-start` imports, because the workflow manifests are generated outside the app server and reject code that loads it.
 - Keep CSV import rules as pure plan functions in browser-safe `hq-import.ts`: preview and confirm run the same plan, and one database function applies its changes and logs them for undo, because an import must be all-or-nothing, repeatable without duplicates and reversible.
+- Keep person activity matching in browser-safe `hq-activity.ts` and authenticated reads in `hq-activity.functions.ts`; display requests and paid orders without creating clients or purchases, because small products are not new trajectories.

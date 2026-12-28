@@ -1,20 +1,28 @@
 import { offerLabel } from "@/lib/hq-import";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link as PageLink } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Plus, Upload, ArrowUpRight, CalendarRange, FileText, LayoutGrid } from "lucide-react";
-import { listHQClients } from "@/lib/hq.functions";
-import { hqHead, offers, statuses, clientViews } from "@/lib/hq";
+import { listHQClients, getHQTimeline } from "@/lib/hq.functions";
+import { hqHead, offers, statuses, clientViews, collaborationRows, formatDate } from "@/lib/hq";
 import { Link } from "@/lib/router-compat";
 import { HQSelect, inputClass, buttonClass } from "@/components/hq/Controls";
 import { ClientForm } from "@/components/hq/ClientForm";
 import { ImportClients } from "@/components/hq/ImportClients";
+import { getHQActivity } from "@/lib/hq-activity.functions";
+import { ActivityCards } from "@/components/hq/PersonActivity";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+const collaborations = () => queryOptions({
+  queryKey: ["hq", "timeline"],
+  queryFn: () => getHQTimeline(),
+  retry: false,
+});
+const activity = () => queryOptions({ queryKey: ["hq", "activity"], queryFn: () => getHQActivity(), retry: false });
 const clients = (data: {
   q: string;
   status?: (typeof statuses)[number] | (typeof clientViews)[number];
@@ -29,11 +37,13 @@ const clients = (data: {
 export const Route = createFileRoute("/_authenticated/admin/klanten")({
   validateSearch: (
     s: Record<string, unknown>,
-  ): { q?: string; status?: string; offer?: string; page?: number } => ({
+  ): { q?: string; status?: string; offer?: string; page?: number; collaborationsPage?: number; activityPage?: number } => ({
     ...(typeof s.q === "string" ? { q: s.q } : {}),
     ...(typeof s.status === "string" ? { status: s.status } : {}),
     ...(typeof s.offer === "string" ? { offer: s.offer } : {}),
     ...(Number(s.page) > 0 ? { page: Number(s.page) } : {}),
+    ...(Number(s.collaborationsPage) > 0 ? { collaborationsPage: Number(s.collaborationsPage) } : {}),
+    ...(Number(s.activityPage) > 0 ? { activityPage: Number(s.activityPage) } : {}),
   }),
   loaderDeps: ({ search }) => ({
     q: (search.q ?? "").slice(0, 120),
@@ -42,7 +52,11 @@ export const Route = createFileRoute("/_authenticated/admin/klanten")({
     page: Math.min(100000, Math.max(1, Math.floor(search.page ?? 1))),
   }),
   loader: ({ context, deps }) =>
-    context.queryClient.ensureQueryData(clients(deps)),
+    Promise.all([
+      context.queryClient.ensureQueryData(clients(deps)),
+      context.queryClient.ensureQueryData(collaborations()),
+      context.queryClient.ensureQueryData(activity()),
+    ]),
   head: () => hqHead("Klanten"),
   component: Clients,
   errorComponent: () => (
@@ -62,6 +76,13 @@ function Clients() {
     page: Math.min(100000, Math.max(1, Math.floor(search.page ?? 1))),
   };
   const { data } = useSuspenseQuery(clients(deps));
+  const { data: timeline } = useSuspenseQuery(collaborations());
+  const { data: activityRows } = useSuspenseQuery(activity());
+  const matchingActivity = activityRows.filter((row) => `${row.name} ${row.email ?? ""}`.toLocaleLowerCase("nl").includes(deps.q.trim().toLocaleLowerCase("nl")));
+  const activityPage = Math.min(Math.max(1, Math.floor(search.activityPage ?? 1)), Math.max(1, Math.ceil(matchingActivity.length / 12)));
+  const rows = collaborationRows(timeline.purchases, deps.q, deps.offer);
+  const collaborationPage = Math.min(Math.max(1, Math.floor(search.collaborationsPage ?? 1)), Math.max(1, Math.ceil(rows.length / 12)));
+  const visibleCollaborations = rows.slice((collaborationPage - 1) * 12, collaborationPage * 12);
   const [query, setQuery] = useState(search.q ?? "");
   const [modal, setModal] = useState<"new" | "import" | null>(null);
   return (
@@ -71,7 +92,7 @@ function Clients() {
           <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Klanten</h1>
           <p className="mt-3">
-            Al je samenwerkingen op één plek. Open een kaart voor de klantgegevens en afspraken.
+            Je samenwerkingen en klanten apart in beeld. Eén klant kan meerdere trajecten volgen.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -96,7 +117,7 @@ function Clients() {
             e.preventDefault();
             void navigate({
               to: ".",
-              search: { ...search, q: query, page: 1 },
+              search: { ...search, q: query, page: 1, collaborationsPage: 1, activityPage: 1 },
             });
           }}
         >
@@ -125,6 +146,7 @@ function Clients() {
                 ...search,
                 offer: v === "Alle aanbod" ? undefined : v,
                 page: 1,
+                collaborationsPage: 1,
               },
             })
           }
@@ -133,8 +155,40 @@ function Clients() {
       <section aria-labelledby="collaborations-heading" className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="collaborations-heading" className="font-serif text-2xl">Samenwerkingen</h2>
+          <p className="text-sm text-muted-foreground">{rows.length} samenwerkingen gevonden</p>
+        </div>
+        <p className="text-sm text-muted-foreground">Elke kaart is één traject. Eerdere en nieuwe trajecten van dezelfde klant blijven apart staan.</p>
+        {rows.length ? (
+          <div data-testid="collaboration-cards" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            {visibleCollaborations.map((p) => (
+              <Link key={p.id} to={`/admin/klanten/${p.client_id}#samenwerking-${p.id}`} className="group rounded-md border border-border bg-card p-4 transition-colors hover:border-primary">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
+                  <h3 className="text-base break-words">{p.hq_clients.name}</h3>
+                  <ArrowUpRight size={16} className="text-muted-foreground" aria-hidden="true" />
+                </div>
+                <p className="mt-2 text-sm">{offerLabel(p.offer)}</p>
+                <dl className="mt-3 space-y-1 text-xs text-muted-foreground">
+                  <div className="flex gap-2"><dt>Start</dt><dd>{formatDate(p.start_date)}</dd></div>
+                  <div className="flex gap-2"><dt>Einde</dt><dd>{formatDate(p.end_date)}</dd></div>
+                </dl>
+              </Link>
+            ))}
+          </div>
+        ) : <p className="rounded-md border border-border bg-card p-5">Geen samenwerkingen gevonden. Voeg een traject toe op de klantkaart.</p>}
+        {rows.length > 12 && (
+          <div className="flex flex-wrap items-center gap-3">
+            {collaborationPage > 1 && <PageLink to="/admin/klanten" search={{ ...search, collaborationsPage: collaborationPage - 1 }} className={buttonClass}>Vorige samenwerkingen</PageLink>}
+            <span className="text-sm">Pagina {collaborationPage} van {Math.ceil(rows.length / 12)}</span>
+            {collaborationPage * 12 < rows.length && <PageLink to="/admin/klanten" search={{ ...search, collaborationsPage: collaborationPage + 1 }} className={buttonClass}>Volgende samenwerkingen</PageLink>}
+          </div>
+        )}
+      </section>
+      <section aria-labelledby="clients-heading" className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="clients-heading" className="font-serif text-2xl">Klanten</h2>
           <p className="text-sm text-muted-foreground">{data.count} klanten gevonden</p>
         </div>
+        <p className="text-sm text-muted-foreground">Eén kaart per persoon, met alle samenwerkingen bij elkaar op de klantkaart.</p>
         <nav aria-label="Klantstatus" className="flex flex-wrap gap-2 border-b border-border pb-4">
           {clientViews.map((status) => {
             const active = status === deps.status;
@@ -175,10 +229,6 @@ function Clients() {
                     <FileText size={16} className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                     <h3 className="text-base break-words">{c.name}</h3>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-3">
-                    {c.hq_purchases.map((p) => offerLabel(p.offer)).join(" · ") ||
-                      "Nog geen aanbod"}
-                  </p>
                   {c.email && <p className="text-xs text-muted-foreground break-all mt-2">{c.email}</p>}
                 </div>
                 <div className="flex flex-col items-end justify-between gap-4">
@@ -193,23 +243,37 @@ function Clients() {
         )}
         <div className="flex gap-3 items-center mt-5">
           {deps.page > 1 && (
-            <Link
-              to={`/admin/klanten?${new URLSearchParams({ ...search, page: String(deps.page - 1) } as Record<string, string>)}`}
+            <PageLink
+              to="/admin/klanten" search={{ ...search, page: deps.page - 1 }}
               className={buttonClass}
             >
               Vorige
-            </Link>
+            </PageLink>
           )}
           <span className="text-sm">Pagina {deps.page}</span>
           {deps.page * 25 < data.count && (
-            <Link
-              to={`/admin/klanten?${new URLSearchParams({ ...search, page: String(deps.page + 1) } as Record<string, string>)}`}
+            <PageLink
+              to="/admin/klanten" search={{ ...search, page: deps.page + 1 }}
               className={buttonClass}
             >
               Volgende
-            </Link>
+            </PageLink>
           )}
         </div>
+      </section>
+      <section aria-labelledby="activity-heading" className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="activity-heading" className="font-serif text-2xl">Aanvragen en aankopen</h2>
+          <p className="text-sm text-muted-foreground">{matchingActivity.length} aanvragen en aankopen</p>
+        </div>
+        <p className="text-sm text-muted-foreground">Weggeveraanvragen en betaalde bestellingen, ook zonder traject. Beschikbare gegevens komen automatisch uit MailBlue en Plug&amp;Pay na het ophalen.</p>
+        <p className="text-sm text-muted-foreground">Koppel weggevers bij <Link to="/admin/leads" className="underline">Leads → Downloads en koppeling</Link>. Kleine aankopen maken geen nieuwe samenwerking aan.</p>
+        {matchingActivity.length ? <ActivityCards rows={matchingActivity.slice((activityPage - 1) * 12, activityPage * 12)} /> : <p className="rounded-md border border-border bg-card p-5">Nog geen aanvragen of betaalde aankopen beschikbaar.</p>}
+        {matchingActivity.length > 12 && <div className="flex flex-wrap items-center gap-3">
+          {activityPage > 1 && <PageLink to="/admin/klanten" search={{ ...search, activityPage: activityPage - 1 }} className={buttonClass}>Vorige aanvragen en aankopen</PageLink>}
+          <span className="text-sm">Pagina {activityPage} van {Math.ceil(matchingActivity.length / 12)}</span>
+          {activityPage * 12 < matchingActivity.length && <PageLink to="/admin/klanten" search={{ ...search, activityPage: activityPage + 1 }} className={buttonClass}>Volgende aanvragen en aankopen</PageLink>}
+        </div>}
       </section>
       <Dialog
         open={modal !== null}

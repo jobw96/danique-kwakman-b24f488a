@@ -412,6 +412,15 @@ export type HQPurchaseRow = {
   total_sessions: number;
   hq_clients: { name: string; status: string };
 };
+/** Each purchase remains a separate collaboration, even for the same client. */
+export function collaborationRows(purchases: HQPurchaseRow[], q: string, offer?: string) {
+  const name = q.trim().toLocaleLowerCase("nl");
+  return purchases
+    .filter((p) => p.hq_clients.name.toLocaleLowerCase("nl").includes(name))
+    .filter((p) => !offer || p.offer === offer)
+    .sort((a, b) => a.hq_clients.name.localeCompare(b.hq_clients.name, "nl") ||
+      (b.start_date ?? "").localeCompare(a.start_date ?? "") || a.id.localeCompare(b.id));
+}
 export type Attention = {
   key: string;
   label: string;
