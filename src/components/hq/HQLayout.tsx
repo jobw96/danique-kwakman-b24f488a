@@ -15,7 +15,6 @@ import {
   Settings,
   Upload,
   LogOut,
-  ShieldCheck,
   ArrowUpRight,
   LayoutGrid,
   FolderKanban,
@@ -164,10 +163,6 @@ export function HQLayout() {
                 <span className={text}>Uitloggen</span>
               </button>
               {error && <p role="alert">{error}</p>}
-              <p className={`flex items-center gap-2 pl-3.5 text-xs ${text}`}>
-                <ShieldCheck size={14} />
-                Afgeschermd · alleen voor jou
-              </p>
               <Link to="/" className={`flex items-center gap-2 pl-3.5 text-xs ${text}`}>
                 Naar je website <ArrowUpRight size={14} />
               </Link>

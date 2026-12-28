@@ -103,11 +103,7 @@ function Finance() {
     <div className="space-y-7">
       <header className="flex flex-wrap justify-between gap-4 items-end">
         <div>
-          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Financiën</h1>
-          <p className="mt-3">
-            Wat er binnenkomt, wat je nog verwacht en wat je opzij zet.
-          </p>
           <p className="mt-2 text-xs">
             {data.syncedAt
               ? `Laatst opgehaald uit Plug&Pay: ${moment(data.syncedAt)}`
@@ -211,12 +207,7 @@ function Finance() {
             ))}
           </section>
           <section className="rounded-md border border-border bg-card p-5">
-            <h2 className="font-serif text-2xl mb-1">Per maand</h2>
-            <p className="text-sm mb-4">
-              Ontvangen is wat in die maand is betaald. Verwacht zijn de
-              termijnen die nog geïncasseerd worden, 12 maanden vooruit.
-              Bedragen {excl ? "exclusief" : "inclusief"} btw.
-            </p>
+            <h2 className="font-serif text-2xl mb-4">Per maand</h2>
             <div
               className="overflow-x-auto"
               role="region"
@@ -286,11 +277,7 @@ function Finance() {
 
       {tab === "klanten" && (
         <section className="rounded-md border border-border bg-card p-5">
-          <h2 className="font-serif text-2xl mb-1">Per klant</h2>
-          <p className="text-sm mb-4">
-            Iedereen met een betaalde of openstaande bestelling in Plug&Pay.
-            Bedragen {excl ? "exclusief" : "inclusief"} btw.
-          </p>
+          <h2 className="font-serif text-2xl mb-4">Per klant</h2>
           {data.clients.length ? (
             <ul className="divide-y divide-border">
               {data.clients.map((c) => (

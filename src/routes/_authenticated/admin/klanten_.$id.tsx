@@ -217,7 +217,6 @@ function Detail() {
         const title = kind === "Aanvraag" ? "Aanvragen" : "Aankopen";
         return <section key={kind} className="space-y-4">
           <h2 className="font-serif text-2xl">{title}</h2>
-          <p className="text-sm text-muted-foreground">{kind === "Aanvraag" ? "Gratis weggevers van deze klant." : "Betaalde producten van deze klant, los van de trajecten."} Nieuw geldt voor de laatste 30 dagen.</p>
           {rows.length ? <ActivityCards rows={rows} today={today} /> : <p className="text-sm">Nog geen {title.toLocaleLowerCase("nl")} gevonden voor deze klant.</p>}
         </section>;
       })}
@@ -249,9 +248,6 @@ function Detail() {
       </section>
       <section className="border border-border bg-card rounded-md p-5">
         <h2 className="font-serif text-2xl mb-4">Historie</h2>
-        <p className="text-xs mb-4">
-          De 50 nieuwste zakelijke wijzigingen, zonder medische inhoud.
-        </p>
         <ul className="space-y-3">
           {data.history.map((h) => (
             <li

@@ -71,7 +71,6 @@ function WeekPlan() {
   return (
     <div className="space-y-7">
       <header>
-        <p className="hq-label mb-2">Danique HQ</p>
         <h1 className="font-serif text-4xl">Weekplanning</h1>
         <p className="mt-3">
           Week {isoWeek(start).week} · {formatDay(start)} t/m{" "}
@@ -178,9 +177,6 @@ function WeekPlan() {
       </section>
       <section className="rounded-md border border-border bg-card p-5">
         <h2 className="font-serif text-2xl mb-2">Nog plannen</h2>
-        <p className="text-xs mb-3">
-          Nieuwe en actieve klanten zonder volgende afspraak.
-        </p>
         {data.toPlan.length ? (
           <ul className="divide-y divide-border">
             {data.toPlan.map((p) => (

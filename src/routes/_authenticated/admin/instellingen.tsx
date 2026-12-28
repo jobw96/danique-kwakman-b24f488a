@@ -110,17 +110,8 @@ function Settings() {
   return (
     <div className="space-y-7">
       <header>
-        <p className="hq-label mb-2">Danique HQ</p>
         <h1 className="font-serif text-4xl">Instellingen</h1>
-        <p className="mt-3">Je account, je checklists en je ochtendmail.</p>
       </header>
-      <section className="rounded-md border border-border bg-card p-6">
-        <h2 className="font-serif text-2xl mb-3">Je privéaccount</h2>
-        <p className="text-sm">
-          Danique HQ is uitsluitend voor jouw account. Er is geen registratie en
-          je hebt geen extra profiel.
-        </p>
-      </section>
       <section className="rounded-md border border-border bg-card p-6 space-y-4">
         <h2 className="font-serif text-2xl">Tweestapsverificatie</h2>
         <p className="text-sm">
@@ -211,23 +202,9 @@ function Settings() {
       <MailSettings />
       <section className="rounded-md border border-border bg-card p-6">
         <h2 className="font-serif text-2xl mb-3">Importeren</h2>
-        <p className="text-sm mb-4">
-          Zet klanten, leads en taken uit een CSV-bestand in HQ. Je ziet eerst
-          een voorbeeld.
-        </p>
         <Link to="/admin/importeren" className={buttonClass}>
           Naar importeren
         </Link>
-      </section>
-      <section className="text-sm">
-        <h2 className="font-serif text-2xl mb-3">Gegevens en koppelingen</h2>
-        <p>
-          Alleen zakelijke gegevens horen in HQ. Gezondheidsgegevens blijven in
-          MijnDiAd. Plug&Pay is gekoppeld bij Financiën en wordt alleen
-          gelezen. MailBlue is gekoppeld bij Leads en wordt ook alleen
-          gelezen. Instagram is gekoppeld bij Instagram: HQ leest alleen je
-          cijfers en plaatst niets.
-        </p>
       </section>
     </div>
   );

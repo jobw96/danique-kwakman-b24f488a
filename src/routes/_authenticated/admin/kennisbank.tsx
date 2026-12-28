@@ -191,12 +191,7 @@ function Knowledge() {
     <div className="space-y-7">
       <header className="flex flex-wrap justify-between gap-4 items-end">
         <div>
-          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Kennisbank</h1>
-          <p className="mt-3">
-            Je standaardteksten, veelgestelde vragen, aanbod en snelle links
-            op één plek.
-          </p>
         </div>
         <button className={buttonClass} onClick={() => setOpen("new")}>
           {tab.add}
@@ -235,10 +230,7 @@ function Knowledge() {
       </div>
       {tab.category === "Aanbod en prijzen" && !q && (
         <section className="rounded-md border border-border bg-card p-5">
-          <h2 className="font-serif text-2xl mb-1">Prijzen op je website</h2>
-          <p className="text-sm mb-4">
-            Deze lijst volgt vanzelf de prijzen die nu op je website staan.
-          </p>
+          <h2 className="font-serif text-2xl mb-4">Prijzen op je website</h2>
           <ul className="divide-y divide-border text-sm">
             {(Object.keys(trajectPrices) as (keyof typeof trajectPrices)[]).map((key) => {
               const price = trajectPrices[key];

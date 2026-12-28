@@ -144,11 +144,7 @@ function Leads() {
     <div className="space-y-7">
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div>
-          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Leads</h1>
-          <p className="mt-3">
-            Aanvragen van je gratis downloads en leads uit Instagram.
-          </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <button
@@ -439,10 +435,7 @@ function Overview() {
     return <p role="alert">Het overzicht kon niet worden geladen.</p>;
   return (
     <section className="rounded-md border border-border bg-card p-5">
-      <h2 className="font-serif text-2xl mb-1">Aanvragen per download</h2>
-      <p className="text-sm mb-4">
-        Hoeveel mensen een download aanvroegen en hoeveel van hen klant werden.
-      </p>
+      <h2 className="font-serif text-2xl mb-4">Aanvragen per download</h2>
       {data.stats.length ? (
         <div
           className="overflow-x-auto"

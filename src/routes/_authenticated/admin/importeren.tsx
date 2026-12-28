@@ -36,12 +36,7 @@ function ImportPage() {
   return (
     <div className="space-y-7">
       <header>
-        <p className="hq-label mb-2">Instellingen</p>
         <h1 className="font-serif text-4xl">Importeren</h1>
-        <p className="mt-3">
-          Zet je klanten, leads en taken in HQ, in deze volgorde. Je ziet eerst een voorbeeld en er wordt niets
-          verstuurd.
-        </p>
       </header>
       <Importer
         kind="klanten"

@@ -125,12 +125,7 @@ function Insights() {
   return (
     <div className="space-y-7">
       <header>
-        <p className="hq-label mb-2">Danique HQ</p>
         <h1 className="font-serif text-4xl">Inzichten</h1>
-        <p className="mt-3">
-          Hoe leads klant worden, hoeveel plek je hebt en welke onderzoeken
-          lopen.
-        </p>
       </header>
       <nav aria-label="Onderdelen van Inzichten" className="flex flex-wrap gap-2">
         {tabs.map(([key, label]) => (
@@ -147,11 +142,6 @@ function Insights() {
 
       {tab === "kennismaking" && (
         <>
-          <p className="text-sm">
-            Laatste 12 maanden. Een lead telt in de maand waarin die
-            binnenkwam. Een kennismaking telt zodra je bij de lead de datum
-            “Kennismaking gehad op” invult; afhaken is de status Afgesloten.
-          </p>
           <FunnelTable
             caption="Per bron"
             first="Bron"
@@ -251,15 +241,6 @@ function Insights() {
                 </li>
               ))}
             </ul>
-            <p className="text-xs mt-4">
-              Een klant telt mee in elke maand tussen de start- en einddatum
-              van een traject. Losse calls en gearchiveerde klanten tellen niet
-              mee.
-              {data.room.openEnded > 0 &&
-                ` ${data.room.openEnded} ${data.room.openEnded === 1 ? "klant heeft" : "klanten hebben"} nog geen einddatum en ${data.room.openEnded === 1 ? "telt" : "tellen"} daarom elke maand mee.`}
-              {data.room.undated > 0 &&
-                ` ${data.room.undated} ${data.room.undated === 1 ? "klant heeft" : "klanten hebben"} nog geen startdatum en ${data.room.undated === 1 ? "telt" : "tellen"} niet mee.`}
-            </p>
           </section>
         </>
       )}
@@ -270,9 +251,7 @@ function Insights() {
           <p className="text-sm mb-3">
             {data.tests.length
               ? `${data.tests.length} lopend, waarvan ${stalled} langer dan 3 weken op dezelfde stap.`
-              : "Er lopen nu geen onderzoeken."}{" "}
-            Een onderzoek voeg je toe op de klantkaart. Alleen status en datum,
-            nooit uitslagen.
+              : "Er lopen nu geen onderzoeken."}
           </p>
           <ul className="divide-y divide-border text-sm">
             {data.tests.map((t) => (

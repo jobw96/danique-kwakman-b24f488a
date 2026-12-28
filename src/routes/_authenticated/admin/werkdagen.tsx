@@ -84,12 +84,7 @@ function Workdays() {
   return (
     <div className="space-y-7">
       <header>
-        <p className="hq-label mb-2">Danique HQ</p>
         <h1 className="font-serif text-4xl">Werkdagen</h1>
-        <p className="mt-3">
-          Vul per dag in hoeveel uur je hebt gewerkt. HQ telt ze op per week en
-          per maand.
-        </p>
       </header>
       <section className="rounded-md border border-border bg-card p-5">
         <h2 className="font-serif text-2xl mb-4">Uren invullen</h2>

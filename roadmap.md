@@ -133,3 +133,5 @@
 - [x] Danique HQ: bij Taken een kopje Traject met per traject de lijst van wat er moet gebeuren
 - [x] Danique HQ startpagina: kopje Nieuw (max 5 nieuwe aanvragen/aankopen e.d.) op de plek van Afspraken; Afspraken boven Aandacht in dezelfde opmaak; Aandacht heet Prio
 - [x] Danique HQ startpagina: ondertitel, "Ontvangen via Plug&Pay · exclusief btw", "Nieuwe en actieve klanten samen", "Vandaag en nog open", "Aanvragen en aankopen, laatste 30 dagen", het kopje Klanten met statusaantallen, de MijnDiAd-regel en "Nog x andere prio-punten." weg; 128 tests geslaagd en ingelogd op computer en telefoon gecontroleerd
+
+- [x] Danique HQ: op alle pagina’s herhalende HQ-labels, algemene uitlegregels en dubbele beschrijvingen verwijderd; functionele meldingen, aantallen en instelstappen behouden.

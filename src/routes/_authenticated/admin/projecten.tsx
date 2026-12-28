@@ -251,7 +251,7 @@ function Steps({ project }: { project: Project }) {
             <span className="break-words">
               {s.title}
               {s.due_date && (
-                <span className="block text-xs">{formatDate(s.due_date)} · staat ook bij Taken</span>
+                <span className="block text-xs">{formatDate(s.due_date)}</span>
               )}
             </span>
             <button
@@ -297,7 +297,6 @@ function Steps({ project }: { project: Project }) {
           Toevoegen
         </button>
       </form>
-      <p className="text-xs">Een stap met een datum komt ook bij Taken te staan.</p>
       {error && <Message>{error}</Message>}
     </div>
   );
@@ -412,9 +411,7 @@ function Projects() {
     <div className="space-y-7">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Projecten</h1>
-          <p className="mt-3">Lanceringen, acties en grotere klussen, stap voor stap.</p>
         </div>
         <button className={buttonClass} onClick={() => setModal({ kind: "new" })}>
           <Plus size={16} />

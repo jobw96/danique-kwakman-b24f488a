@@ -98,12 +98,7 @@ function Reviews() {
   return (
     <div className="space-y-7">
       <header>
-        <p className="hq-label mb-2">Danique HQ</p>
         <h1 className="font-serif text-4xl">Weekoverzicht</h1>
-        <p className="mt-3">
-          Een bewaarde terugblik per week op je klanten, betalingen, afspraken,
-          taken en Instagram.
-        </p>
       </header>
       {!saved && (
         <section className="rounded-md border border-border bg-card p-5 space-y-3">

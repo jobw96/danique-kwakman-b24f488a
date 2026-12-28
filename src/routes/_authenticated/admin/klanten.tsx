@@ -110,11 +110,7 @@ function Clients() {
     <div className="space-y-9">
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div>
-          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Klanten</h1>
-          <p className="mt-3">
-            Je klanten, samenwerkingen, aanvragen en aankopen overzichtelijk bij elkaar.
-          </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link to="/admin/klanten/tijdlijn" className={buttonClass}>
@@ -178,7 +174,6 @@ function Clients() {
           <h2 id="clients-heading" className="font-serif text-2xl">Klanten</h2>
           <p className="text-sm text-muted-foreground">{data.count} klanten gevonden</p>
         </div>
-        <p className="text-sm text-muted-foreground">Eén kaart per persoon, met alle samenwerkingen bij elkaar op de klantkaart.</p>
         <nav aria-label="Klantstatus" className="flex flex-wrap gap-2 border-b border-border pb-4">
           {clientViews.map((status) => {
             const active = status === deps.status;
@@ -256,11 +251,9 @@ function Clients() {
           <h2 id="collaborations-heading" className="font-serif text-2xl">Samenwerkingen</h2>
           <p className="text-sm text-muted-foreground">{rows.length} samenwerkingen gevonden</p>
         </div>
-        <p className="text-sm text-muted-foreground">Elke kaart is één traject. Eerdere en nieuwe trajecten van dezelfde klant blijven apart staan.</p>
         <nav aria-label="Samenwerkingsstatus" className="flex flex-wrap gap-2 border-b border-border pb-4">
           {["Actief", "Gearchiveerd", "Alle samenwerkingen"].map((status) => <PageLink key={status} to="/admin/klanten" search={{ ...search, collaborationStatus: status, collaborationsPage: 1 }} aria-current={status === selectedCollaborationStatus ? "page" : undefined} className={`rounded-md border bg-card px-3 py-2 text-sm ${status === selectedCollaborationStatus ? "border-secondary text-foreground" : "border-transparent text-muted-foreground"}`}>{status}</PageLink>)}
         </nav>
-        <p className="text-xs text-muted-foreground">Afgeronde trajecten en trajecten van gearchiveerde klanten staan bij Gearchiveerd. Trajecten zonder einddatum blijven bij Actief.</p>
         {rows.length ? (
           <div data-testid="collaboration-cards" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {visibleCollaborations.map((p) => (
@@ -285,14 +278,12 @@ function Clients() {
           </div>
         )}
       </section>
-      {([{ title: "Aanvragen", kind: "Aanvraag" as const, rows: requests, page: activityPage, key: "activityPage" as const, description: "Gratis weggevers en andere gratis aanvragen." }, { title: "Aankopen", kind: "Aankoop" as const, rows: purchases, page: purchasesPage, key: "purchasesPage" as const, description: "Betaalde producten, zoals Nourish your body, los van de trajecten." }]).map((group) => (
+      {([{ title: "Aanvragen", kind: "Aanvraag" as const, rows: requests, page: activityPage, key: "activityPage" as const }, { title: "Aankopen", kind: "Aankoop" as const, rows: purchases, page: purchasesPage, key: "purchasesPage" as const }]).map((group) => (
         <section key={group.key} aria-labelledby={`${group.key}-heading`} className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id={`${group.key}-heading`} className="font-serif text-2xl">{group.title}</h2>
             <p className="text-sm text-muted-foreground">{group.rows.length} totaal · {group.rows.filter((row) => isNewActivity(row.date, timeline.today)).length} nieuw</p>
           </div>
-          <p className="text-sm text-muted-foreground">{group.description} Nieuwste bovenaan; het label Nieuw geldt voor de laatste 30 dagen.</p>
-          {group.kind === "Aanvraag" && <p className="text-xs text-muted-foreground">Weggevers koppel je bij <Link to="/admin/leads" className="underline">Leads → Downloads en koppeling</Link>.</p>}
           {group.rows.length ? <ActivityCards rows={group.rows.slice((group.page - 1) * 12, group.page * 12)} today={timeline.today} /> : <p className="rounded-md border border-border bg-card p-5">Nog geen {group.title.toLocaleLowerCase("nl")} beschikbaar.</p>}
           {group.rows.length > 12 && <div className="flex flex-wrap items-center gap-3">
             {group.page > 1 && <PageLink to="/admin/klanten" search={{ ...search, [group.key]: group.page - 1 }} className={buttonClass}>Vorige {group.title.toLocaleLowerCase("nl")}</PageLink>}

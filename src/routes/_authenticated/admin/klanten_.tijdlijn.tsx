@@ -175,10 +175,6 @@ function Timeline() {
       </Link>
       <header>
         <h1 className="font-serif text-4xl">Klantentijdlijn</h1>
-        <p className="mt-3">
-          Alle trajecten en losse calls op één tijdlijn. Klik op een naam om de
-          klantkaart te openen.
-        </p>
       </header>
       <div className="grid sm:grid-cols-3 gap-4 rounded-md border border-border bg-card p-5">
         <HQSelect

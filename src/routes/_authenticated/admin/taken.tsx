@@ -101,11 +101,7 @@ function Tasks() {
     <div className="space-y-7">
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div>
-          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Taken</h1>
-          <p className="mt-3">
-            Wat je vandaag en deze week doet. Afgeronde taken staan onderaan.
-          </p>
         </div>
         <AddTask defaults={{ planned_date: view === "klant" ? today : date }} />
       </header>
@@ -201,11 +197,6 @@ function Tasks() {
             Nog geen open taken.
           </p>
         ))}
-      {view === "klant" && (
-        <p className="text-xs">
-          Open taken en taken die je in de afgelopen 30 dagen hebt afgerond.
-        </p>
-      )}
     </div>
   );
 }

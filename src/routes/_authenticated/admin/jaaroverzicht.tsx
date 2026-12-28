@@ -75,12 +75,7 @@ function Year() {
     <div className="space-y-7">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Jaaroverzicht {data.year}</h1>
-          <p className="mt-3">
-            Je jaar in twaalf kaarten: trajecten, inkomsten, lanceringen en
-            belangrijke data.
-          </p>
         </div>
         <nav aria-label="Jaar kiezen" className="flex gap-2 text-sm">
           <Link to={hqLink("/admin/jaaroverzicht", { jaar: String(data.year - 1) })} className={buttonClass}>
@@ -230,10 +225,6 @@ function Year() {
             <Message>{message}</Message>
           </div>
         )}
-        <p className="mt-3 text-xs">
-          Lanceringen komen uit Projecten (de datum bij een project).
-          Inkomsten komen uit Plug&Pay en de btw-aangiftes staan er vanzelf in.
-        </p>
       </section>
     </div>
   );

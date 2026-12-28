@@ -89,11 +89,7 @@ function Instagram() {
     <div className="space-y-7">
       <header className="flex flex-wrap justify-between gap-4 items-end">
         <div>
-          <p className="hq-label mb-2">Danique HQ</p>
           <h1 className="font-serif text-4xl">Instagram</h1>
-          <p className="mt-3">
-            Je volgers, bereik en posts per week, op weg naar je doel.
-          </p>
           <p className="mt-2 text-xs">
             {data.state.synced_at
               ? `Laatst opgehaald${data.state.username ? ` van @${data.state.username}` : ""}: ${moment(data.state.synced_at)}`
@@ -227,11 +223,6 @@ function Instagram() {
         ) : (
           <p className="text-sm">Nog geen weekcijfers.</p>
         )}
-        <p className="text-xs mt-4">
-          Volgers worden één keer per dag vastgelegd, dus groei telt vanaf de
-          dag van koppelen. Instagram geeft bereik en weergaven tot ongeveer 90
-          dagen terug.
-        </p>
       </section>
       <section className="rounded-md border border-border bg-card p-5">
         <h2 className="font-serif text-2xl mb-3">Laatste posts</h2>
