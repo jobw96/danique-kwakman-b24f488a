@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getHQSummary, getHQToday } from "@/lib/hq.functions";
-import { formatDate, formatDay, formatTime, hqHead } from "@/lib/hq";
+import { addDays, mondayOf, formatDate, formatDay, formatTime, hqHead } from "@/lib/hq";
+import { getHQFinance } from "@/lib/hq-finance.functions";
+import { euro } from "@/lib/hq-finance";
+import { ArrowUpRight, CalendarDays, Users, Wallet } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { AddTask, TaskList } from "@/components/hq/Tasks";
 import { QuickAdd } from "@/components/hq/Extras";
@@ -17,11 +20,18 @@ const todayQuery = () =>
     queryFn: () => getHQToday(),
     retry: false,
   });
+const financeQuery = () =>
+  queryOptions({
+    queryKey: ["hq", "finance"],
+    queryFn: () => getHQFinance(),
+    retry: false,
+  });
 export const Route = createFileRoute("/_authenticated/admin/")({
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.ensureQueryData(summary()),
       context.queryClient.ensureQueryData(todayQuery()),
+      context.queryClient.ensureQueryData(financeQuery()),
     ]),
   head: () => hqHead("Vandaag"),
   component: Today,
@@ -35,22 +45,73 @@ export const Route = createFileRoute("/_authenticated/admin/")({
 function Today() {
   const { data } = useSuspenseQuery(summary());
   const { data: day } = useSuspenseQuery(todayQuery());
+  const { data: finance } = useSuspenseQuery(financeQuery());
   const earlier = day.tasks.filter((t) => t.planned_date < day.today);
+  const week = mondayOf(day.today);
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div>
           <p className="hq-label mb-2">{formatDay(day.today)}</p>
-          <h1 className="font-serif text-4xl mb-3">
-            Goed dat je er bent, Danique
+          <h1 className="font-serif text-4xl sm:text-5xl mb-3 leading-tight">
+            Goed dat je er bent, <span className="italic">Danique</span>
           </h1>
-          <p>Je taken, afspraken en aandachtspunten van vandaag.</p>
+          <p className="text-sm text-muted-foreground">Een rustig overzicht van je dag en je praktijk.</p>
         </div>
         <AddTask defaults={{ planned_date: day.today }} />
       </header>
+      <section aria-labelledby="planning-heading" className="rounded-xl border border-border bg-card p-5 sm:p-6">
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <CalendarDays size={20} className="text-primary-deep" aria-hidden />
+            <h2 id="planning-heading" className="font-serif text-2xl">Planning</h2>
+          </div>
+          <Link to="/admin/weekplanning" className="flex items-center gap-1 text-xs underline underline-offset-4">Bekijk je week <ArrowUpRight size={14} aria-hidden /></Link>
+        </div>
+        <ol aria-label="Deze week" className="grid grid-cols-7 gap-1.5 sm:gap-3">
+          {Array.from({ length: 7 }, (_, i) => {
+            const date = addDays(week, i);
+            const current = date === day.today;
+            return (
+              <li key={date} className={`rounded-lg border py-3 text-center sm:py-4 ${current ? "border-primary bg-background" : "border-transparent bg-background/60"}`}>
+                <time dateTime={date} aria-current={current ? "date" : undefined}>
+                  <span className="block text-xs text-muted-foreground">{new Intl.DateTimeFormat("nl-NL", { weekday: "short", timeZone: "UTC" }).format(new Date(date))}</span>
+                  <span className="mt-1 block font-serif text-xl sm:text-2xl">{Number(date.slice(8))}</span>
+                </time>
+                <span aria-hidden className={`mx-auto mt-2 block h-1 w-1 rounded-full ${current ? "bg-primary" : "bg-transparent"}`} />
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <section aria-labelledby="revenue-heading" className="rounded-xl border border-border bg-card p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="revenue-heading" className="hq-label">Omzet deze maand</h2>
+            <Wallet size={19} className="text-primary-deep" aria-hidden />
+          </div>
+          <p className="mt-5 font-serif text-4xl">{euro(finance.totals.received_excl)}</p>
+          <p className="mt-2 text-xs text-muted-foreground">Ontvangen via Plug&Pay · exclusief btw</p>
+          <Link to="/admin/financien" className="mt-5 inline-flex items-center gap-1 text-xs underline underline-offset-4">Bekijk financiën <ArrowUpRight size={14} aria-hidden /></Link>
+        </section>
+        <section aria-labelledby="active-heading" className="rounded-xl border border-border bg-card p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="active-heading" className="hq-label">Aantal actieve klanten</h2>
+            <Users size={19} className="text-olive" aria-hidden />
+          </div>
+          <p className="mt-5 font-serif text-4xl">{data.find((row) => row.status === "Actief")?.count ?? 0}</p>
+          <p className="mt-2 text-xs text-muted-foreground">Klanten met de status Actief</p>
+          <Link to="/admin/klanten?status=Actief" className="mt-5 inline-flex items-center gap-1 text-xs underline underline-offset-4">Bekijk actieve klanten <ArrowUpRight size={14} aria-hidden /></Link>
+        </section>
+      </div>
       <QuickAdd today={day.today} />
-      <section className="rounded-md border border-border bg-card p-5">
-        <h2 className="font-serif text-2xl mb-2">Taken van vandaag</h2>
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <section className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-6">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="font-serif text-2xl">Taken</h2>
+          <Link to="/admin/taken" className="text-xs underline underline-offset-4">Alle taken</Link>
+        </div>
+        <p className="hq-label mb-3">Vandaag</p>
         <TaskList
           tasks={day.tasks.filter((t) => t.planned_date === day.today)}
           today={day.today}
@@ -58,13 +119,7 @@ function Today() {
           empty="Geen taken voor vandaag."
         />
       </section>
-      {earlier.length > 0 && (
-        <section className="rounded-md border border-border bg-card p-5">
-          <h2 className="font-serif text-2xl mb-2">Nog open van eerder</h2>
-          <TaskList tasks={earlier} today={day.today} />
-        </section>
-      )}
-      <section className="rounded-md border border-border bg-card p-5">
+      <section className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-6">
         <h2 className="font-serif text-2xl mb-3">Afspraken vandaag</h2>
         {day.appointments.length ? (
           <ul className="divide-y divide-border">
@@ -82,6 +137,13 @@ function Today() {
           <p className="text-sm">Geen afspraken vandaag.</p>
         )}
       </section>
+      </div>
+      {earlier.length > 0 && (
+        <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+          <h2 className="font-serif text-2xl mb-2">Nog open van eerder</h2>
+          <TaskList tasks={earlier} today={day.today} />
+        </section>
+      )}
       {day.leads.length > 0 && (
         <section className="rounded-md border border-border bg-card p-5">
           <h2 className="font-serif text-2xl mb-3">Leads om op te volgen</h2>
