@@ -1,0 +1,50 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.4.0",
+  "workflowId": "hq-plugpay-sync",
+  "description": "Haalt elke ochtend de bestellingen en lopende termijnen uit Plug&Pay op voor Financiën in Danique HQ.",
+  "workflowVersion": "v1",
+  "triggers": [
+    {
+      "id": "hq-plugpay-sync-every-morning",
+      "schedule": {
+        "cadence": {
+          "daily": {
+            "hours": [
+              5
+            ]
+          }
+        },
+        "timeZone": "Europe/Amsterdam",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "Haal Plug&Pay op",
+        "step": {
+          "stepId": "sync-plugpay",
+          "description": "Leest bestellingen, termijnen en producten uit Plug&Pay en werkt Financiën bij.\n- Alleen lezen: er verandert niets in Plug&Pay en er wordt niets naar klanten gestuurd.\n- Een betaalde bestelling van een ingesteld traject of losse call wordt één keer aan een klant gekoppeld.\n- Opnieuw draaien geeft geen dubbele klanten of aankopen.",
+          "executionPolicy": {
+            "maxAttempts": 3,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 5000,
+            "hasCustomShouldRetry": false
+          }
+        }
+      }
+    ],
+    "edges": [],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}
