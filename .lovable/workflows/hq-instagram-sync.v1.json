@@ -1,0 +1,50 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.4.0",
+  "workflowId": "hq-instagram-sync",
+  "description": "Haalt elke ochtend de Instagram-cijfers op voor Danique HQ en vernieuwt de koppeling als dat nodig is.",
+  "workflowVersion": "v1",
+  "triggers": [
+    {
+      "id": "hq-instagram-sync-every-morning",
+      "schedule": {
+        "cadence": {
+          "daily": {
+            "hours": [
+              5
+            ]
+          }
+        },
+        "timeZone": "Europe/Amsterdam",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "Haal Instagram op",
+        "step": {
+          "stepId": "sync-instagram",
+          "description": "Leest volgers, bereik, weergaven en de laatste 20 posts uit Instagram en bewaart ze.\n- Alleen lezen: er wordt niets geplaatst of gewijzigd op Instagram.\n- Bewaart één volgersstand per dag en werkt deze en vorige week bij; opnieuw draaien geeft geen dubbelingen.\n- Vernieuwt de toegangscode wekelijks als die kan verlopen, en meldt het in HQ als de koppeling niet meer werkt.",
+          "executionPolicy": {
+            "maxAttempts": 3,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 5000,
+            "hasCustomShouldRetry": false
+          }
+        }
+      }
+    ],
+    "edges": [],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}
