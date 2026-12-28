@@ -11,7 +11,7 @@ import {
 } from "./hq";
 import { composeMail, firstName, mailDue } from "./hq-extras";
 import { extraAttention } from "./hq-signals.server";
-import { readAll } from "./hq-access";
+import { readAll } from "./hq-read";
 
 type DB = SupabaseClient<Database>;
 /** Full names never leave HQ: every client name in the mail is cut to the first name. */
