@@ -1541,6 +1541,11 @@ export type Database = {
         }
         Returns: string
       }
+      hq_traject_end: {
+        Args: { _offer: string; _start: string }
+        Returns: string
+      }
+      hq_traject_months: { Args: { _offer: string }; Returns: number }
     }
     Enums: {
       app_role: "admin"

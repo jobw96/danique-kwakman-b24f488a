@@ -10,6 +10,12 @@ export const trajectNames: Record<TrajectOffer, string> = {
   "Mommy (to be)": "1:1 Mommy (to be) traject",
   Darmtraject: "1:1 darmtraject",
 };
+/** Length of each trajectory in months; the database sets the end date from it (hq_traject_months). */
+export const trajectMonths: Record<TrajectOffer, number> = {
+  Hormoontraject: 3,
+  "Mommy (to be)": 5,
+  Darmtraject: 6,
+};
 /** The checklist name of an offer; other offers have no fixed checklist. */
 export const trajectName = (offer: string) =>
   trajectNames[offer as TrajectOffer] ?? offer;

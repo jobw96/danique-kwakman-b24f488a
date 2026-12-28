@@ -113,6 +113,13 @@
       "when": 1798490404987,
       "tag": "0015_hq_traject_checklist_offers",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1798490605249,
+      "tag": "0016_hq_traject_end_date",
+      "breakpoints": true
     }
   ]
 }

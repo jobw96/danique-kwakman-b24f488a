@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { saveHQPurchase } from "@/lib/hq.functions";
 import { offers, payments, purchaseSchema } from "@/lib/hq";
+import { trajectMonths, type TrajectOffer } from "@/lib/hq-traject";
 import { Field, HQSelect, inputClass, buttonClass, Message } from "./Controls";
 import type { Database } from "@/integrations/supabase/types";
 type Purchase = Database["public"]["Tables"]["hq_purchases"]["Row"];
@@ -98,6 +99,11 @@ export function PurchaseForm({
           </Field>
         ))}
       </div>
+      {values.offer in trajectMonths && !values.end_date && (
+        <p className="-mt-2 text-xs text-muted-foreground">
+          Laat de einddatum leeg: HQ vult hem zelf in, {trajectMonths[values.offer as TrajectOffer]} maanden na de startdatum.
+        </p>
+      )}
       <Field label="Volgende afspraak">
         <input
           type="datetime-local"
