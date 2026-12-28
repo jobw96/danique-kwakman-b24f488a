@@ -2,6 +2,16 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+import { setResponseHeader } from "@tanstack/react-start/server";
+
+const hqPrivacy = createMiddleware().server(async ({ request, next }) => {
+  const path = new URL(request.url).pathname;
+  if (path === '/admin' || path.startsWith('/admin/') || path === '/auth' || path === '/reset-password') {
+    setResponseHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    setResponseHeader('Cache-Control', 'private, no-store');
+  }
+  return next();
+});
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -26,6 +36,6 @@ const csrfMiddleware = createCsrfMiddleware({
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, csrfMiddleware, hqPrivacy],
   functionMiddleware: [attachSupabaseAuth],
 }));

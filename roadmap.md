@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Plug&Pay: veilig invoerveld voor API-token aanbieden; koppeling en webhook pas in fase 3.
+- [x] Plug&Pay: API-token veilig opgeslagen via het invoerveld; koppeling en webhook pas in fase 3.
 
 - [x] MailBlue: API-sleutel en API-URL veilig opgeslagen via het invoerveld; koppeling pas in fase 4.
 

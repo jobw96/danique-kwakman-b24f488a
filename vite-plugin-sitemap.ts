@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 export const SITE_BASE_URL = 'https://daniquekwakman.nl';
 
 /** Routes die nooit in de sitemap horen (redirects, 404, aliassen, juridische pagina's). */
-const EXCLUDED_PATHS = new Set(['/darmtherapie-traject', '/privacy', '/terms', '/cookie-policy']);
+const EXCLUDED_PATHS = new Set(['/darmtherapie-traject', '/privacy', '/terms', '/cookie-policy', '/auth', '/reset-password', '/admin']);
 
 const root = process.cwd();
 const readIfExists = (p: string) => (existsSync(p) ? readFileSync(p, 'utf-8') : '');
@@ -108,7 +108,7 @@ export const collectEntries = (): Entry[] => {
   const posts = blogDates();
 
   for (const path of getRoutePaths()) {
-    if (EXCLUDED_PATHS.has(path)) continue;
+    if (EXCLUDED_PATHS.has(path) || path.startsWith('/admin/')) continue;
     const file = routeFile(path);
     const source = file ? readFileSync(file, 'utf-8') : '';
 

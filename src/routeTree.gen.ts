@@ -42,6 +42,8 @@ import { Route as LayoutSamenwerkingRouteImport } from './routes/_layout/samenwe
 import { Route as LayoutTermsRouteImport } from './routes/_layout/terms'
 import { Route as LayoutWebshopRouteImport } from './routes/_layout/webshop'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin/instellingen'
+import { Route as AuthenticatedAdminKlantenRouteImport } from './routes/_authenticated/admin/klanten'
 import { Route as LayoutBlogIndexRouteImport } from './routes/_layout/blog/index'
 import { Route as LayoutBlogSlugRouteImport } from './routes/_layout/blog/$slug'
 import { Route as LayoutKlachtenIndexRouteImport } from './routes/_layout/klachten/index'
@@ -49,6 +51,7 @@ import { Route as LayoutKlachtenSlugRouteImport } from './routes/_layout/klachte
 import { Route as LayoutReceptenIndexRouteImport } from './routes/_layout/recepten/index'
 import { Route as LayoutReceptenSlugRouteImport } from './routes/_layout/recepten/$slug'
 import { Route as LayoutWebshopNourishYourBodyRouteImport } from './routes/_layout/webshop_.nourish-your-body'
+import { Route as AuthenticatedAdminKlantenIdRouteImport } from './routes/_authenticated/admin/klanten_.$id'
 import { Route as LayoutKlachtenOnderdeelCategoryRouteImport } from './routes/_layout/klachten/onderdeel/$category'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -217,6 +220,18 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminInstellingenRoute =
+  AuthenticatedAdminInstellingenRouteImport.update({
+    id: '/instellingen',
+    path: '/instellingen',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminKlantenRoute =
+  AuthenticatedAdminKlantenRouteImport.update({
+    id: '/klanten',
+    path: '/klanten',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const LayoutBlogIndexRoute = LayoutBlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -252,6 +267,12 @@ const LayoutWebshopNourishYourBodyRoute =
     id: '/webshop_/nourish-your-body',
     path: '/webshop/nourish-your-body',
     getParentRoute: () => LayoutRoute,
+  } as any)
+const AuthenticatedAdminKlantenIdRoute =
+  AuthenticatedAdminKlantenIdRouteImport.update({
+    id: '/klanten_/$id',
+    path: '/klanten/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const LayoutKlachtenOnderdeelCategoryRoute =
   LayoutKlachtenOnderdeelCategoryRouteImport.update({
@@ -291,6 +312,8 @@ export interface FileRoutesByFullPath {
   '/samenwerking': typeof LayoutSamenwerkingRoute
   '/terms': typeof LayoutTermsRoute
   '/webshop': typeof LayoutWebshopRoute
+  '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/blog/$slug': typeof LayoutBlogSlugRoute
   '/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/recepten/$slug': typeof LayoutReceptenSlugRoute
@@ -299,6 +322,7 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof LayoutBlogIndexRoute
   '/klachten/': typeof LayoutKlachtenIndexRoute
   '/recepten/': typeof LayoutReceptenIndexRoute
+  '/admin/klanten/$id': typeof AuthenticatedAdminKlantenIdRoute
   '/klachten/onderdeel/$category': typeof LayoutKlachtenOnderdeelCategoryRoute
 }
 export interface FileRoutesByTo {
@@ -331,6 +355,8 @@ export interface FileRoutesByTo {
   '/samenwerking': typeof LayoutSamenwerkingRoute
   '/terms': typeof LayoutTermsRoute
   '/webshop': typeof LayoutWebshopRoute
+  '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/blog/$slug': typeof LayoutBlogSlugRoute
   '/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/recepten/$slug': typeof LayoutReceptenSlugRoute
@@ -339,6 +365,7 @@ export interface FileRoutesByTo {
   '/blog': typeof LayoutBlogIndexRoute
   '/klachten': typeof LayoutKlachtenIndexRoute
   '/recepten': typeof LayoutReceptenIndexRoute
+  '/admin/klanten/$id': typeof AuthenticatedAdminKlantenIdRoute
   '/klachten/onderdeel/$category': typeof LayoutKlachtenOnderdeelCategoryRoute
 }
 export interface FileRoutesById {
@@ -375,6 +402,8 @@ export interface FileRoutesById {
   '/_layout/terms': typeof LayoutTermsRoute
   '/_layout/webshop': typeof LayoutWebshopRoute
   '/_layout/': typeof LayoutIndexRoute
+  '/_authenticated/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/_authenticated/admin/klanten': typeof AuthenticatedAdminKlantenRoute
   '/_layout/blog/$slug': typeof LayoutBlogSlugRoute
   '/_layout/klachten/$slug': typeof LayoutKlachtenSlugRoute
   '/_layout/recepten/$slug': typeof LayoutReceptenSlugRoute
@@ -383,6 +412,7 @@ export interface FileRoutesById {
   '/_layout/blog/': typeof LayoutBlogIndexRoute
   '/_layout/klachten/': typeof LayoutKlachtenIndexRoute
   '/_layout/recepten/': typeof LayoutReceptenIndexRoute
+  '/_authenticated/admin/klanten_/$id': typeof AuthenticatedAdminKlantenIdRoute
   '/_layout/klachten/onderdeel/$category': typeof LayoutKlachtenOnderdeelCategoryRoute
 }
 export interface FileRouteTypes {
@@ -418,6 +448,8 @@ export interface FileRouteTypes {
     | '/samenwerking'
     | '/terms'
     | '/webshop'
+    | '/admin/instellingen'
+    | '/admin/klanten'
     | '/blog/$slug'
     | '/klachten/$slug'
     | '/recepten/$slug'
@@ -426,6 +458,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/klachten/'
     | '/recepten/'
+    | '/admin/klanten/$id'
     | '/klachten/onderdeel/$category'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -458,6 +491,8 @@ export interface FileRouteTypes {
     | '/samenwerking'
     | '/terms'
     | '/webshop'
+    | '/admin/instellingen'
+    | '/admin/klanten'
     | '/blog/$slug'
     | '/klachten/$slug'
     | '/recepten/$slug'
@@ -466,6 +501,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/klachten'
     | '/recepten'
+    | '/admin/klanten/$id'
     | '/klachten/onderdeel/$category'
   id:
     | '__root__'
@@ -501,6 +537,8 @@ export interface FileRouteTypes {
     | '/_layout/terms'
     | '/_layout/webshop'
     | '/_layout/'
+    | '/_authenticated/admin/instellingen'
+    | '/_authenticated/admin/klanten'
     | '/_layout/blog/$slug'
     | '/_layout/klachten/$slug'
     | '/_layout/recepten/$slug'
@@ -509,6 +547,7 @@ export interface FileRouteTypes {
     | '/_layout/blog/'
     | '/_layout/klachten/'
     | '/_layout/recepten/'
+    | '/_authenticated/admin/klanten_/$id'
     | '/_layout/klachten/onderdeel/$category'
   fileRoutesById: FileRoutesById
 }
@@ -756,6 +795,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/instellingen': {
+      id: '/_authenticated/admin/instellingen'
+      path: '/instellingen'
+      fullPath: '/admin/instellingen'
+      preLoaderRoute: typeof AuthenticatedAdminInstellingenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/klanten': {
+      id: '/_authenticated/admin/klanten'
+      path: '/klanten'
+      fullPath: '/admin/klanten'
+      preLoaderRoute: typeof AuthenticatedAdminKlantenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_layout/blog/': {
       id: '/_layout/blog/'
       path: '/blog'
@@ -805,6 +858,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutWebshopNourishYourBodyRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_authenticated/admin/klanten_/$id': {
+      id: '/_authenticated/admin/klanten_/$id'
+      path: '/klanten/$id'
+      fullPath: '/admin/klanten/$id'
+      preLoaderRoute: typeof AuthenticatedAdminKlantenIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_layout/klachten/onderdeel/$category': {
       id: '/_layout/klachten/onderdeel/$category'
       path: '/klachten/onderdeel/$category'
@@ -816,11 +876,17 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminInstellingenRoute: typeof AuthenticatedAdminInstellingenRoute
+  AuthenticatedAdminKlantenRoute: typeof AuthenticatedAdminKlantenRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminKlantenIdRoute: typeof AuthenticatedAdminKlantenIdRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminInstellingenRoute: AuthenticatedAdminInstellingenRoute,
+  AuthenticatedAdminKlantenRoute: AuthenticatedAdminKlantenRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminKlantenIdRoute: AuthenticatedAdminKlantenIdRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =
