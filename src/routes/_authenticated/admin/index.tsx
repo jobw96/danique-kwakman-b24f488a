@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getHQSummary, getHQToday } from "@/lib/hq.functions";
-import { addDays, mondayOf, formatDate, formatDay, formatTime, hqHead, homeAttention, homeTasks } from "@/lib/hq";
+import { addDays, mondayOf, formatDate, formatDay, formatTime, hqHead, homeAttention, homeTasks, activeClientCount } from "@/lib/hq";
 import { getHQFinance } from "@/lib/hq-finance.functions";
 import { euro } from "@/lib/hq-finance";
 import { ArrowUpRight, CalendarDays, Users, Wallet } from "lucide-react";
@@ -100,9 +100,9 @@ function Today() {
             <h2 id="active-heading" className="hq-label">Aantal actieve klanten</h2>
             <Users size={19} className="text-olive" aria-hidden />
           </div>
-          <p className="mt-5 font-serif text-4xl">{data.find((row) => row.status === "Actief")?.count ?? 0}</p>
-          <p className="mt-2 text-xs text-muted-foreground">Klanten met de status Actief</p>
-          <Link to="/admin/klanten?status=Actief" className="mt-5 inline-flex items-center gap-1 text-xs underline underline-offset-4">Bekijk actieve klanten <ArrowUpRight size={14} aria-hidden /></Link>
+          <p className="mt-5 font-serif text-4xl">{activeClientCount(data)}</p>
+          <p className="mt-2 text-xs text-muted-foreground">Nieuwe en actieve klanten samen</p>
+          <Link to="/admin/klanten" className="mt-5 inline-flex items-center gap-1 text-xs underline underline-offset-4">Bekijk actieve klanten <ArrowUpRight size={14} aria-hidden /></Link>
         </section>
       </div>
       <QuickAdd today={day.today} />

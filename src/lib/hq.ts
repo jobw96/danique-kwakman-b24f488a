@@ -16,6 +16,11 @@ export function clientViewStatuses(view: string): (typeof statuses)[number][] {
   if (view === "Alle klanten") return [];
   return statuses.filter((status) => status === view);
 }
+/** New clients count as active: one number for everyone in the group Actieve klanten. */
+export const activeClientCount = (rows: { status: string; count: number }[]) =>
+  rows
+    .filter((row) => clientViewStatuses("Actieve klanten").some((status) => status === row.status))
+    .reduce((sum, row) => sum + row.count, 0);
 export const payments = [
   "Openstaand",
   "Deels betaald",

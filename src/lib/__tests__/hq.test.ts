@@ -6,6 +6,7 @@ import {
   parseCsv,
   remainingWeeks,
   homeTasks,
+  activeClientCount,
   homeAttention,
   clientViewStatuses,
   collaborationRows,
@@ -54,6 +55,13 @@ describe("Danique HQ bedrijfsregels", () => {
     expect(clientViewStatuses("Alle klanten")).toEqual([]);
     expect(clientViewStatuses("Nazorg")).toEqual(["Nazorg"]);
     expect(clientViewStatuses("Gearchiveerd")).toEqual(["Gearchiveerd"]);
+  });
+  it("telt nieuwe klanten mee bij actieve klanten op de startpagina", () => {
+    const rows = [
+      { status: "Nieuw", count: 3 }, { status: "Actief", count: 4 },
+      { status: "Nazorg", count: 5 }, { status: "Gearchiveerd", count: 6 },
+    ];
+    expect(activeClientCount(rows)).toBe(7);
   });
   it("toont op de startpagina maximaal drie taken in totaal, ook met oudere taken", () => {
     const tasks = Array.from({ length: 8 }, (_, i) => ({
