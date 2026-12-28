@@ -61,10 +61,9 @@ function Today() {
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div>
           <p className="hq-label mb-2">{formatDay(day.today)}</p>
-          <h1 className="font-serif text-4xl sm:text-5xl mb-3 leading-tight">
+          <h1 className="font-serif text-4xl sm:text-5xl leading-tight">
             Goed dat je er bent, <span className="italic">Danique</span>
           </h1>
-          <p className="text-sm text-muted-foreground">Een rustig overzicht van je dag en je praktijk.</p>
         </div>
         <AddTask defaults={{ planned_date: day.today }} />
       </header>
@@ -99,7 +98,6 @@ function Today() {
             <Wallet size={19} className="text-primary-deep" aria-hidden />
           </div>
           <p className="mt-5 font-serif text-4xl">{euro(finance.totals.received_excl)}</p>
-          <p className="mt-2 text-xs text-muted-foreground">Ontvangen via Plug&Pay · exclusief btw</p>
           <Link to="/admin/financien" className="mt-5 inline-flex items-center gap-1 text-xs underline underline-offset-4">Bekijk financiën <ArrowUpRight size={14} aria-hidden /></Link>
         </section>
         <section aria-labelledby="active-heading" className="rounded-xl border border-border bg-card p-5 sm:p-6">
@@ -108,7 +106,6 @@ function Today() {
             <Users size={19} className="text-olive" aria-hidden />
           </div>
           <p className="mt-5 font-serif text-4xl">{activeClientCount(data)}</p>
-          <p className="mt-2 text-xs text-muted-foreground">Nieuwe en actieve klanten samen</p>
           <Link to="/admin/klanten" className="mt-5 inline-flex items-center gap-1 text-xs underline underline-offset-4">Bekijk actieve klanten <ArrowUpRight size={14} aria-hidden /></Link>
         </section>
       </div>
@@ -119,7 +116,6 @@ function Today() {
           <h2 className="font-serif text-2xl">Taken</h2>
           <Link to="/admin/taken" className="text-xs underline underline-offset-4">Bekijk alle taken</Link>
         </div>
-        <p className="hq-label mb-3">Vandaag en nog open</p>
         <TaskList
           tasks={visibleTasks}
           today={day.today}
@@ -136,7 +132,6 @@ function Today() {
           <h2 id="new-heading" className="font-serif text-2xl">Nieuw</h2>
           <Link to="/admin/klanten" className="text-xs underline underline-offset-4">Bekijk alles</Link>
         </div>
-        <p className="hq-label mb-3">Aanvragen en aankopen, laatste 30 dagen</p>
         {news.length ? (
           <ul className="divide-y divide-border">
             {news.map((n) => (
@@ -217,36 +212,11 @@ function Today() {
               </li>
             ))}
           </ul>
-          {day.attention.length > visibleAttention.length && (
-            <p className="mt-3 text-xs text-muted-foreground">
-              Nog {day.attention.length - visibleAttention.length} andere prio-punten.
-            </p>
-          )}
           </>
         ) : (
           <p className="text-sm">Geen prio op dit moment.</p>
         )}
       </section>
-      <section>
-        <h2 className="font-serif text-2xl mb-4">Klanten</h2>
-        <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
-          {data.map((row) => (
-            <Link
-              key={row.status}
-              to={`/admin/klanten?status=${row.status}`}
-              className="rounded-md border border-border bg-card p-5"
-            >
-              <span className="text-sm">{row.status}</span>
-              <span className="block font-serif text-4xl mt-3">
-                {row.count}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <p className="text-sm">
-        Alleen zakelijke gegevens. Medische gegevens blijven in MijnDiAd.
-      </p>
     </div>
   );
 }
