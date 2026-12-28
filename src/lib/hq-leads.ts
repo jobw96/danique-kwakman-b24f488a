@@ -87,6 +87,59 @@ export function needsFollowUp(
   );
 }
 
+// ---------- Leadbord: de weergaven van de oude leadlijst ----------
+export const leadViews = ["tabel", "status", "hormonen", "darmen", "bloedsuiker"] as const;
+export type LeadView = (typeof leadViews)[number];
+export const leadViewLabels: Record<LeadView, string> = {
+  tabel: "Tabel",
+  status: "Lead per status",
+  hormonen: "Lead 1:1 hormonen",
+  darmen: "Lead 1:1 darmen",
+  bloedsuiker: "Lead 1:1 bloedsuiker",
+};
+const viewInterest: Partial<Record<LeadView, string>> = {
+  hormonen: "Hormoontraject",
+  darmen: "Darmtraject",
+  bloedsuiker: "Bloedsuikertraject",
+};
+/** Groups of leads for one view: per warmth for "status", per offer for the 1:1 views. */
+export function leadGroups<T extends { warmth: string; interest: string | null }>(
+  leads: T[],
+  view: LeadView,
+): { title: string | null; leads: T[] }[] {
+  if (view === "status")
+    return warmths
+      .map((w) => ({ title: w as string | null, leads: leads.filter((l) => l.warmth === w) }))
+      .filter((g) => g.leads.length);
+  const interest = viewInterest[view];
+  return [
+    { title: null, leads: interest ? leads.filter((l) => l.interest === interest) : leads },
+  ];
+}
+/** Instagram as a handle and a profile link, whether a name or a full profile address was saved. */
+export function instagramProfile(value: string): { handle: string; href: string } | null {
+  const raw = value.trim();
+  if (!raw) return null;
+  const match = /^https?:\/\/(?:www\.)?instagram\.com\/([^/?#]+)/i.exec(raw);
+  const handle = (match?.[1] ?? raw).replace(/^@+/, "");
+  if (!handle || /^https?:/i.test(handle)) return null;
+  return { handle, href: `https://www.instagram.com/${encodeURIComponent(handle)}/` };
+}
+/** The most recent contact moment of a lead, or null when there is none. */
+export function lastContact<T extends { contact_date: string }>(contacts: T[]): T | null {
+  return contacts.reduce<T | null>(
+    (best, c) => (!best || c.contact_date > best.contact_date ? c : best),
+    null,
+  );
+}
+/** The most recent known request date of a lead, or null. */
+export function lastRequest(requests: { requested_at: string | null }[]): string | null {
+  return requests.reduce<string | null>(
+    (best, r) => (r.requested_at && (!best || r.requested_at > best) ? r.requested_at : best),
+    null,
+  );
+}
+
 /** Requests per download and how many of those leads became a client. */
 export function downloadStats(
   downloads: { id: string; name: string }[],

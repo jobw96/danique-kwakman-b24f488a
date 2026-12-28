@@ -34,6 +34,7 @@ export type HQLead = {
   bought: string[];
   last_bought: string | null;
   hq_lead_downloads: { download_id: string; requested_at: string | null }[];
+  hq_lead_contacts: { contact_date: string; channel: string }[];
 };
 const leadColumns =
   "id,name,email,instagram,source,interest,warmth,status,follow_up,client_id,last_activity,created_at,channel,intro_date,lost_reason,kind,bought,last_bought";
@@ -57,7 +58,7 @@ export const listHQLeads = createServerFn({ method: "GET" })
       let query = context.supabase
         .from("hq_leads")
         .select(
-          `${leadColumns},hq_lead_downloads${data.download ? "!inner" : ""}(download_id,requested_at)`,
+          `${leadColumns},hq_lead_downloads${data.download ? "!inner" : ""}(download_id,requested_at),hq_lead_contacts(contact_date,channel)`,
         );
       if (data.download)
         query = query.eq("hq_lead_downloads.download_id", data.download);

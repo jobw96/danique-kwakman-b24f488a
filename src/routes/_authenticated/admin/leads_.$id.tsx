@@ -13,7 +13,7 @@ import {
   deleteHQLeadContact,
   getHQLead,
 } from "@/lib/hq-leads.functions";
-import { NO_INTEREST, needsFollowUp } from "@/lib/hq-leads";
+import { instagramProfile, NO_INTEREST, needsFollowUp } from "@/lib/hq-leads";
 import { formatDate, hqHead } from "@/lib/hq";
 import { Link } from "@/lib/router-compat";
 import { buttonClass, Message } from "@/components/hq/Controls";
@@ -134,7 +134,7 @@ function Detail() {
           {(
             [
               ["E-mail", lead.email ?? "Niet ingevuld"],
-              ["Instagram", lead.instagram ? `@${lead.instagram}` : "Niet ingevuld"],
+              ["Instagram", `@${instagramProfile(lead.instagram)?.handle ?? ""}`.replace(/^@$/, "Niet ingevuld")],
               ["Bron", lead.channel ?? "Anders"],
               ["Binnengekomen via", lead.source],
               ["Kennismaking", lead.intro_date ? formatDate(lead.intro_date) : "Nog niet"],

@@ -115,3 +115,43 @@ describe("Overzicht per download", () => {
     expect(suggestDownload("Lijst", "Gratis: Weekmenu")).toBeNull();
   });
 });
+
+import { instagramProfile, lastContact, lastRequest, leadGroups } from "../hq-leads";
+describe("leadbord", () => {
+  const rows = [
+    { id: "a", warmth: "Lauw", interest: "Darmtraject" },
+    { id: "b", warmth: "Koud", interest: null },
+    { id: "c", warmth: "Koud", interest: "Hormoontraject" },
+  ];
+  it("toont in de tabel alle leads in één groep", () => {
+    expect(leadGroups(rows, "tabel")).toEqual([{ title: null, leads: rows }]);
+  });
+  it("groepeert per status van koud naar heet en laat lege groepen weg", () => {
+    expect(leadGroups(rows, "status").map((g) => [g.title, g.leads.map((l) => l.id)])).toEqual([
+      ["Koud", ["b", "c"]],
+      ["Lauw", ["a"]],
+    ]);
+  });
+  it("toont per 1:1 traject alleen leads voor dat aanbod", () => {
+    expect(leadGroups(rows, "hormonen")[0]?.leads.map((l) => l.id)).toEqual(["c"]);
+    expect(leadGroups(rows, "darmen")[0]?.leads.map((l) => l.id)).toEqual(["a"]);
+    expect(leadGroups(rows, "bloedsuiker")[0]?.leads).toEqual([]);
+  });
+  it("kiest het laatste contactmoment en de laatste bekende aanvraag", () => {
+    expect(
+      lastContact([
+        { contact_date: "2026-06-01", channel: "E-mail" },
+        { contact_date: "2026-08-08", channel: "Instagram-DM" },
+      ])?.channel,
+    ).toBe("Instagram-DM");
+    expect(lastContact([])).toBeNull();
+    expect(lastRequest([{ requested_at: null }, { requested_at: "2025-06-28" }])).toBe("2025-06-28");
+    expect(lastRequest([{ requested_at: null }])).toBeNull();
+  });
+  it("maakt van een Instagramnaam of profieladres dezelfde naam en link", () => {
+    const expected = { handle: "anjadeligter", href: "https://www.instagram.com/anjadeligter/" };
+    expect(instagramProfile("https://www.instagram.com/anjadeligter?igsh=abc")).toEqual(expected);
+    expect(instagramProfile("@anjadeligter")).toEqual(expected);
+    expect(instagramProfile("")).toBeNull();
+  });
+});

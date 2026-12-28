@@ -8,7 +8,7 @@ import {
 } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Check, FileText, Plus } from "lucide-react";
 import {
   applyHQDownloadSuggestions,
   deleteHQDownload,
@@ -20,7 +20,13 @@ import {
 } from "@/lib/hq-leads.functions";
 import {
   downloadSchema,
+  instagramProfile,
+  lastContact,
+  lastRequest,
+  leadGroups,
   leadStatuses,
+  leadViewLabels,
+  leadViews,
   NO_DOWNLOAD,
   warmths,
 } from "@/lib/hq-leads";
@@ -48,10 +54,10 @@ const tabLabels: Record<Tab, string> = {
   overzicht: "Per download",
   koppeling: "Downloads en koppeling",
 };
-const keys = ["tab", "q", "status", "warmte", "download", "opvolgen"] as const;
+const keys = ["tab", "q", "status", "warmte", "download", "opvolgen", "weergave"] as const;
 type Search = Partial<Record<(typeof keys)[number], string>>;
-const ALL_STATUS = "Alle statussen";
-const ALL_WARMTH = "Alle warmtes";
+const ALL_STATUS = "Alle fases";
+const ALL_WARMTH = "Alle statussen";
 const ALL_DOWNLOADS = "Alle downloads";
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function read(search: Search) {
@@ -187,6 +193,16 @@ function Leads() {
   );
 }
 
+const warmthDot: Record<string, string> = {
+  Koud: "bg-primary",
+  Lauw: "bg-secondary",
+  Warm: "bg-sunflower",
+  Heet: "bg-olive",
+};
+const chip =
+  "inline-block max-w-[220px] truncate rounded-md border border-border px-2 py-0.5 text-xs";
+const cell = "px-3 py-3 align-top";
+
 function LeadList() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -203,6 +219,11 @@ function LeadList() {
   };
   const names = new Map(data.downloads.map((d) => [d.id, d.name]));
   const downloadName = filters.download ? names.get(filters.download) : undefined;
+  const view = leadViews.find((v) => v === search.weergave) ?? "tabel";
+  const groups = leadGroups(data.leads, view);
+  const shown = groups.reduce((n, g) => n + g.leads.length, 0);
+  const viewClass = (active: boolean) =>
+    `rounded-md border px-3 py-2 text-sm ${active ? "border-primary" : "border-border"}`;
   return (
     <>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 rounded-md border border-border bg-card p-5">
@@ -229,18 +250,18 @@ function LeadList() {
         </form>
         <HQSelect
           label="Status"
-          value={filters.status ?? ALL_STATUS}
-          options={[ALL_STATUS, ...leadStatuses]}
-          onChange={(v) => go({ status: v === ALL_STATUS ? "" : v })}
-        />
-        <HQSelect
-          label="Warmte"
           value={filters.warmth ?? ALL_WARMTH}
           options={[ALL_WARMTH, ...warmths]}
           onChange={(v) => go({ warmte: v === ALL_WARMTH ? "" : v })}
         />
         <HQSelect
-          label="Download"
+          label="Fase"
+          value={filters.status ?? ALL_STATUS}
+          options={[ALL_STATUS, ...leadStatuses]}
+          onChange={(v) => go({ status: v === ALL_STATUS ? "" : v })}
+        />
+        <HQSelect
+          label="Aanvraag"
           value={downloadName ?? ALL_DOWNLOADS}
           options={[ALL_DOWNLOADS, ...data.downloads.map((d) => d.name)]}
           onChange={(v) =>
@@ -248,67 +269,163 @@ function LeadList() {
           }
         />
       </div>
-      <div className="flex flex-wrap gap-2 items-center text-sm">
+      <nav aria-label="Weergaven van de leadlijst" className="flex flex-wrap gap-2 items-center">
+        {leadViews.map((v) => (
+          <Link
+            key={v}
+            to={hqLink("/admin/leads", {
+              ...search,
+              weergave: v === "tabel" ? undefined : v,
+              opvolgen: undefined,
+            })}
+            aria-current={v === view && !filters.due ? "page" : undefined}
+            className={viewClass(v === view && !filters.due)}
+          >
+            {leadViewLabels[v]}
+          </Link>
+        ))}
         <Link
-          to={hqLink("/admin/leads", { ...search, opvolgen: filters.due ? undefined : "ja" })}
-          aria-pressed={filters.due}
-          className={`rounded-md border px-3 py-2 ${filters.due ? "border-primary" : "border-border"}`}
+          to={hqLink("/admin/leads", { ...search, weergave: undefined, opvolgen: "ja" })}
+          aria-current={filters.due ? "page" : undefined}
+          className={viewClass(filters.due)}
         >
-          Alleen op te volgen
+          Nu contact nodig
         </Link>
-        <span>
-          {data.leads.length} {data.leads.length === 1 ? "lead" : "leads"}
+        <span className="text-sm">
+          {shown} {shown === 1 ? "lead" : "leads"}
         </span>
-      </div>
-      {data.leads.length ? (
-        <ul className="rounded-md border border-border bg-card divide-y divide-border">
-          {data.leads.map((lead) => (
-            <li
-              key={lead.id}
-              className="p-4 text-sm grid sm:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_90px_130px] gap-x-4 gap-y-1"
+      </nav>
+      {shown ? (
+        groups.map((group) => (
+          <section key={group.title ?? "alle"} className="space-y-2">
+            {group.title && (
+              <h2 className="font-serif text-xl flex items-center gap-2">
+                <span
+                  aria-hidden
+                  className={`size-2.5 rounded-full ${warmthDot[group.title] ?? "bg-border"}`}
+                />
+                {group.title} ({group.leads.length})
+              </h2>
+            )}
+            <div
+              className="overflow-x-auto rounded-md border border-border bg-card"
+              role="region"
+              aria-label={group.title ? `Leads met status ${group.title}` : "Leadlijst"}
+              tabIndex={0}
             >
-              <div className="min-w-0">
-                <Link
-                  to={`/admin/leads/${lead.id}`}
-                  className="underline break-words"
-                >
-                  {lead.name}
-                </Link>
-                <p className="text-xs break-words">
-                  {[lead.email, lead.instagram && `@${lead.instagram}`]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-              </div>
-              <p className="text-xs sm:text-sm break-words">
-                {lead.hq_lead_downloads.length
-                  ? lead.hq_lead_downloads
-                      .map(
-                        (d) =>
-                          `${names.get(d.download_id) ?? "Download"} (${d.requested_at ? formatDate(d.requested_at) : "datum onbekend"})`,
-                      )
-                      .join(", ")
-                  : lead.source}
-              </p>
-              <span>{lead.warmth}</span>
-              <span>
-                {lead.status === "Open"
-                  ? lead.due
-                    ? lead.follow_up
-                      ? `Opvolgen: ${formatDate(lead.follow_up)}`
-                      : "Opvolgen"
-                    : lead.follow_up
-                      ? `Vanaf ${formatDate(lead.follow_up)}`
-                      : "Open"
-                  : lead.status}
-              </span>
-            </li>
-          ))}
-        </ul>
+              <table data-testid="lead-table" className="w-full min-w-[1500px] text-sm">
+                <thead>
+                  <tr className="text-left border-b border-border hq-label">
+                    <th className={`${cell} font-normal`}>Type</th>
+                    <th className={`${cell} font-normal sticky left-0 bg-card`}>Naam</th>
+                    <th className={`${cell} font-normal`}>E-mail</th>
+                    <th className={`${cell} font-normal`}>Instagram</th>
+                    <th className={`${cell} font-normal`}>Aanvragen</th>
+                    <th className={`${cell} font-normal`}>Aankopen</th>
+                    <th className={`${cell} font-normal`}>Laatste contactmoment</th>
+                    <th className={`${cell} font-normal`}>Laatste aankoop</th>
+                    <th className={`${cell} font-normal`}>Laatste aanvraag</th>
+                    <th className={`${cell} font-normal`}>Status</th>
+                    <th className={`${cell} font-normal`}>Lead voor aanbod</th>
+                    <th className={`${cell} font-normal`}>Contactmomenten</th>
+                    <th className={`${cell} font-normal`}>Gearchiveerd</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {group.leads.map((lead) => {
+                    const contact = lastContact(lead.hq_lead_contacts);
+                    const request = lastRequest(lead.hq_lead_downloads);
+                    const count = lead.hq_lead_contacts.length;
+                    const insta = instagramProfile(lead.instagram);
+                    return (
+                      <tr key={lead.id}>
+                        <td className={cell}>
+                          <span className={chip}>{lead.kind ?? "Lead"}</span>
+                        </td>
+                        <td className={`${cell} sticky left-0 bg-card max-w-[200px]`}>
+                          <Link
+                            to={`/admin/leads/${lead.id}`}
+                            className="inline-flex items-start gap-1.5 underline break-words"
+                          >
+                            <FileText size={15} className="mt-0.5 shrink-0" aria-hidden />
+                            {lead.name}
+                          </Link>
+                        </td>
+                        <td className={`${cell} max-w-[220px] break-words`}>{lead.email}</td>
+                        <td className={`${cell} max-w-[180px] break-words`}>
+                          {insta && (
+                            <a href={insta.href} target="_blank" rel="noreferrer" className="underline">
+                              @{insta.handle}
+                            </a>
+                          )}
+                        </td>
+                        <td className={cell}>
+                          <div className="flex flex-col items-start gap-1">
+                            {lead.hq_lead_downloads.map((d) => (
+                              <span key={d.download_id} className={chip}>
+                                {names.get(d.download_id) ?? "Download"}
+                              </span>
+                            ))}
+                          </div>
+                        </td>
+                        <td className={cell}>
+                          <div className="flex flex-col items-start gap-1">
+                            {lead.bought.map((b) => (
+                              <span key={b} className={chip}>
+                                {b}
+                              </span>
+                            ))}
+                          </div>
+                        </td>
+                        <td className={`${cell} whitespace-nowrap`}>
+                          {contact && formatDate(contact.contact_date)}
+                        </td>
+                        <td className={`${cell} whitespace-nowrap`}>
+                          {lead.last_bought && formatDate(lead.last_bought)}
+                        </td>
+                        <td className={`${cell} whitespace-nowrap`}>
+                          {request && formatDate(request)}
+                        </td>
+                        <td className={cell}>
+                          <span className={`${chip} inline-flex items-center gap-1.5`}>
+                            <span
+                              aria-hidden
+                              className={`size-2 rounded-full ${warmthDot[lead.warmth] ?? "bg-border"}`}
+                            />
+                            {lead.warmth}
+                          </span>
+                          {lead.due && <p className="mt-1 text-xs">Nu contact nodig</p>}
+                        </td>
+                        <td className={cell}>{lead.interest}</td>
+                        <td className={cell}>
+                          {contact && (
+                            <Link to={`/admin/leads/${lead.id}`} className="underline">
+                              Contact via {contact.channel}
+                              {count > 1 ? ` (+${count - 1})` : ""}
+                            </Link>
+                          )}
+                        </td>
+                        <td className={cell}>
+                          {lead.status === "Afgesloten" ? (
+                            <span className="inline-flex items-center gap-1">
+                              <Check size={15} aria-hidden />
+                              Ja
+                            </span>
+                          ) : null}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ))
       ) : (
         <p className="rounded-md border border-border bg-card p-5 text-sm">
-          Geen leads gevonden. Voeg er een toe, of koppel je MailBlue-tags bij
-          “Downloads en koppeling”.
+          {view === "hormonen" || view === "darmen" || view === "bloedsuiker"
+            ? "Nog geen leads voor dit aanbod. Open een lead en kies daar voor welk aanbod die interesse heeft."
+            : "Geen leads gevonden. Voeg er een toe, of koppel je MailBlue-tags bij “Downloads en koppeling”."}
         </p>
       )}
     </>
