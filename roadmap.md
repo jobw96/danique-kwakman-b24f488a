@@ -10,7 +10,7 @@
 - [x] Danique HQ fase 2: taken (dag/week/klant), automatische en aanpasbare checklists, klantentijdlijn, weekplanning, Vandaag met aandachtspunten en weekoverzicht; met Daniques account en een tijdelijke testklant gecontroleerd op computer en telefoon, testgegevens verwijderd.
 - [ ] Danique HQ fase 2: automatische weekplanning (zondagavond) en weekoverzicht (maandagochtend) starten pas na publiceren.
 - [x] Danique HQ fase 3: Financiën met Plug&Pay (alleen lezen): 50 bestaande bestellingen en 4 lopende termijnen opgehaald, per maand en per klant incl./excl. btw, mislukte betalingen bovenaan, potjes, vaste kosten, producten instellen, klantkaart en Vandaag; met Daniques account gecontroleerd op computer en telefoon, koppelen in een teruggedraaide proefdraai getest.
-- [ ] Danique HQ fase 3: Danique stelt haar producten in, vult de webhooksleutel in, publiceert en maakt de koppelingen in Plug&Pay aan; daarna wacht fase 4 op haar test en expliciet akkoord.
+- [ ] Danique HQ fase 3: webhooksleutel ingevuld en ontvangst getest met een proefmelding; Danique stelt haar producten in, publiceert en maakt de koppelingen in Plug&Pay aan; daarna wacht fase 4 op haar test en expliciet akkoord.
 
 - [x] Vier trajectpagina’s: bovenaan ook “Start hier direct!” naast de kennismakingsknop; juiste bestellinks en onderste knoppen gecontroleerd op telefoon en computer
 
