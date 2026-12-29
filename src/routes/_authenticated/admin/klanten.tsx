@@ -235,41 +235,7 @@ function Clients() {
           </div>
         ) : (
           <div data-testid="client-list">
-            <div className="hidden overflow-x-auto rounded-md border border-border bg-card md:block">
-              <table className="w-full min-w-[980px] border-collapse text-left text-sm text-foreground" data-testid="client-list-table">
-                <thead className="border-b border-border">
-                  <tr>
-                    <th scope="col" className="px-4 py-3 font-medium">Naam</th>
-                    <th scope="col" className="px-4 py-3 font-medium">Status</th>
-                    <th scope="col" className="px-4 py-3 font-medium">Traject</th>
-                    <th scope="col" className="px-4 py-3 font-medium">Periode</th>
-                    <th scope="col" className="px-4 py-3 font-medium">Voortgang</th>
-                    <th scope="col" className="px-4 py-3 font-medium">Volgende stap</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {clientRows.map((row) => {
-                    const purchase = row.purchase;
-                    const itemProgress = progressForPurchases(row.purchases, progress);
-                    return (
-                      <tr key={`${row.client.id}-${purchase?.offer ?? "geen"}`} className="align-middle" data-testid="client-list-row">
-                        <td className="px-4 py-4">
-                          <Link to={`/admin/klanten/${row.client.id}`} className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-primary">
-                            {row.client.name}
-                          </Link>
-                        </td>
-                        <td className="px-4 py-4"><StatusBadge status={row.client.status} /></td>
-                        <td className="px-4 py-4">{purchase ? offerLabel(purchase.offer) : "Geen traject"}</td>
-                        <td className="px-4 py-4 whitespace-nowrap">{purchase ? compactPeriod(purchase.start_date, purchase.end_date, true) : "—"}</td>
-                        <td className="px-4 py-4">{purchase ? <ProgressBar progress={itemProgress} /> : "—"}</td>
-                        <td className="max-w-64 px-4 py-4">{purchase ? nextStep(itemProgress) : "—"}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-            <div className="space-y-3 md:hidden" data-testid="client-list-cards">
+            <div data-testid="client-cards" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
               {clientRows.map((row) => {
                 const purchase = row.purchase;
                 const itemProgress = progressForPurchases(row.purchases, progress);
@@ -277,7 +243,7 @@ function Clients() {
                   <Link
                     key={`${row.client.id}-${purchase?.offer ?? "geen"}`}
                     to={`/admin/klanten/${row.client.id}`}
-                    className="block rounded-md border border-border bg-card p-4 text-foreground transition-colors hover:border-primary"
+                    className="group flex h-full flex-col rounded-md border border-border bg-card p-4 text-foreground transition-colors hover:border-primary"
                     data-testid="client-list-row"
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -287,21 +253,21 @@ function Clients() {
                       </div>
                       <StatusBadge status={row.client.status} />
                     </div>
-                    <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-                      <div className="min-w-0">
+                    <dl className="mt-4 space-y-3 text-sm">
+                      <div>
                         <dt className="text-foreground/70">Periode</dt>
                         <dd className="mt-1">{purchase ? compactPeriod(purchase.start_date, purchase.end_date, true) : "—"}</dd>
                       </div>
-                      <div className="min-w-0">
+                      <div>
                         <dt className="text-foreground/70">Voortgang</dt>
                         <dd className="mt-1">{purchase ? <ProgressBar progress={itemProgress} /> : "—"}</dd>
                       </div>
-                      <div className="col-span-2">
+                      <div>
                         <dt className="text-foreground/70">Volgende stap</dt>
                         <dd className="mt-1">{purchase ? nextStep(itemProgress) : "—"}</dd>
                       </div>
                     </dl>
-                    <div className="mt-4 flex items-center justify-end gap-1 text-sm text-primary-deep">
+                    <div className="mt-auto flex items-center justify-end gap-1 pt-4 text-sm text-primary-deep">
                       Bekijk klant
                       <ArrowUpRight size={15} aria-hidden="true" />
                     </div>
