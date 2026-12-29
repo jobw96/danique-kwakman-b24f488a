@@ -32,7 +32,7 @@ const groups = [
   {
     label: "Plannen",
     items: [
-      { to: "/admin", label: "Vandaag", icon: CalendarDays },
+      { to: "/admin", label: "Home", icon: CalendarDays },
       { to: "/admin/weekplanning", label: "Weekplanning", icon: CalendarRange },
       { to: "/admin/weekoverzicht", label: "Weekoverzicht", icon: ClipboardList },
       { to: "/admin/jaaroverzicht", label: "Jaaroverzicht", icon: LayoutGrid },
