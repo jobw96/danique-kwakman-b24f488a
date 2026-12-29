@@ -10,6 +10,7 @@ import { ArrowUpRight, CalendarDays, Users, Wallet } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { AddTask, TaskList } from "@/components/hq/Tasks";
 import { QuickAdd } from "@/components/hq/Extras";
+import { HomePhotoStrip } from "@/components/hq/HomePhotoStrip";
 const summary = () =>
   queryOptions({
     queryKey: ["hq", "summary"],
@@ -58,6 +59,7 @@ function Today() {
   const week = mondayOf(day.today);
   return (
     <div className="space-y-6">
+      <HomePhotoStrip />
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div>
           <p className="hq-label mb-2">{formatDay(day.today)}</p>
