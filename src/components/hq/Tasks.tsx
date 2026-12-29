@@ -294,7 +294,7 @@ export function TaskList({
           return (
             <li
               key={t.id}
-              className="grid grid-cols-[auto_minmax(0,1fr)] sm:grid-cols-[auto_minmax(0,1fr)_auto] gap-x-3 gap-y-2 py-3 items-start"
+              className="grid grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-[auto_minmax(0,1fr)_140px_128px] gap-x-3 gap-y-2 py-3 items-start"
             >
               <button
                 type="button"
@@ -311,7 +311,7 @@ export function TaskList({
               >
                 {done && <Check size={14} />}
               </button>
-              <div className="min-w-0">
+              <div className="col-start-2 row-start-1 min-w-0">
                 <button
                   type="button"
                   className={`text-left text-sm break-words ${done ? "line-through text-muted-foreground" : ""}`}
@@ -328,28 +328,6 @@ export function TaskList({
                       {t.hq_clients.name}
                     </Link>
                   )}
-                  <label className="inline-flex items-center gap-1.5">
-                    <CalendarDays size={14} aria-hidden className="shrink-0" />
-                    <span className={showDate ? "" : "sr-only"}>Gepland</span>
-                    <input
-                      type="date"
-                      aria-label={`Geplande datum van ${t.title}`}
-                      title="Verplaats naar een andere dag"
-                      className="h-8 w-[140px] rounded-md border border-border bg-card px-2 text-xs focus:outline-2 focus:outline-primary disabled:opacity-50"
-                      value={t.planned_date}
-                      disabled={move.isPending}
-                      onChange={(e) => {
-                        const planned_date = e.target.value;
-                        if (
-                          !isDate(planned_date) ||
-                          planned_date === t.planned_date
-                        )
-                          return;
-                        setError("");
-                        move.mutate({ data: { id: t.id, planned_date } });
-                      }}
-                    />
-                  </label>
                   {t.deadline && (
                     <span>
                       Deadline {formatDate(t.deadline)}
@@ -360,7 +338,34 @@ export function TaskList({
                   {t.optional && <span>Optioneel</span>}
                 </p>
               </div>
-              <div className="col-start-2 sm:col-start-3">
+              <label className="col-start-2 row-start-2 col-span-2 flex flex-col items-start gap-1 sm:col-start-3 sm:row-start-1 sm:col-span-1">
+                <span
+                  className={
+                    showDate
+                      ? "inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground"
+                      : "sr-only"
+                  }
+                >
+                  <CalendarDays size={12} aria-hidden className="shrink-0" />
+                  Gepland
+                </span>
+                <input
+                  type="date"
+                  aria-label={`Geplande datum van ${t.title}`}
+                  title="Verplaats naar een andere dag"
+                  className="h-8 w-[140px] rounded-md border border-border bg-card px-2 text-xs focus:outline-2 focus:outline-primary disabled:opacity-50"
+                  value={t.planned_date}
+                  disabled={move.isPending}
+                  onChange={(e) => {
+                    const planned_date = e.target.value;
+                    if (!isDate(planned_date) || planned_date === t.planned_date)
+                      return;
+                    setError("");
+                    move.mutate({ data: { id: t.id, planned_date } });
+                  }}
+                />
+              </label>
+              <div className="col-start-3 row-start-1 sm:col-start-4">
                 <Select
                   value={t.status}
                   onValueChange={(next) =>
