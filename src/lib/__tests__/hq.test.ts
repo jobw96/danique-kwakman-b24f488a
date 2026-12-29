@@ -188,6 +188,7 @@ import {
   previousWeekStart,
   sortTasks,
   taskSchema,
+  taskMoveSchema,
   type HQPurchaseRow,
 } from "../hq";
 const row = (over: Partial<HQPurchaseRow> & { status?: string }): HQPurchaseRow => ({
@@ -221,6 +222,15 @@ describe("Danique HQ fase 2", () => {
     expect(
       taskSchema.safeParse({ ...task, planned_date: "2026-12-28" }).success,
     ).toBe(true);
+  });
+  it("verplaatst een taak met alleen een geldige nieuwe datum", () => {
+    const id = "00000000-0000-0000-0000-000000000001";
+    expect(
+      taskMoveSchema.safeParse({ id, planned_date: "2026-12-30" }).success,
+    ).toBe(true);
+    expect(taskMoveSchema.safeParse({ id, planned_date: "" }).success).toBe(
+      false,
+    );
   });
   it("zet afgeronde taken onderaan", () =>
     expect(

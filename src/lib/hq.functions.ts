@@ -11,6 +11,7 @@ import {
   statuses,
   clientViewStatuses,
   taskSchema,
+  taskMoveSchema,
   taskStatuses,
   checklistItemSchema,
   isDate,
@@ -294,6 +295,19 @@ export const saveHQTask = createServerFn({ method: "POST" })
       : context.supabase.from("hq_tasks").insert(data.task);
     const { data: row, error } = await query.select("id").single();
     if (error) throw new Error("De taak kon niet worden opgeslagen.");
+    return row;
+  });
+export const moveHQTask = createServerFn({ method: "POST" })
+  .middleware([requireHQ])
+  .inputValidator(taskMoveSchema)
+  .handler(async ({ context, data }) => {
+    const { data: row, error } = await context.supabase
+      .from("hq_tasks")
+      .update({ planned_date: data.planned_date })
+      .eq("id", data.id)
+      .select("id,planned_date")
+      .single();
+    if (error) throw new Error("De datum kon niet worden aangepast.");
     return row;
   });
 export const setHQTaskStatus = createServerFn({ method: "POST" })

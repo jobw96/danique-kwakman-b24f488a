@@ -292,6 +292,10 @@ export const taskSchema = z.object({
   estimate: z.enum(estimates).nullable(),
   status: z.enum(taskStatuses),
 });
+export const taskMoveSchema = z.object({
+  id: z.string().uuid(),
+  planned_date: z.string().refine(isDate, "Kies een geplande datum"),
+});
 export const checklistItemSchema = z.object({
   list: z.enum(checklistLists),
   title: z.string().trim().min(1, "Vul een stap in").max(160),

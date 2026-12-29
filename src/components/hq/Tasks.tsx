@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, Plus } from "lucide-react";
+import { CalendarDays, Check, Plus } from "lucide-react";
 import {
   deleteHQTask,
   listHQClientOptions,
+  moveHQTask,
   saveHQTask,
   setHQTaskStatus,
 } from "@/lib/hq.functions";
@@ -12,6 +13,7 @@ import {
   dutchToday,
   estimates,
   formatDate,
+  isDate,
   sortTasks,
   taskSchema,
   taskStatuses,
@@ -277,6 +279,11 @@ export function TaskList({
     onSuccess: () => cache.invalidateQueries({ queryKey: ["hq"] }),
     onError: (e) => setError(e.message),
   });
+  const move = useMutation({
+    mutationFn: useServerFn(moveHQTask),
+    onSuccess: () => cache.invalidateQueries({ queryKey: ["hq"] }),
+    onError: (e) => setError(e.message),
+  });
   if (!tasks.length) return <p className="text-sm">{empty}</p>;
   return (
     <>
@@ -321,7 +328,28 @@ export function TaskList({
                       {t.hq_clients.name}
                     </Link>
                   )}
-                  {showDate && <span>Gepland {formatDate(t.planned_date)}</span>}
+                  <label className="inline-flex items-center gap-1.5">
+                    <CalendarDays size={14} aria-hidden className="shrink-0" />
+                    <span className={showDate ? "" : "sr-only"}>Gepland</span>
+                    <input
+                      type="date"
+                      aria-label={`Geplande datum van ${t.title}`}
+                      title="Verplaats naar een andere dag"
+                      className="h-8 w-[140px] rounded-md border border-border bg-card px-2 text-xs focus:outline-2 focus:outline-primary disabled:opacity-50"
+                      value={t.planned_date}
+                      disabled={move.isPending}
+                      onChange={(e) => {
+                        const planned_date = e.target.value;
+                        if (
+                          !isDate(planned_date) ||
+                          planned_date === t.planned_date
+                        )
+                          return;
+                        setError("");
+                        move.mutate({ data: { id: t.id, planned_date } });
+                      }}
+                    />
+                  </label>
                   {t.deadline && (
                     <span>
                       Deadline {formatDate(t.deadline)}
