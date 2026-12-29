@@ -136,3 +136,4 @@
 
 - [x] Danique HQ: op alle pagina’s herhalende HQ-labels, algemene uitlegregels en dubbele beschrijvingen verwijderd; functionele meldingen, aantallen en instelstappen behouden.
 - [x] Danique HQ: klantentijdlijn als Notion-achtige balkenweergave met maandkoppen, dagcijfers, rode vandaaglijn, klantnaam, status, datums en aanbod; desktop, mobiel en jaarweergave gecontroleerd.
+- [x] Danique HQ klantenpagina: één zichtbaar traject per klant, tabel met Naam, Status, Traject, Periode met jaartal, Voortgang en Volgende stap, zoeken, gekleurde statuslabels en mobiele kaarten; dubbele import- en Plug&Pay-regels behouden; 130 tests en desktop/mobiel gecontroleerd.

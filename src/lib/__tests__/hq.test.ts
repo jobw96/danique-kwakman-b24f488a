@@ -12,6 +12,8 @@ import {
   collaborationRows,
   collaborationStatus,
   compactPeriod,
+  clientListRows,
+  progressForPurchases,
 } from "../hq";
 const purchase = {
   client_id: "00000000-0000-4000-8000-000000000000",
@@ -33,6 +35,7 @@ describe("Danique HQ bedrijfsregels", () => {
   });
   it("toont compacte periodes zonder ontbrekende datums te verzinnen", () => {
     expect(compactPeriod("2027-01-03", "2027-04-03")).toBe("3 jan - 3 april");
+    expect(compactPeriod("2027-01-03", "2027-04-03", true)).toBe("3 jan 2027 - 3 april 2027");
     expect(compactPeriod("2026-12-03", "2027-04-03")).toBe("3 dec 2026 - 3 april 2027");
     expect(compactPeriod("2027-01-03", null)).toBe("Vanaf 3 jan");
     expect(compactPeriod(null, "2027-04-03")).toBe("Tot 3 april");
@@ -49,6 +52,28 @@ describe("Danique HQ bedrijfsregels", () => {
     const newer = { ...purchase, id: "d", start_date: "2027-06-01", hq_clients: { name: "Aap", status: "Actief" } };
     const undated = { ...purchase, id: "e", start_date: null, hq_clients: { name: "Mim", status: "Actief" } };
     expect(collaborationRows([older, undated, newer], "").map((p) => p.id)).toEqual(["d", "c", "e"]);
+  });
+  it("toont hetzelfde traject één keer per klant en sorteert op startdatum", () => {
+    const client = { id: "client-a", name: "Amber", status: "Actief" };
+    const other = { id: "client-b", name: "Bert", status: "Nieuw" };
+    const imported = { ...purchase, id: "imported", client_id: client.id, start_date: "2026-12-21", hq_clients: { name: client.name, status: client.status } };
+    const order = { ...imported, id: "order", start_date: null, end_date: null };
+    const newer = { ...imported, id: "newer", client_id: other.id, start_date: "2027-01-03", hq_clients: { name: other.name, status: other.status } };
+    const rows = clientListRows([client, other], [imported, order, newer]);
+    expect(rows.map((row) => row.purchase?.id)).toEqual(["newer", "imported"]);
+    expect(rows[1]?.purchases.map((row) => row.id)).toEqual(["imported", "order"]);
+  });
+  it("houdt een klant zonder traject in de lijst en kiest een beschikbare checklist", () => {
+    const client = { id: "client-a", name: "Amber", status: "Actief" };
+    expect(clientListRows([client], [])).toEqual([{ client, purchase: null, purchases: [] }]);
+    const first = { ...purchase, id: "dated", hq_clients: { name: client.name, status: client.status } };
+    const second = { ...first, id: "with-progress", start_date: null };
+    const progress = [
+      { purchase_id: "with-progress", done: 3, total: 18 },
+      { purchase_id: "dated", done: 1, total: 18 },
+    ];
+    expect(progressForPurchases([first, second], progress)?.purchase_id).toBe("dated");
+    expect(progressForPurchases([second], progress)?.done).toBe(3);
   });
   it("neemt nieuwe klanten mee in actieve klanten en toont iedereen bij alle klanten", () => {
     expect(clientViewStatuses("Actieve klanten")).toEqual(["Nieuw", "Actief"]);

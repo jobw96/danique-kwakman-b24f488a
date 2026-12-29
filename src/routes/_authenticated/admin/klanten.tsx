@@ -2,9 +2,9 @@ import { offerLabel } from "@/lib/hq-import";
 import { createFileRoute, Link as PageLink } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Plus, Upload, ArrowUpRight, CalendarRange, FileText, LayoutGrid } from "lucide-react";
+import { Plus, Upload, ArrowUpRight, CalendarRange, LayoutGrid } from "lucide-react";
 import { listHQClients, getHQTimeline } from "@/lib/hq.functions";
-import { hqHead, offers, statuses, clientViews, collaborationRows, collaborationStatus, compactPeriod } from "@/lib/hq";
+import { hqHead, offers, statuses, clientViews, collaborationRows, collaborationStatus, compactPeriod, clientListRows, progressForPurchases } from "@/lib/hq";
 import { Link } from "@/lib/router-compat";
 import { HQSelect, inputClass, buttonClass } from "@/components/hq/Controls";
 import { ClientForm } from "@/components/hq/ClientForm";
@@ -23,6 +23,38 @@ function ProgressLine({ progress }: { progress: Progress | undefined }) {
       {progress.next ? ` · Volgende: ${progress.next.title}` : " · afgerond"}
     </p>
   );
+}
+const statusStyles: Record<string, string> = {
+  Nieuw: "bg-sunflower",
+  Actief: "bg-primary",
+  Nazorg: "bg-olive",
+  Gearchiveerd: "bg-secondary",
+};
+function StatusBadge({ status }: { status: string }) {
+  return <span className={`inline-flex rounded-md px-2 py-1 text-xs text-foreground ${statusStyles[status] ?? "bg-secondary"}`}>{status}</span>;
+}
+function ProgressBar({ progress }: { progress: Progress | undefined }) {
+  if (!progress) return <span className="text-sm text-foreground/70">Geen checklist</span>;
+  const percentage = progress.total > 0 ? Math.min(100, Math.round((progress.done / progress.total) * 100)) : 0;
+  return (
+    <div className="flex min-w-0 items-center gap-2">
+      <div
+        className="h-2 w-20 shrink-0 overflow-hidden rounded-full bg-muted sm:w-24"
+        role="progressbar"
+        aria-label={`Voortgang: ${progress.done} van ${progress.total}`}
+        aria-valuemin={0}
+        aria-valuemax={progress.total}
+        aria-valuenow={progress.done}
+      >
+        <div className="h-full bg-primary" style={{ width: `${percentage}%` }} />
+      </div>
+      <span className="shrink-0 text-sm text-foreground">{progress.done}/{progress.total}</span>
+    </div>
+  );
+}
+function nextStep(progress: Progress | undefined) {
+  if (!progress) return "Geen checklist";
+  return progress.next?.title ?? "Checklist afgerond";
 }
 import {
   Dialog,
@@ -104,6 +136,7 @@ function Clients() {
   const rows = collaborationRows(timeline.purchases, deps.q, deps.offer).filter((p) => selectedCollaborationStatus === "Alle samenwerkingen" || collaborationStatus(p, timeline.today) === selectedCollaborationStatus);
   const collaborationPage = Math.min(Math.max(1, Math.floor(search.collaborationsPage ?? 1)), Math.max(1, Math.ceil(rows.length / 12)));
   const visibleCollaborations = rows.slice((collaborationPage - 1) * 12, collaborationPage * 12);
+  const clientRows = clientListRows(data.clients, timeline.purchases, deps.offer);
   const [query, setQuery] = useState(search.q ?? "");
   const [modal, setModal] = useState<"new" | "import" | null>(null);
   return (
@@ -138,12 +171,14 @@ function Clients() {
             });
           }}
         >
-          <label htmlFor="customer-search" className="text-sm">
-            Zoek op naam
+          <label htmlFor="customer-search" className="text-sm text-foreground">
+            Zoek klant
           </label>
           <div className="flex gap-2">
             <input
               id="customer-search"
+              type="search"
+              placeholder="Zoek op naam"
               className={inputClass}
               value={query}
               maxLength={120}
@@ -199,31 +234,81 @@ function Clients() {
             <p>Voeg je eerste klant toe of pas je filters aan.</p>
           </div>
         ) : (
-          <div data-testid="client-cards" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-            {data.clients.map((c) => (
-              <Link
-                key={c.id}
-                to={`/admin/klanten/${c.id}`}
-                className="group bg-card border border-border rounded-md p-4 grid grid-cols-[minmax(0,1fr)_auto] gap-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-start gap-2">
-                    <FileText size={16} className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                    <h3 className="text-base break-words">{c.name}</h3>
-                  </div>
-                  <div className="mt-3 space-y-2">
-                    {collaborationRows(timeline.purchases.filter((p) => p.client_id === c.id), "", deps.offer).map((p) => <div key={p.id} className="text-xs text-muted-foreground"><p>{offerLabel(p.offer)}</p><p className="mt-1" aria-label="Start- en einddatum">{compactPeriod(p.start_date, p.end_date)}</p><ProgressLine progress={progress.find((x) => x.purchase_id === p.id)} /></div>)}
-                  </div>
-                  {c.email && <p className="text-xs text-muted-foreground break-all mt-2">{c.email}</p>}
-                </div>
-                <div className="flex flex-col items-end justify-between gap-4">
-                  <span className="text-xs text-muted-foreground">
-                    {c.status}
-                  </span>
-                  <ArrowUpRight size={16} className="text-muted-foreground group-hover:text-foreground" aria-hidden="true" />
-                </div>
-              </Link>
-            ))}
+          <div data-testid="client-list">
+            <div className="hidden overflow-x-auto rounded-md border border-border bg-card md:block">
+              <table className="w-full min-w-[980px] border-collapse text-left text-sm text-foreground" data-testid="client-list-table">
+                <thead className="border-b border-border">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-medium">Naam</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Status</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Traject</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Periode</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Voortgang</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Volgende stap</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {clientRows.map((row) => {
+                    const purchase = row.purchase;
+                    const itemProgress = progressForPurchases(row.purchases, progress);
+                    return (
+                      <tr key={`${row.client.id}-${purchase?.offer ?? "geen"}`} className="align-middle" data-testid="client-list-row">
+                        <td className="px-4 py-4">
+                          <Link to={`/admin/klanten/${row.client.id}`} className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-primary">
+                            {row.client.name}
+                          </Link>
+                        </td>
+                        <td className="px-4 py-4"><StatusBadge status={row.client.status} /></td>
+                        <td className="px-4 py-4">{purchase ? offerLabel(purchase.offer) : "Geen traject"}</td>
+                        <td className="px-4 py-4 whitespace-nowrap">{purchase ? compactPeriod(purchase.start_date, purchase.end_date, true) : "—"}</td>
+                        <td className="px-4 py-4">{purchase ? <ProgressBar progress={itemProgress} /> : "—"}</td>
+                        <td className="max-w-64 px-4 py-4">{purchase ? nextStep(itemProgress) : "—"}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <div className="space-y-3 md:hidden" data-testid="client-list-cards">
+              {clientRows.map((row) => {
+                const purchase = row.purchase;
+                const itemProgress = progressForPurchases(row.purchases, progress);
+                return (
+                  <Link
+                    key={`${row.client.id}-${purchase?.offer ?? "geen"}`}
+                    to={`/admin/klanten/${row.client.id}`}
+                    className="block rounded-md border border-border bg-card p-4 text-foreground transition-colors hover:border-primary"
+                    data-testid="client-list-row"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="break-words text-base">{row.client.name}</h3>
+                        <p className="mt-1 text-sm">{purchase ? offerLabel(purchase.offer) : "Geen traject"}</p>
+                      </div>
+                      <StatusBadge status={row.client.status} />
+                    </div>
+                    <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                      <div className="min-w-0">
+                        <dt className="text-foreground/70">Periode</dt>
+                        <dd className="mt-1">{purchase ? compactPeriod(purchase.start_date, purchase.end_date, true) : "—"}</dd>
+                      </div>
+                      <div className="min-w-0">
+                        <dt className="text-foreground/70">Voortgang</dt>
+                        <dd className="mt-1">{purchase ? <ProgressBar progress={itemProgress} /> : "—"}</dd>
+                      </div>
+                      <div className="col-span-2">
+                        <dt className="text-foreground/70">Volgende stap</dt>
+                        <dd className="mt-1">{purchase ? nextStep(itemProgress) : "—"}</dd>
+                      </div>
+                    </dl>
+                    <div className="mt-4 flex items-center justify-end gap-1 text-sm text-primary-deep">
+                      Bekijk klant
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         )}
         <div className="flex gap-3 items-center mt-5">

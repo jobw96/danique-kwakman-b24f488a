@@ -421,11 +421,11 @@ export type HQPurchaseRow = {
 export function collaborationStatus(p: HQPurchaseRow, today: string): "Actief" | "Gearchiveerd" {
   return p.hq_clients.status === "Gearchiveerd" || (p.end_date !== null && p.end_date < today) ? "Gearchiveerd" : "Actief";
 }
-export function compactPeriod(start: string | null, end: string | null) {
+export function compactPeriod(start: string | null, end: string | null, withYear = false) {
   const months = ["jan", "feb", "maart", "april", "mei", "juni", "juli", "aug", "sep", "okt", "nov", "dec"];
   const short = (value: string) => {
     const [year, month, day] = value.slice(0, 10).split("-");
-    return `${Number(day)} ${months[Number(month) - 1]}${start && end && start.slice(0, 4) !== end.slice(0, 4) ? ` ${year}` : ""}`;
+    return `${Number(day)} ${months[Number(month) - 1]}${(withYear || (start && end && start.slice(0, 4) !== end.slice(0, 4))) ? ` ${year}` : ""}`;
   };
   if (start && end) return `${short(start)} - ${short(end)}`;
   if (start) return `Vanaf ${short(start)}`;
@@ -440,6 +440,58 @@ export function collaborationRows(purchases: HQPurchaseRow[], q: string, offer?:
     .filter((p) => !offer || p.offer === offer)
   .sort((a, b) => (b.start_date ?? "").localeCompare(a.start_date ?? "") ||
     a.hq_clients.name.localeCompare(b.hq_clients.name, "nl") || a.id.localeCompare(b.id));
+}
+export type HQClientListRow = {
+  client: { id: string; name: string; status: string };
+  purchase: HQPurchaseRow | null;
+  /** All same-offer purchases stay available for progress and the detail page. */
+  purchases: HQPurchaseRow[];
+};
+const compareClientPurchases = (a: HQPurchaseRow, b: HQPurchaseRow) =>
+  (b.start_date ?? "").localeCompare(a.start_date ?? "") ||
+  a.hq_clients.name.localeCompare(b.hq_clients.name, "nl") ||
+  a.id.localeCompare(b.id);
+/** One visible row per client and offer; duplicate purchase records are not changed. */
+export function clientListRows(
+  clients: { id: string; name: string; status: string }[],
+  purchases: HQPurchaseRow[],
+  offer?: string,
+): HQClientListRow[] {
+  const rows: HQClientListRow[] = [];
+  for (const client of clients) {
+    const grouped = new Map<string, HQPurchaseRow[]>();
+    for (const purchase of purchases) {
+      if (purchase.client_id !== client.id || (offer && purchase.offer !== offer)) continue;
+      grouped.set(purchase.offer, [...(grouped.get(purchase.offer) ?? []), purchase]);
+    }
+    if (!grouped.size) {
+      rows.push({ client, purchase: null, purchases: [] });
+      continue;
+    }
+    for (const group of grouped.values()) {
+      const ordered = [...group].sort(compareClientPurchases);
+      rows.push({ client, purchase: ordered[0] ?? null, purchases: ordered });
+    }
+  }
+  return rows.sort((a, b) =>
+    (b.purchase?.start_date ?? "").localeCompare(a.purchase?.start_date ?? "") ||
+    a.client.name.localeCompare(b.client.name, "nl") ||
+    (a.purchase?.offer ?? "").localeCompare(b.purchase?.offer ?? "", "nl") ||
+    a.client.id.localeCompare(b.client.id),
+  );
+}
+/** Prefer the dated row's checklist, falling back to another same-offer checklist. */
+export function progressForPurchases<T extends { purchase_id: string }>(
+  purchases: HQPurchaseRow[],
+  progress: T[],
+): T | undefined {
+  const byPurchase = new Map<string, T>();
+  for (const item of progress) byPurchase.set(item.purchase_id, item);
+  for (const purchase of purchases) {
+    const match = byPurchase.get(purchase.id);
+    if (match) return match;
+  }
+  return undefined;
 }
 export type Attention = {
   key: string;
