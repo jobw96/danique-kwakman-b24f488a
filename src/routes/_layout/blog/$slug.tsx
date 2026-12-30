@@ -24,6 +24,7 @@ export const Route = createFileRoute("/_layout/blog/$slug")({
       description: post.excerpt,
       ogType: "article",
       image: toAbsoluteUrl(post.image),
+      imageAlt: post.imageAlt ?? post.title,
       schemas: [
         {
           "@context": "https://schema.org",

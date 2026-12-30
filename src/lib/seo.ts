@@ -21,6 +21,7 @@ export interface SeoOptions {
   canonicalPath?: string;
   ogType?: "website" | "article";
   image?: string;
+  imageAlt?: string;
   robots?: string;
   /**
    * JSON-LD voor deze pagina. Hoort hier en niet in een Helmet-component:
@@ -126,6 +127,7 @@ export function seoHead({
   canonicalPath,
   ogType = "website",
   image = DEFAULT_IMAGE,
+  imageAlt = "Danique Kwakman, orthomoleculair therapeut",
   robots = "index, follow",
   schemas,
 }: SeoOptions) {
@@ -154,7 +156,7 @@ export function seoHead({
       { property: "og:image:type", content: "image/webp" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Danique Kwakman, orthomoleculair therapeut" },
+      { property: "og:image:alt", content: imageAlt },
       { property: "og:locale", content: "nl_NL" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: fullTitle },

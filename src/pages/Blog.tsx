@@ -9,6 +9,7 @@ import ontlastingSignalen from '@/assets/ontlasting-gezondheid-signalen.webp';
 import ontbijtjesCover from '@/assets/blog/hormoonproof-ontbijtjes.webp.asset.json';
 import chocoladeSmoothie from '@/assets/blog/chocolade-smoothie.webp.asset.json';
 import sensorPortret from '@/assets/bloedsuiker/danique-glucosesensor-portret.webp.asset.json';
+import bloedsuikerSignalen from '@/assets/blog/signalen-bloedsuiker-uit-balans.webp.asset.json';
 import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-koekjes.webp.asset.json';
 
 
@@ -25,12 +26,32 @@ export interface BlogPost {
   imageAlt?: string;
   /** Optionele croppositie voor de foto in het blogoverzicht */
   imagePosition?: string;
+  /** Optionele croppositie voor de hoofdafbeelding op de blogpagina */
+  imageDetailPosition?: string;
+  /** Afmetingen van de hoofdafbeelding, zodat de ruimte gereserveerd blijft */
+  imageWidth?: number;
+  imageHeight?: number;
   /** Optionele exacte title-tag zonder sitenaam-achtervoegsel */
   seoTitle?: string;
   /** Optionele tekst 'Laatst bijgewerkt' bovenaan de blog */
   updated?: string;
 }
 export const BLOG_POSTS: BlogPost[] = [{
+  id: '10',
+  slug: 'signalen-bloedsuiker-uit-balans',
+  title: '5 signalen dat je bloedsuikerspiegel uit balans is',
+  seoTitle: '5 signalen dat je bloedsuiker uit balans is | Danique Kwakman',
+  excerpt: 'Schommelt je bloedsuiker? Lees 5 signalen dat je bloedsuikerspiegel uit balans kan zijn, wat erachter zit en wat je er zelf aan kunt doen.',
+  image: bloedsuikerSignalen.url,
+  imageAlt: 'Houten tafel met verschillende kleurrijke maaltijden, ontbijtbowls en koppen koffie',
+  imagePosition: 'object-[50%_45%]',
+  imageDetailPosition: 'object-[50%_45%]',
+  imageWidth: 1200,
+  imageHeight: 1797,
+  date: '6 januari 2027',
+  readTime: '6 min',
+  category: 'Voeding'
+}, {
   id: '9',
   slug: 'bloedsuikerspiegel-uitgelegd',
   title: 'Je bloedsuikerspiegel uitgelegd',
@@ -145,7 +166,7 @@ const Blog: React.FC = () => {
                 <div className="bg-card rounded-xl overflow-hidden border border-border/50 h-full flex flex-col">
                   {/* Image */}
                   <div className="relative h-60 overflow-hidden">
-                    <m.img loading="lazy" decoding="async" src={post.image} alt={post.title} className={`w-full h-full object-cover ${post.imagePosition ?? 'object-top'}`} whileHover={{
+                    <m.img loading="lazy" decoding="async" src={post.image} alt={post.imageAlt ?? post.title} width={post.imageWidth} height={post.imageHeight} className={`w-full h-full object-cover ${post.imagePosition ?? 'object-top'}`} whileHover={{
                   scale: 1.05
                 }} transition={{
                   duration: 0.6,

@@ -12,6 +12,7 @@ import bristolStoolChart from '@/assets/bristol-stool-chart.webp';
 
 // ISO publish dates per slug (for Article schema)
 export const POST_DATES: Record<string, string> = {
+  'signalen-bloedsuiker-uit-balans': '2027-01-06',
   'darmen-gezond-houden-5-tips': '2026-06-29',
   'wat-je-ontlasting-zegt-over-je-gezondheid': '2026-07-07',
   'hormoonproof-darmvriendelijke-ontbijtjes': '2026-08-09',
@@ -30,6 +31,121 @@ function KennismakingLink({ children }: { children: React.ReactNode }) {
 const BLOG_CONTENT: Record<string, {
   content: React.ReactNode;
 }> = {
+  'signalen-bloedsuiker-uit-balans': {
+    content: <>
+        <p className="lead">
+          Na je lunch kak je helemaal in en een uur later heb je zin in iets zoets en als je een maaltijd overslaat, word je chagrijnig en trillerig.
+        </p>
+        <p>
+          Dat hoort er niet zomaar bij. Je lichaam geeft signalen af en je bloedsuiker is een van de dingen die hierin meespelen. In deze blog deel ik vijf signalen die kunnen wijzen op een bloedsuiker die flink op en neer gaat.
+        </p>
+
+        <h2>Wat gebeurt er als je bloedsuiker schommelt?</h2>
+        <p>
+          Als je eet, stijgt je bloedsuiker. Je lichaam maakt dan insuline aan, zodat de suiker uit je bloed in je cellen kan komen. Eet je veel snelle koolhydraten, zoals brood, zoetigheid of pasta zonder iets erbij, dan stijgt je bloedsuiker snel en daalt hij daarna ook snel weer.
+        </p>
+        <p>
+          Die daling voel je en kan zich uiten in energiedips, honger, prikkelbaarheid en een wazig hoofd. Bij de meeste mensen blijft dit binnen gezonde grenzen, maar voor veel vrouwen kan dit meespelen bij hormonale disbalans en vermoeidheid.
+        </p>
+        <p>5 signalen dat je bloedsuikerspiegel uit balans is:</p>
+
+        <h2>1: een dip na het eten</h2>
+        <p>
+          Je voelt je na je lunch slaperig, zwaar en futloos. Vooral na een maaltijd met veel brood, pasta of rijst kun je zin hebben in een dutje.
+        </p>
+        <p>
+          Een kleine dip in de middag is normaal. Maar komt het elke dag terug en is het zo erg dat je achter je laptop bijna in slaap valt? Dan mag je best verder kijken.
+        </p>
+
+        <h2>2: cravings en snel weer honger</h2>
+        <p>
+          Je hebt trek in iets zoets, ook al heb je net gegeten. Of je hebt binnen een paar uur na een maaltijd alweer honger.
+        </p>
+        <p>
+          Je lichaam kan dan om snelle energie vragen, bijvoorbeeld doordat je bloedsuiker is gezakt. Als je dit herkent, is het slim om te kijken naar de opbouw van je maaltijden.
+        </p>
+
+        <h2>3: trillerig of prikkelbaar als je een maaltijd overslaat</h2>
+        <p>
+          Je wordt chagrijnig, trillerig of misselijk als je een tijd niet eet en je voelt je snel hangry.
+        </p>
+        <p>
+          Dit kan erop wijzen dat je bloedsuiker snel daalt als je een tijd niet eet. Het kan ook andere oorzaken hebben, zoals stress of te weinig slaap. Heb je heftige klachten, zoals sterk zweten, trillen of een flauw gevoel? Laat het dan onderzoeken, want dat kan een andere oorzaak hebben.
+        </p>
+
+        <h2>4: 's nachts wakker worden of moe wakker worden</h2>
+        <p>
+          Je wordt 's nachts wakker, vaak rond dezelfde tijd of je wordt moe wakker ondanks genoeg slaap.
+        </p>
+        <p>
+          Bij sommige mensen kan een daling van de bloedsuiker in de nacht daarbij een rol spelen, vooral na een late maaltijd of alcohol.
+        </p>
+
+        <h2>5: een wazig hoofd en moeite met focussen</h2>
+        <p>
+          Je zoekt naar woorden, kunt je niet concentreren en je hoofd voelt als watten, vooral na het eten of tussen de maaltijden door.
+        </p>
+        <p>
+          Je hersenen gebruiken veel energie en ze zijn gevoelig voor schommelingen in je bloedsuiker.
+        </p>
+
+        <h2>Hoe herken je of het echt je bloedsuiker is?</h2>
+        <p>
+          Dat kun je niet alleen aan je klachten zien. Dezelfde klachten komen ook voor bij bijvoorbeeld een ijzertekort, een schildklierprobleem, slaaptekort of stress. Daarom is het slim om je klachten te bekijken in samenhang.
+        </p>
+        <p>
+          Wil je zien hoe jouw bloedsuiker reageert op eten en stress? Dan kan een glucosesensor een mooie aanvulling zijn om inzicht te krijgen in hoe je glucose gedurende de dag en nacht verloopt.
+        </p>
+
+        <h2>Wat kun je zelf doen voor een stabielere bloedsuiker?</h2>
+        <p>
+          <strong>Eet regelmatig en bouw je maaltijden slim op.</strong> Combineer koolhydraten altijd met eiwitten, vezels en gezonde vetten, zodat je bloedsuiker rustiger stijgt.
+        </p>
+        <p>
+          <strong>Begin je dag met een ontbijt met eiwitten.</strong> Dat legt een stabielere basis voor de rest van je dag. Inspiratie vind je in mijn <Link to="/blog/hormoonproof-darmvriendelijke-ontbijtjes">hormoonproof ontbijtjes</Link>.
+        </p>
+        <p>
+          <strong>Beweeg na het eten.</strong> Een wandeling van 10 minuten helpt je spieren om suiker uit je bloed op te nemen.
+        </p>
+        <p>
+          <strong>Slaap genoeg en let op stress.</strong> Te weinig slaap en veel stress kunnen je lichaam minder gevoelig maken voor insuline.
+        </p>
+        <p>
+          <strong>Wees voorzichtig met alleen zoete snacks.</strong> Combineer iets zoets met noten, yoghurt of een ei, zodat de piek lager blijft.
+        </p>
+
+        <h2>Wil je begrijpen wat jouw bloedsuiker met je doet?</h2>
+        <p>
+          Herken je jezelf in deze signalen en wil je weten waar het bij jou vandaan komt? Dan kijk ik graag met je mee.
+        </p>
+        <p>
+          Samen onderzoeken we hoe je bloedsuiker, stress, slaap en cyclus samenhangen met jouw energie.
+        </p>
+        <p>
+          Lees hier meer over <Link to="/behandelingen">mijn trajecten</Link> of plan een <KennismakingLink>vrijblijvende kennismaking</KennismakingLink> in.
+        </p>
+        <p>
+          Succes,<br />
+          Liefs Danique
+        </p>
+        <p>
+          Deze blog is bedoeld als algemene informatie en vervangt geen persoonlijk medisch advies.
+        </p>
+
+        <div className="not-prose my-10 flex items-center gap-5 rounded-xl border border-border/50 p-6">
+          <img src={daniqueAbout} alt="Danique Kwakman" width={80} height={80} loading="lazy" decoding="async" className="h-20 w-20 flex-shrink-0 rounded-full object-cover object-top" />
+          <div>
+            <p className="font-serif text-lg text-foreground">Danique Kwakman</p>
+            <p className="text-sm text-muted-foreground">orthomoleculair hormoon- en darmtherapeut</p>
+          </div>
+        </div>
+
+        <h2>Lees ook</h2>
+        <ul>
+          <li><Link to="/blog/bloedsuikerspiegel-uitgelegd">Je bloedsuikerspiegel uitgelegd</Link></li>
+        </ul>
+      </>
+  },
   'bloedsuikerspiegel-uitgelegd': {
     content: <>
         <p className="lead">
@@ -945,7 +1061,7 @@ const BlogPost: React.FC = () => {
           delay: 0.3
         }}>
             <div className="relative aspect-[16/9]">
-              <img src={post.image} alt={post.imageAlt ?? post.title} className="w-full h-full object-cover" loading={post.imageAlt ? "eager" : "lazy"} fetchPriority={post.imageAlt ? "high" : undefined} decoding="async" />
+              <img src={post.image} alt={post.imageAlt ?? post.title} width={post.imageWidth} height={post.imageHeight} className={`w-full h-full object-cover ${post.imageDetailPosition ?? 'object-center'}`} loading={post.imageAlt ? "eager" : "lazy"} fetchPriority={post.imageAlt ? "high" : undefined} decoding="async" />
             </div>
           </m.div>
         </div>
