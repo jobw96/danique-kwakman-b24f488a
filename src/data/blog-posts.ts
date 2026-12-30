@@ -3,7 +3,7 @@ import ontlastingSignalen from '@/assets/ontlasting-gezondheid-signalen.webp';
 import ontbijtjesCover from '@/assets/blog/hormoonproof-ontbijtjes.webp.asset.json';
 import chocoladeSmoothie from '@/assets/blog/chocolade-smoothie.webp.asset.json';
 import sensorPortret from '@/assets/bloedsuiker/danique-glucosesensor-portret.webp.asset.json';
-import bloedsuikerSignalen from '@/assets/blog/signalen-bloedsuiker-uit-balans.webp.asset.json';
+import bloedsuikerSignalen from '@/assets/blog/bloedsuiker-citroenen.webp.asset.json';
 import pcosPmos from '@/assets/blog/pcos-pmos-vrouw.webp.asset.json';
 import pmsRoze from '@/assets/blog/wat-is-pms.webp.asset.json';
 import cyclusFoto from '@/assets/blog/eten-volgens-je-cyclus.webp.asset.json';
@@ -109,11 +109,11 @@ export const BLOG_POSTS: BlogPost[] = [{
   seoTitle: '5 signalen dat je bloedsuiker uit balans is | Danique Kwakman',
   excerpt: 'Schommelt je bloedsuiker? Lees 5 signalen dat je bloedsuikerspiegel uit balans kan zijn, wat erachter zit en wat je er zelf aan kunt doen.',
   image: bloedsuikerSignalen.url,
-  imageAlt: 'Houten tafel met verschillende kleurrijke maaltijden, ontbijtbowls en koppen koffie',
-  imagePosition: 'object-[50%_45%]',
-  imageDetailPosition: 'object-[50%_45%]',
+  imageAlt: 'Doorgesneden citroenen op een gele achtergrond',
+  imagePosition: 'object-center',
+  imageDetailPosition: 'object-center',
   imageWidth: 1200,
-  imageHeight: 1797,
+  imageHeight: 630,
   date: '21 oktober 2026',
   readTime: '6 min',
   category: 'Voeding',
