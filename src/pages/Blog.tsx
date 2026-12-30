@@ -10,7 +10,7 @@ import ontbijtjesCover from '@/assets/blog/hormoonproof-ontbijtjes.webp.asset.js
 import chocoladeSmoothie from '@/assets/blog/chocolade-smoothie.webp.asset.json';
 import sensorPortret from '@/assets/bloedsuiker/danique-glucosesensor-portret.webp.asset.json';
 import bloedsuikerSignalen from '@/assets/blog/signalen-bloedsuiker-uit-balans.webp.asset.json';
-import pcosPmos from '@/assets/blog/pcos-pmos.webp.asset.json';
+import pcosPmos from '@/assets/blog/pcos-pmos-vrouw.webp.asset.json';
 import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-koekjes.webp.asset.json';
 
 
@@ -44,7 +44,7 @@ export const BLOG_POSTS: BlogPost[] = [{
   seoTitle: 'PCOS (PMOS): symptomen en oorzaken | Danique Kwakman',
   excerpt: 'Wat is PCOS (sinds 2026 PMOS)? Lees over symptomen, oorzaken en wat je zelf kunt doen met voeding, bloedsuiker, slaap en beweging.',
   image: pcosPmos.url,
-  imageAlt: 'Vrouw in witte blouse houdt een glas groene smoothie vast en roert met een metalen rietje',
+  imageAlt: 'Vrouw in witte top ligt op een bed en bedekt haar gezicht met haar handen',
   imagePosition: 'object-center',
   imageDetailPosition: 'object-center',
   imageWidth: 1200,
