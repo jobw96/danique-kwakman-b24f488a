@@ -6,7 +6,7 @@ import sensorPortret from '@/assets/bloedsuiker/danique-glucosesensor-portret.we
 import bloedsuikerSignalen from '@/assets/blog/bloedsuiker-citroenen.webp.asset.json';
 import pcosPmos from '@/assets/blog/pcos-pmos-vrouw.webp.asset.json';
 import pmsRoze from '@/assets/blog/wat-is-pms.webp.asset.json';
-import cyclusFoto from '@/assets/blog/eten-volgens-je-cyclus-v2.webp.asset.json';
+import cyclusFoto from '@/assets/blog/eten-volgens-je-cyclus-hand.webp.asset.json';
 import overgangFoto from '@/assets/blog/overgang-tips-v2.webp.asset.json';
 import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-koekjes.webp.asset.json';
 
@@ -45,7 +45,7 @@ export const BLOG_POSTS: BlogPost[] = [{
   seoTitle: 'Eten volgens je cyclus: voeding per fase | Danique Kwakman',
   excerpt: 'Eten volgens je cyclus: lees wat je lichaam in elke fase van je menstruatiecyclus kan gebruiken en hoe je dat praktisch toepast.',
   image: cyclusFoto.url,
-  imageAlt: 'Vrouw in een crèmekleurige jurk gooit een citroen omhoog tegen een blauwe lucht',
+  imageAlt: 'Hand die een citroen omhoog gooit tegen een blauwe lucht',
   imagePosition: 'object-center',
   imageDetailPosition: 'object-center',
   imageWidth: 1200,
