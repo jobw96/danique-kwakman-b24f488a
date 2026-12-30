@@ -40,8 +40,8 @@ export interface BlogPost {
 export const BLOG_POSTS: BlogPost[] = [{
   id: '13',
   slug: 'overgang-tips',
-  title: 'Overgang: 10 tips die je klachten kunnen verlichten',
-  seoTitle: 'Overgang: 10 tips bij klachten | Danique Kwakman',
+  title: 'De overgang: 10 tips die je klachten kunnen verlichten',
+  seoTitle: 'De overgang: 10 tips bij klachten | Danique Kwakman',
   excerpt: 'Overgangsklachten? Lees 10 praktische tips voor meer energie, betere slaap en een stabielere bloedsuiker in de overgang, naast medische opties.',
   image: overgangFoto.url,
   imageAlt: 'Vrouw met lang bruin haar en een witte blouse kijkt uit over de zee op het strand',
