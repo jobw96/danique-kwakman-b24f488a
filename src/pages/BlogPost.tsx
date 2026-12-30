@@ -35,7 +35,13 @@ const BLOG_CONTENT: Record<string, {
   'pcos-pmos': {
     content: <>
         <p className="lead">
-          Een onregelmatige menstruatie, hormonale acne, vermoeidheid, cravings, extra haargroei op plekken waar je dat liever niet hebt en het gevoel dat je lichaam niet doet wat je ervan verwacht, hoe gezond je ook leeft. Voor veel vrouwen is dat de reden dat ze jarenlang van het kastje naar de muur gaan voordat iemand zegt dat het PCOS zou kunnen zijn. Ik weet hoe dat voelt, want na meer dan tien jaar zoeken kwam ik er zelf pas achter dat ik PCOS heb.
+          Een onregelmatige menstruatie, hormonale acne, vermoeidheid, cravings, extra haargroei op plekken waar je dat liever niet hebt en het gevoel dat je lichaam niet doet wat je ervan verwacht, hoe gezond je ook leeft.
+        </p>
+        <p>
+          Voor veel vrouwen is dat de reden dat ze jarenlang van het kastje naar de muur gaan voordat iemand zegt dat het PCOS zou kunnen zijn.
+        </p>
+        <p>
+          Ik weet hoe dat voelt, want na meer dan tien jaar zoeken kwam ik er zelf pas achter dat ik PCOS heb.
         </p>
         <p>
           In deze blog leg ik uit wat PCOS is, hoe je het herkent, wat erachter zit en wat je zelf kunt doen om je klachten te verminderen.
@@ -43,13 +49,19 @@ const BLOG_CONTENT: Record<string, {
 
         <h2>Wat is PCOS (PMOS)?</h2>
         <p>
-          PCOS stond tot voor kort voor polycysteus ovarium syndroom, maar die naam bleek misleidend, omdat er bij de aandoening niet per se cystes in de eierstokken zitten en het veel meer is dan een probleem van de eierstokken. In mei 2026 is de naam daarom internationaal aangepast naar PMOS, wat staat voor polyendocrien metabool ovarium syndroom, een naam die beter weergeeft dat het gaat om een samenspel van hormonen en stofwisseling.
+          PCOS stond tot voor kort voor polycysteus ovarium syndroom, maar die naam bleek misleidend, omdat er bij de aandoening niet per se cystes in de eierstokken zitten en het veel meer is dan een probleem van de eierstokken.
+        </p>
+        <p>
+          In mei 2026 is de naam daarom internationaal aangepast naar PMOS, wat staat voor polyendocrien metabool ovarium syndroom, een naam die beter weergeeft dat het gaat om een samenspel van hormonen en stofwisseling.
         </p>
         <p>
           De namen worden nog wel eens door de war gehaald, maar PCOS is dus vanaf nu PMOS.
         </p>
         <p>
-          Het gaat om een veelvoorkomende aandoening, waarbij de hormonen niet goed op elkaar zijn afgestemd, waardoor de eisprong onregelmatig kan zijn of uitblijft en het lichaam meer mannelijke hormonen aanmaakt dan gewenst. Dat levert bij elke vrouw een ander beeld op en dat is een van de redenen dat het vaak zo lang duurt voordat de diagnose wordt gesteld.
+          Het gaat om een veelvoorkomende aandoening, waarbij de hormonen niet goed op elkaar zijn afgestemd, waardoor de eisprong onregelmatig kan zijn of uitblijft en het lichaam meer mannelijke hormonen aanmaakt dan gewenst.
+        </p>
+        <p>
+          Dat levert bij elke vrouw een ander beeld op en dat is een van de redenen dat het vaak zo lang duurt voordat de diagnose wordt gesteld.
         </p>
 
         <h2>PCOS symptomen: waar kun je het aan herkennen?</h2>
@@ -72,12 +84,24 @@ const BLOG_CONTENT: Record<string, {
           <strong>PMS en buik.</strong> Veel vrouwen hebben daarnaast last van PMS, een opgeblazen buik en gevoelige borsten.
         </p>
         <p>
-          Heb je een paar van deze klachten, dan betekent dat niet automatisch dat je PCOS hebt, want ook een schildklierprobleem, een ijzertekort of stress kunnen soortgelijke klachten geven. Daarom is onderzoek door een arts belangrijk en die kan je ook een diagnose geven. PCOS/PMOS is niet te genezen, maar er zijn wel mogelijkheden om je klachten te verminderen.
+          Heb je een paar van deze klachten, dan betekent dat niet automatisch dat je PCOS hebt, want ook een schildklierprobleem, een ijzertekort of stress kunnen soortgelijke klachten geven.
+        </p>
+        <p>
+          Daarom is onderzoek door een arts belangrijk en die kan je ook een diagnose geven.
+        </p>
+        <p>
+          PCOS/PMOS is niet te genezen, maar er zijn wel mogelijkheden om je klachten te verminderen.
         </p>
 
         <h2>Hoe wordt PCOS (PMOS) vastgesteld?</h2>
         <p>
-          De diagnose wordt gesteld door een arts, meestal je huisarts of een gynaecoloog, op basis van je klachten, je cyclus, lichamelijk onderzoek en bloedonderzoek en soms een echo. Meestal spreekt men van PCOS wanneer er minstens twee van de volgende drie kenmerken zijn: een onregelmatige of uitblijvende eisprong, een verhoogd gehalte aan mannelijke hormonen (zichtbaar aan klachten zoals acne en overbeharing of in het bloed) en een beeld van de eierstokken op de echo. Daarnaast worden andere oorzaken uitgesloten, zoals schildklierproblemen, een te hoog prolactinegehalte en andere hormonale aandoeningen.
+          De diagnose wordt gesteld door een arts, meestal je huisarts of een gynaecoloog, op basis van je klachten, je cyclus, lichamelijk onderzoek en bloedonderzoek en soms een echo.
+        </p>
+        <p>
+          Meestal spreekt men van PCOS wanneer er minstens twee van de volgende drie kenmerken zijn: een onregelmatige of uitblijvende eisprong, een verhoogd gehalte aan mannelijke hormonen (zichtbaar aan klachten zoals acne en overbeharing of in het bloed) en een beeld van de eierstokken op de echo.
+        </p>
+        <p>
+          Daarnaast worden andere oorzaken uitgesloten, zoals schildklierproblemen, een te hoog prolactinegehalte en andere hormonale aandoeningen.
         </p>
         <p>
           Welke onderzoeken bij jou passen en wanneer ze het beste kunnen plaatsvinden, bepaalt je arts.
@@ -88,26 +112,44 @@ const BLOG_CONTENT: Record<string, {
           De exacte oorzaak is nog niet volledig bekend, maar het lijkt te gaan om een combinatie van aanleg en leefstijl. Erfelijkheid speelt een rol en bij veel vrouwen is er sprake van insulineresistentie, wat betekent dat het lichaam minder gevoelig is voor het hormoon insuline en er daardoor meer van aanmaakt.
         </p>
         <p>
-          Dat extra insuline kan de eierstokken stimuleren om meer mannelijke hormonen aan te maken, wat de eisprong kan verstoren en klachten zoals acne en extra haargroei kan geven. Het is belangrijk om te weten dat insulineresistentie niet bij alle vrouwen met PCOS voorkomt en ook bij slanke vrouwen kan het een rol spelen.
+          Dat extra insuline kan de eierstokken stimuleren om meer mannelijke hormonen aan te maken, wat de eisprong kan verstoren en klachten zoals acne en extra haargroei kan geven.
+        </p>
+        <p>
+          Het is belangrijk om te weten dat insulineresistentie niet bij alle vrouwen met PCOS voorkomt en ook bij slanke vrouwen kan het een rol spelen.
         </p>
 
         <h2>PCOS en je bloedsuiker</h2>
         <p>
-          Daarom is bloedsuiker een van de belangrijkste aangrijpingspunten bij PCOS. Wanneer je bloedsuiker vaak flink stijgt en daalt, maakt je lichaam telkens veel insuline aan en dat kan je klachten versterken, zoals cravings, energiedips, stemmingswisselingen, vetopslag rond je buik en hormonale schommelingen. Zelf merkte ik dat een stabielere bloedsuiker een enorm verschil maakte, ook in de nacht, omdat schommelingen mijn slaap verstoorden en ik moe wakker werd.
+          Daarom is bloedsuiker een van de belangrijkste aangrijpingspunten bij PCOS.
+        </p>
+        <p>
+          Wanneer je bloedsuiker vaak flink stijgt en daalt, maakt je lichaam telkens veel insuline aan en dat kan je klachten versterken, zoals cravings, energiedips, stemmingswisselingen, vetopslag rond je buik en hormonale schommelingen.
+        </p>
+        <p>
+          Zelf merkte ik dat een stabielere bloedsuiker een enorm verschil maakte, ook in de nacht, omdat schommelingen mijn slaap verstoorden en ik moe wakker werd.
         </p>
         <p>
           Wat je kunt doen is regelmatig eten en je maaltijden opbouwen uit eiwitten, vezels, gezonde vetten en koolhydraten, zodat de stijging na het eten rustiger verloopt.
         </p>
         <p>
-          Begin je dag met een voedzaam ontbijt, vermijd lange periodes zonder eten gevolgd door een grote maaltijd en kijk kritisch naar snelle suikers en zoete dranken. Lees ook <Link to="/blog/hormoonproof-darmvriendelijke-ontbijtjes">mijn blog met 5 hormoonproof en darmvriendelijke ontbijtjes</Link> voor inspiratie.
+          Begin je dag met een voedzaam ontbijt, vermijd lange periodes zonder eten gevolgd door een grote maaltijd en kijk kritisch naar snelle suikers en zoete dranken.
+        </p>
+        <p>
+          Lees ook <Link to="/blog/hormoonproof-darmvriendelijke-ontbijtjes">mijn blog met 5 hormoonproof en darmvriendelijke ontbijtjes</Link> voor inspiratie.
         </p>
 
         <h2>PCOS en zwanger worden</h2>
         <p>
-          Doordat de eisprong bij PCOS onregelmatig kan zijn of uitblijft, is PCOS een veelvoorkomende reden voor een verminderde vruchtbaarheid. Dat betekent niet dat zwanger worden onmogelijk is, want veel vrouwen met PCOS worden spontaan of met behulp van behandeling zwanger.
+          Doordat de eisprong bij PCOS onregelmatig kan zijn of uitblijft, is PCOS een veelvoorkomende reden voor een verminderde vruchtbaarheid.
         </p>
         <p>
-          Een gezonde leefstijl, een stabiele bloedsuiker en voldoende voedingsstoffen kunnen daarbij ondersteunend zijn. Ook onderzoek naar de balans tussen je hormonen kan hierin fijn zijn ter aanvulling.
+          Dat betekent niet dat zwanger worden onmogelijk is, want veel vrouwen met PCOS worden spontaan of met behulp van behandeling zwanger.
+        </p>
+        <p>
+          Een gezonde leefstijl, een stabiele bloedsuiker en voldoende voedingsstoffen kunnen daarbij ondersteunend zijn.
+        </p>
+        <p>
+          Ook onderzoek naar de balans tussen je hormonen kan hierin fijn zijn ter aanvulling.
         </p>
 
         <h2>PCOS en voeding: wat kun je doen?</h2>
@@ -121,7 +163,10 @@ const BLOG_CONTENT: Record<string, {
           Ook voldoende eten is belangrijk, want te streng diëten kan je cyclus en je hormonen juist verder verstoren, wat bij PCOS vaak een valkuil is.
         </p>
         <p>
-          Het gaat dus niet om perfect of streng eten, maar om een manier van eten die je lichaam voedt, je bloedsuiker rustiger houdt en die je kunt volhouden. Heb je moeite met je gewicht, het vinden van een passend voedingspatroon of de hormonale balans en wil je hierbij begeleid worden? Plan dan een <KennismakingLink>gratis kennismakingsgesprek</KennismakingLink> in.
+          Het gaat dus niet om perfect of streng eten, maar om een manier van eten die je lichaam voedt, je bloedsuiker rustiger houdt en die je kunt volhouden.
+        </p>
+        <p>
+          Heb je moeite met je gewicht, het vinden van een passend voedingspatroon of de hormonale balans en wil je hierbij begeleid worden? Plan dan een <KennismakingLink>gratis kennismakingsgesprek</KennismakingLink> in.
         </p>
 
         <h2>Beweging, slaap en stress bij PCOS</h2>
@@ -129,36 +174,81 @@ const BLOG_CONTENT: Record<string, {
           Beweging helpt je lichaam om beter met insuline om te gaan en een combinatie van krachttraining en wandelen of ander matig intensief bewegen werkt voor veel vrouwen goed, terwijl te veel intensief trainen zonder voldoende herstel je lichaam juist onder druk kan zetten.
         </p>
         <p>
-          Slaap is minstens zo belangrijk, want bij structureel slecht slapen stijgen je stresshormonen en raakt je lichaam sneller uit balans en dat beïnvloedt zowel PCOS- als PMS-klachten. Probeer daarom niet alleen voldoende uren te slapen, maar ook de kwaliteit van je slaap serieus te nemen. Dezelfde aandacht verdient je stressniveau, bijvoorbeeld door dagelijks even bij jezelf in te checken wat je nodig hebt, of dat nu rust, beweging, meer voeding of minder prikkels is.
+          Slaap is minstens zo belangrijk, want bij structureel slecht slapen stijgen je stresshormonen en raakt je lichaam sneller uit balans en dat beïnvloedt zowel PCOS- als PMS-klachten.
         </p>
         <p>
-          Ook leven met je cyclus kan helpen, zeker als je een eisprong hebt, door in de verschillende fases rekening te houden met je energie. Bij PCOS kunnen de fases onregelmatiger zijn, dus gebruik het vooral als hulpmiddel om naar je lichaam te luisteren en niet als strak schema.
+          Probeer daarom niet alleen voldoende uren te slapen, maar ook de kwaliteit van je slaap serieus te nemen.
+        </p>
+        <p>
+          Dezelfde aandacht verdient je stressniveau, bijvoorbeeld door dagelijks even bij jezelf in te checken wat je nodig hebt, of dat nu rust, beweging, meer voeding of minder prikkels is.
+        </p>
+        <p>
+          Ook leven met je cyclus kan helpen, zeker als je een eisprong hebt, door in de verschillende fases rekening te houden met je energie.
+        </p>
+        <p>
+          Bij PCOS kunnen de fases onregelmatiger zijn, dus gebruik het vooral als hulpmiddel om naar je lichaam te luisteren en niet als strak schema.
         </p>
 
         <h2>Supplementen bij PCOS</h2>
         <p>
-          Over supplementen zoals inositol, vitamine D, omega-3 en magnesium bestaat onderzoek, maar de uitkomsten zijn wisselend en wat voor de één past, hoeft voor de ander niet te kloppen. Veel vrouwen met PCOS hebben bijvoorbeeld een lage vitamine D-waarde en zelf zat ik ook als orthomoleculair therapeut vorig jaar opnieuw te laag, waardoor ik gericht kon bijsturen. Daarom is het slim om je bloedwaarden regelmatig te laten controleren in plaats van te gokken. Gebruik je medicatie, zoals de pil of metformine, bespreek supplementen dan altijd eerst met je arts of apotheker, omdat ze elkaar kunnen beïnvloeden.
+          Over supplementen zoals inositol, vitamine D, omega-3 en magnesium bestaat onderzoek, maar de uitkomsten zijn wisselend en wat voor de één past, hoeft voor de ander niet te kloppen.
+        </p>
+        <p>
+          Veel vrouwen met PCOS hebben bijvoorbeeld een lage vitamine D-waarde en zelf zat ik ook als orthomoleculair therapeut vorig jaar opnieuw te laag, waardoor ik gericht kon bijsturen.
+        </p>
+        <p>
+          Daarom is het slim om je bloedwaarden regelmatig te laten controleren in plaats van te gokken.
+        </p>
+        <p>
+          Gebruik je medicatie, zoals de pil of metformine, bespreek supplementen dan altijd eerst met je arts of apotheker, omdat ze elkaar kunnen beïnvloeden.
         </p>
 
         <h2>Medische behandeling van PCOS</h2>
         <p>
-          Leefstijl is een belangrijk onderdeel, maar het is niet het enige. Afhankelijk van je klachten en wensen bestaan er ook medische opties, zoals hormonale anticonceptie om je cyclus te reguleren, medicatie voor insulineresistentie zoals metformine, middelen tegen acne en overbeharing en behandelingen om een eisprong op gang te brengen bij een kinderwens. Welke optie bij je past, bespreek je met je arts. Bij mij in de praktijk zullen we vooral aan de slag gaan met het aanpassen van je voeding, maar ook naar het optimaliseren van je slaap, leefstijl verbeteringen en nemen we o.a. je eventuele labuitslagen onder de loep.
+          Leefstijl is een belangrijk onderdeel, maar het is niet het enige.
         </p>
         <p>
-          Maak een afspraak bij je huisarts als je langer dan drie maanden niet menstrueert en niet zwanger bent, als je cyclus vaak korter is dan 21 of langer dan 35 dagen, als je snel veel haargroei, haaruitval of acne ontwikkelt, als je klachten hebt zoals veel dorst, vaak plassen of onverklaarbaar gewichtsverlies, als je een kinderwens hebt of als je je somber of angstig voelt. Heb je al een diagnose, dan is het verstandig om je gezondheid periodiek te laten controleren, omdat PCOS samengaat met een hoger risico op bijvoorbeeld diabetes type 2.
+          Afhankelijk van je klachten en wensen bestaan er ook medische opties, zoals hormonale anticonceptie om je cyclus te reguleren, medicatie voor insulineresistentie zoals metformine, middelen tegen acne en overbeharing en behandelingen om een eisprong op gang te brengen bij een kinderwens.
+        </p>
+        <p>
+          Welke optie bij je past, bespreek je met je arts.
+        </p>
+        <p>
+          Bij mij in de praktijk zullen we vooral aan de slag gaan met het aanpassen van je voeding, maar ook naar het optimaliseren van je slaap, leefstijl verbeteringen en nemen we o.a. je eventuele labuitslagen onder de loep.
+        </p>
+        <p>
+          Maak een afspraak bij je huisarts als je langer dan drie maanden niet menstrueert en niet zwanger bent, als je cyclus vaak korter is dan 21 of langer dan 35 dagen, als je snel veel haargroei, haaruitval of acne ontwikkelt, als je klachten hebt zoals veel dorst, vaak plassen of onverklaarbaar gewichtsverlies, als je een kinderwens hebt of als je je somber of angstig voelt.
+        </p>
+        <p>
+          Heb je al een diagnose, dan is het verstandig om je gezondheid periodiek te laten controleren, omdat PCOS samengaat met een hoger risico op bijvoorbeeld diabetes type 2.
         </p>
 
         <h2>Mijn eigen verhaal</h2>
         <p>
-          Na meer dan tien jaar zoeken kwam ik erachter dat ik PCOS heb, en het waren de woorden "je had gelijk, je hebt inderdaad PCOS" die voor zoveel rust zorgden, omdat er zoveel puzzelstukjes op hun plek vielen. Voor mij gaat het niet om een quick fix, maar om kleine dingen die ik elke dag doe: ik check bij mezelf in wat ik nodig heb, ik houd mijn bloedsuiker zo stabiel mogelijk, ik laat jaarlijks mijn bloedwaarden controleren, ik maak van slaap mijn eerste prioriteit en ik leef meer met mijn cyclus. Daardoor merk ik veel minder last van mijn klachten dan vroeger, hoewel het bij mij, zoals bij iedereen, niet altijd perfect gaat, weet ik wel precies wat mijn lijf nodig heeft.
+          Na meer dan tien jaar zoeken kwam ik erachter dat ik PCOS heb, en het waren de woorden "je had gelijk, je hebt inderdaad PCOS" die voor zoveel rust zorgden, omdat er zoveel puzzelstukjes op hun plek vielen.
+        </p>
+        <p>
+          Voor mij gaat het niet om een quick fix, maar om kleine dingen die ik elke dag doe: ik check bij mezelf in wat ik nodig heb, ik houd mijn bloedsuiker zo stabiel mogelijk, ik laat jaarlijks mijn bloedwaarden controleren, ik maak van slaap mijn eerste prioriteit en ik leef meer met mijn cyclus.
+        </p>
+        <p>
+          Daardoor merk ik veel minder last van mijn klachten dan vroeger, hoewel het bij mij, zoals bij iedereen, niet altijd perfect gaat, weet ik wel precies wat mijn lijf nodig heeft.
         </p>
 
         <h2>Hoe ik je kan helpen</h2>
         <p>
-          Ik ben Danique Kwakman, orthomoleculair hormoon- en darmtherapeut in Hoorn en online. Na zes jaar als verpleegkundige en mijn eigen zoektocht met PCOS begeleid ik vrouwen met hormonale klachten, darmklachten en schommelingen in hun bloedsuiker. Ik stel geen diagnoses en vervang je huisarts niet, maar ik kijk samen met je naar het hele plaatje van je voeding, bloedsuiker, slaap, stress, darmen en cyclus en naar welk onderzoek zinvol kan zijn, zodat je weer wat meer grip krijgt op je lichaam.
+          Ik ben Danique Kwakman, orthomoleculair hormoon- en darmtherapeut in Hoorn en online.
         </p>
         <p>
-          In het 1:1 hormoontraject brengen we in drie maanden in kaart wat jouw lichaam nodig heeft en werken we stap voor stap aan meer rust in je cyclus en je energie. Heb je vooral last van je bloedsuiker, dan kijken we daar ook naar.
+          Na zes jaar als verpleegkundige en mijn eigen zoektocht met PCOS begeleid ik vrouwen met hormonale klachten, darmklachten en schommelingen in hun bloedsuiker.
+        </p>
+        <p>
+          Ik stel geen diagnoses en vervang je huisarts niet, maar ik kijk samen met je naar het hele plaatje van je voeding, bloedsuiker, slaap, stress, darmen en cyclus en naar welk onderzoek zinvol kan zijn, zodat je weer wat meer grip krijgt op je lichaam.
+        </p>
+        <p>
+          In het 1:1 hormoontraject brengen we in drie maanden in kaart wat jouw lichaam nodig heeft en werken we stap voor stap aan meer rust in je cyclus en je energie.
+        </p>
+        <p>
+          Heb je vooral last van je bloedsuiker, dan kijken we daar ook naar.
         </p>
         <p>
           Wil je eerst kijken of het bij je past? Plan dan een <KennismakingLink>kennismakingsgesprek</KennismakingLink>, dan bespreken we samen wat voor jou de beste volgende stap is.
