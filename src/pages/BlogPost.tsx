@@ -12,7 +12,7 @@ import bristolStoolChart from '@/assets/bristol-stool-chart.webp';
 
 // ISO publish dates per slug (for Article schema)
 export const POST_DATES: Record<string, string> = {
-  'wat-is-pms': '2027-01-20',
+  'wat-is-pms': '2026-11-05',
   'pcos-pmos': '2026-10-30',
   'signalen-bloedsuiker-uit-balans': '2026-10-21',
   'darmen-gezond-houden-5-tips': '2026-06-29',

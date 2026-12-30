@@ -50,7 +50,7 @@ export const BLOG_POSTS: BlogPost[] = [{
   imageDetailPosition: 'object-center',
   imageWidth: 1200,
   imageHeight: 630,
-  date: '20 januari 2027',
+  date: '5 november 2026',
   readTime: '6 min',
   category: 'Hormonen'
 }, {
