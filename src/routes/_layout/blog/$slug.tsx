@@ -28,7 +28,7 @@ export const Route = createFileRoute("/_layout/blog/$slug")({
       schemas: [
         {
           "@context": "https://schema.org",
-          "@type": post.slug === "overgang-tips" ? "BlogPosting" : "Article",
+          "@type": ["overgang-tips", "eten-volgens-je-cyclus"].includes(post.slug) ? "BlogPosting" : "Article",
           headline: post.title,
           description: post.excerpt,
           image: [toAbsoluteUrl(post.image)],

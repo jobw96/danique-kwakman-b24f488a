@@ -12,6 +12,7 @@ import bristolStoolChart from '@/assets/bristol-stool-chart.webp';
 
 // ISO publish dates per slug (for Article schema)
 export const POST_DATES: Record<string, string> = {
+  'eten-volgens-je-cyclus': '2026-12-07',
   'overgang-tips': '2026-11-20',
   'wat-is-pms': '2026-11-05',
   'pcos-pmos': '2026-10-30',
@@ -34,6 +35,51 @@ function KennismakingLink({ children }: { children: React.ReactNode }) {
 export const BLOG_CONTENT: Record<string, {
   content: React.ReactNode;
 }> = {
+  'eten-volgens-je-cyclus': {
+    content: <>
+        <p className="lead">Het ene moment heb je energie voor tien dingen tegelijk en een paar dagen later wil je alleen nog maar op de bank met chocola.</p>
+        <p>Dat is geen gebrek aan discipline, maar je cyclus kan een grote rol spelen in hoe je je voelt, wat je nodig hebt en waar je trek in hebt.</p>
+        <p>Kun je je eten daarop afstemmen? Dat idee heet cycle syncing en is de laatste jaren populair geworden en ik ben ook fan!</p>
+        <p>In deze blog lees je wat je per fase kunt doen.</p>
+        <h2>Werkt eten volgens je cyclus echt?</h2>
+        <p>Eerlijk is eerlijk: er is nog beperkt onderzoek dat laat zien dat je voeding afstemmen op je cyclusfase aantoonbaar klachten vermindert.</p>
+        <p>Wat we wél weten, is dat je energiebehoefte, je bloedsuikergevoeligheid en je vertering door de maand heen kunnen veranderen. Het kan dus slim zijn om je voeding per fase aan te passen. Je lichaam is namelijk niet elke week van de maand hetzelfde, dus je hebt ook niet elke week dezelfde behoefte.</p>
+        <p>Zie het vooral als een manier om beter naar je lichaam te luisteren. Heb je een onregelmatige cyclus, gebruik je hormonale anticonceptie of heb je PCOS? Dan werkt de indeling in vier fases minder goed. Kijk dan vooral naar je eigen energie en klachten.</p>
+        <h2>Wat eet je tijdens je menstruatie? (fase 1)</h2>
+        <p>Tijdens je bloeding verlies je ijzer en voelen veel vrouwen zich moe of hebben last van krampen.</p>
+        <p>Kies voor warme, makkelijk verteerbare maaltijden zoals soep, stoofgerechten, havermout of dahl. Neem ijzerrijke producten als rood vlees, ei, vis, peulvruchten, groene bladgroenten en pompoenpitten. Combineer ze met vitamine C voor een betere opname.</p>
+        <p>Bloed je zwaar? Laat dan je ijzer controleren. Een laag ijzergehalte en zware bloedingen kunnen elkaar namelijk versterken.</p>
+        <p>Daarnaast kan een kop gemberthee of een warme kruik bij krampen een fijne aanvulling zijn.</p>
+        <p><strong>Voorbeeldgerecht:</strong> linzensoep met wortel, tomaat en spinazie, met een kneep citroen en een volkoren boterham. Linzen en spinazie leveren ijzer, tomaat en citroen vitamine C.</p>
+        <h2>Wat eet je in de folliculaire fase? (fase 2)</h2>
+        <p>Na je menstruatie stijgt je energie en veel vrouwen hebben zin in frisse, kleurrijke maaltijden.</p>
+        <p>Zorg voor voldoende eiwitten uit eieren, vis, peulvruchten, tofu of Griekse yoghurt en eet veel groenten. Gefermenteerde producten zoals yoghurt, kefir of zuurkool passen in deze fase ook goed als je ze verdraagt.</p>
+        <p><strong>Voorbeeldgerecht:</strong> een frisse quinoasalade met kikkererwten, komkommer, paprika, feta en verse kruiden, met een dressing van yoghurt en citroen.</p>
+        <h2>Wat eet je rond je ovulatie? (fase 3)</h2>
+        <p>Rond je eisprong voelen veel vrouwen zich energiek en kunnen ze goed intensief sporten.</p>
+        <p>Eet veel vezelrijke groenten, fruit en volkoren producten en drink voldoende. Een vezelrijk eetpatroon kan je darmen helpen om hormonen die je lichaam niet meer nodig heeft af te voeren. Inspiratie vind je in mijn <Link to="/blog/hormoonproof-darmvriendelijke-ontbijtjes">hormoonproof ontbijtjes</Link>.</p>
+        <p><strong>Voorbeeldgerecht:</strong> zalm uit de oven met geroosterde broccoli, venkel en wortel en volkoren couscous. Als toetje een bakje yoghurt met frambozen.</p>
+        <h2>Wat eet je in de luteale fase? (fase 4)</h2>
+        <p>Na de eisprong stijgt het progesteron en veel vrouwen merken meer trek, een opgeblazen buik en meer gevoeligheid voor bloedsuikerschommelingen.</p>
+        <p>Je energiebehoefte kan iets hoger zijn. Probeer die extra honger dus niet weg te stoppen, maar eet regelmatig en bouw je maaltijden op uit eiwitten, vezels, gezonde vetten en langzame koolhydraten zoals havermout, zoete aardappel, rijst of peulvruchten.</p>
+        <p>Magnesiumrijke producten zoals pompoenpitten, bladgroenten en pure chocolade kunnen een fijne aanvulling zijn. Beperk alcohol en cafeïne als je merkt dat je daar gevoeliger voor bent. Meer over deze fase lees je in mijn blog <Link to="/blog/wat-is-pms">Wat is PMS?</Link></p>
+        <p><strong>Voorbeeldgerecht:</strong> een ovenschotel van zoete aardappel, zwarte bonen (of kipgehakt), paprika en spinazie, met pompoenpitten erover.</p>
+        <h2>Hoe begin je met eten volgens je cyclus?</h2>
+        <p>Begin niet met een compleet nieuw eetpatroon. Dat hou je bijna nooit vol.</p>
+        <p>Kies liever per fase één of twee dingen die je lekker vindt. Houd twee tot drie maanden bij hoe je je voelt en wat je eet, zodat je je eigen patroon ontdekt. En eet vooral genoeg: een te streng of te klein eetpatroon kan je cyclus juist verstoren.</p>
+        <h2>Wil je leren luisteren naar wat jouw lichaam nodig heeft?</h2>
+        <p>Ik gun je een cyclus die je begrijpt en waar je mee kunt samenwerken in plaats van hormonen die je alleen maar in de weg zitten. Plan een <KennismakingLink>gratis kennismaking</KennismakingLink> in om te ontdekken hoe ik jou kan helpen.</p>
+        <p>Succes,</p>
+        <p>Liefs Danique</p>
+        <div className="not-prose my-10 flex items-center gap-5 rounded-xl border border-border/50 p-6">
+          <img src={daniqueAbout} alt="Danique Kwakman" width={80} height={80} loading="lazy" decoding="async" className="h-20 w-20 flex-shrink-0 rounded-full object-cover object-top" />
+          <div>
+            <p className="font-serif text-lg text-foreground">Danique Kwakman</p>
+            <p className="text-sm text-muted-foreground">orthomoleculair hormoon- en darmtherapeut</p>
+          </div>
+        </div>
+      </>
+  },
   'overgang-tips': {
     content: <>
         <p className="lead">Je slaapt slechter, je cyclus verandert, je krijgt opvliegers, je slaat meer vet op rondom je buik en je hoofd voelt wazig, terwijl je leven nog net zo vol is als altijd.</p>

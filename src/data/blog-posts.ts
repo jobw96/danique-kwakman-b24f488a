@@ -6,6 +6,7 @@ import sensorPortret from '@/assets/bloedsuiker/danique-glucosesensor-portret.we
 import bloedsuikerSignalen from '@/assets/blog/signalen-bloedsuiker-uit-balans.webp.asset.json';
 import pcosPmos from '@/assets/blog/pcos-pmos-vrouw.webp.asset.json';
 import pmsRoze from '@/assets/blog/wat-is-pms.webp.asset.json';
+import cyclusFoto from '@/assets/blog/eten-volgens-je-cyclus.webp.asset.json';
 import overgangFoto from '@/assets/blog/overgang-tips-v2.webp.asset.json';
 import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-koekjes.webp.asset.json';
 
@@ -38,6 +39,22 @@ export interface BlogPost {
   updated?: string;
 }
 export const BLOG_POSTS: BlogPost[] = [{
+  id: '14',
+  slug: 'eten-volgens-je-cyclus',
+  title: 'Eten volgens je cyclus: wat eet je in welke fase?',
+  seoTitle: 'Eten volgens je cyclus: voeding per fase | Danique Kwakman',
+  excerpt: 'Eten volgens je cyclus: lees wat je lichaam in elke fase van je menstruatiecyclus kan gebruiken en hoe je dat praktisch toepast.',
+  image: cyclusFoto.url,
+  imageAlt: 'Toast met avocado, radijs, tomaat en een gepocheerd ei op een bord',
+  imagePosition: 'object-center',
+  imageDetailPosition: 'object-center',
+  imageWidth: 1200,
+  imageHeight: 630,
+  date: '7 december 2026',
+  readTime: '5 min',
+  category: 'Hormonen',
+  topics: ['Hormonen & cyclus', 'PMS', 'Bloedsuiker']
+}, {
   id: '13',
   slug: 'overgang-tips',
   title: 'De overgang: 10 tips die je klachten kunnen verlichten',
