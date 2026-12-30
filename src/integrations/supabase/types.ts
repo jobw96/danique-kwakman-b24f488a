@@ -658,6 +658,49 @@ export type Database = {
         }
         Relationships: []
       }
+      hq_offerings: {
+        Row: {
+          archived: boolean
+          created_at: string
+          duration: string | null
+          id: string
+          kind: string
+          link: string | null
+          name: string
+          position: number
+          price: string
+          section: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived?: boolean
+          created_at?: string
+          duration?: string | null
+          id?: string
+          kind: string
+          link?: string | null
+          name: string
+          position?: number
+          price: string
+          section: string
+          updated_at?: string
+        }
+        Update: {
+          archived?: boolean
+          created_at?: string
+          duration?: string | null
+          id?: string
+          kind?: string
+          link?: string | null
+          name?: string
+          position?: number
+          price?: string
+          section?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       hq_owner: {
         Row: {
           singleton: boolean

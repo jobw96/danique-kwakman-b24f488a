@@ -18,6 +18,7 @@ import {
   ArrowUpRight,
   LayoutGrid,
   FolderKanban,
+  ShoppingBag,
   ChevronLeft,
   ChevronRight,
   Menu,
@@ -52,6 +53,7 @@ const groups = [
     items: [
       { to: "/admin/financien", label: "Financiën", icon: Wallet },
       { to: "/admin/projecten", label: "Projecten", icon: FolderKanban },
+      { to: "/admin/aanbod", label: "Aanbod", icon: ShoppingBag },
       { to: "/admin/instagram", label: "Instagram", icon: Instagram },
       { to: "/admin/werkdagen", label: "Werkdagen", icon: Clock },
       { to: "/admin/kennisbank", label: "Kennisbank", icon: BookOpen },

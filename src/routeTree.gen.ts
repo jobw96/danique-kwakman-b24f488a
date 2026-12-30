@@ -42,6 +42,7 @@ import { Route as LayoutSamenwerkingRouteImport } from './routes/_layout/samenwe
 import { Route as LayoutTermsRouteImport } from './routes/_layout/terms'
 import { Route as LayoutWebshopRouteImport } from './routes/_layout/webshop'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminAanbodRouteImport } from './routes/_authenticated/admin/aanbod'
 import { Route as AuthenticatedAdminFinancienRouteImport } from './routes/_authenticated/admin/financien'
 import { Route as AuthenticatedAdminImporterenRouteImport } from './routes/_authenticated/admin/importeren'
 import { Route as AuthenticatedAdminInstagramRouteImport } from './routes/_authenticated/admin/instagram'
@@ -236,6 +237,12 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminAanbodRoute =
+  AuthenticatedAdminAanbodRouteImport.update({
+    id: '/aanbod',
+    path: '/aanbod',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminFinancienRoute =
   AuthenticatedAdminFinancienRouteImport.update({
     id: '/financien',
@@ -421,6 +428,7 @@ export interface FileRoutesByFullPath {
   '/samenwerking': typeof LayoutSamenwerkingRoute
   '/terms': typeof LayoutTermsRoute
   '/webshop': typeof LayoutWebshopRoute
+  '/admin/aanbod': typeof AuthenticatedAdminAanbodRoute
   '/admin/financien': typeof AuthenticatedAdminFinancienRoute
   '/admin/importeren': typeof AuthenticatedAdminImporterenRoute
   '/admin/instagram': typeof AuthenticatedAdminInstagramRoute
@@ -480,6 +488,7 @@ export interface FileRoutesByTo {
   '/samenwerking': typeof LayoutSamenwerkingRoute
   '/terms': typeof LayoutTermsRoute
   '/webshop': typeof LayoutWebshopRoute
+  '/admin/aanbod': typeof AuthenticatedAdminAanbodRoute
   '/admin/financien': typeof AuthenticatedAdminFinancienRoute
   '/admin/importeren': typeof AuthenticatedAdminImporterenRoute
   '/admin/instagram': typeof AuthenticatedAdminInstagramRoute
@@ -543,6 +552,7 @@ export interface FileRoutesById {
   '/_layout/terms': typeof LayoutTermsRoute
   '/_layout/webshop': typeof LayoutWebshopRoute
   '/_layout/': typeof LayoutIndexRoute
+  '/_authenticated/admin/aanbod': typeof AuthenticatedAdminAanbodRoute
   '/_authenticated/admin/financien': typeof AuthenticatedAdminFinancienRoute
   '/_authenticated/admin/importeren': typeof AuthenticatedAdminImporterenRoute
   '/_authenticated/admin/instagram': typeof AuthenticatedAdminInstagramRoute
@@ -605,6 +615,7 @@ export interface FileRouteTypes {
     | '/samenwerking'
     | '/terms'
     | '/webshop'
+    | '/admin/aanbod'
     | '/admin/financien'
     | '/admin/importeren'
     | '/admin/instagram'
@@ -664,6 +675,7 @@ export interface FileRouteTypes {
     | '/samenwerking'
     | '/terms'
     | '/webshop'
+    | '/admin/aanbod'
     | '/admin/financien'
     | '/admin/importeren'
     | '/admin/instagram'
@@ -726,6 +738,7 @@ export interface FileRouteTypes {
     | '/_layout/terms'
     | '/_layout/webshop'
     | '/_layout/'
+    | '/_authenticated/admin/aanbod'
     | '/_authenticated/admin/financien'
     | '/_authenticated/admin/importeren'
     | '/_authenticated/admin/instagram'
@@ -1002,6 +1015,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/aanbod': {
+      id: '/_authenticated/admin/aanbod'
+      path: '/aanbod'
+      fullPath: '/admin/aanbod'
+      preLoaderRoute: typeof AuthenticatedAdminAanbodRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/financien': {
       id: '/_authenticated/admin/financien'
       path: '/financien'
@@ -1195,6 +1215,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminAanbodRoute: typeof AuthenticatedAdminAanbodRoute
   AuthenticatedAdminFinancienRoute: typeof AuthenticatedAdminFinancienRoute
   AuthenticatedAdminImporterenRoute: typeof AuthenticatedAdminImporterenRoute
   AuthenticatedAdminInstagramRoute: typeof AuthenticatedAdminInstagramRoute
@@ -1216,6 +1237,7 @@ interface AuthenticatedAdminRouteChildren {
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminAanbodRoute: AuthenticatedAdminAanbodRoute,
   AuthenticatedAdminFinancienRoute: AuthenticatedAdminFinancienRoute,
   AuthenticatedAdminImporterenRoute: AuthenticatedAdminImporterenRoute,
   AuthenticatedAdminInstagramRoute: AuthenticatedAdminInstagramRoute,

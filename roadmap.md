@@ -1,3 +1,5 @@
+- [x] Danique HQ Aanbod: eigen pagina en menu-item met vier secties, dezelfde kaart- en dialoogstijl als Projecten, dertien opgegeven aanbiedingen, toevoegen, bewerken, archiveren en terugzetten; 133 tests geslaagd, desktop en mobiel ingelogd gecontroleerd, testaanbieding verwijderd.
+
 # Roadmap
 
 - [x] Klantenpagina: Klanten eerst, actieve/gearchiveerde samenwerkingen, compacte periodes, aparte Aanvragen/Aankopen en Nieuw gedurende 30 dagen; 113 tests geslaagd en ingelogd op computer en telefoon gecontroleerd.
