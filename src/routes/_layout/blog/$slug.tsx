@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageTransition } from "@/components/Animations";
 import BlogPost from "@/pages/BlogPost";
-import { BLOG_POSTS } from "@/pages/Blog";
+import { BLOG_POSTS } from "@/data/blog-posts";
 import { POST_DATES } from "@/pages/BlogPost";
 import { BLOG_RECIPES } from "@/data/blog-recipes";
 import { seoHead, breadcrumbs, toAbsoluteUrl, SITE_URL } from "@/lib/seo";

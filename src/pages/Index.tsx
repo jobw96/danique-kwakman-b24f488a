@@ -22,7 +22,7 @@ import hetProces from '@/assets/het-proces.webp';
 import daniqueMatchCall from '@/assets/danique-match-call.webp';
 import { GENERAL_TESTIMONIALS as TESTIMONIALS } from '@/data/testimonials';
 import nourishCover from '@/assets/nourish-your-body-cover-2.webp.asset.json';
-import { BLOG_POSTS } from '@/pages/Blog';
+import { BLOG_POSTS } from '@/data/blog-posts';
 import { PODCAST_TAG, SPOTIFY_EMBED_URL, SPOTIFY_SHOW_URL } from '@/data/podcast';
 
 const EBOOK_PRICE = '€39,99';

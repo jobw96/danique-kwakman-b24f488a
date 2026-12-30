@@ -118,7 +118,7 @@ export const collectEntries = (): Entry[] => {
       // Dynamische routes uitklappen uit hun contentbron.
       if (path.startsWith('/blog')) {
         // Blogposts: echte publicatiedatum uit POST_DATES.
-        for (const slug of slugsFrom('src/pages/Blog.tsx')) push(`/blog/${slug}`, posts[slug] ?? null);
+        for (const slug of slugsFrom('src/data/blog-posts.ts')) push(`/blog/${slug}`, posts[slug] ?? null);
       } else if (path.startsWith('/recepten')) {
         // Recepten hebben geen per-recept wijzigingsdatum → geen lastmod.
         for (const slug of slugsFrom('src/data/recipes.ts')) push(`/recepten/${slug}`, null);

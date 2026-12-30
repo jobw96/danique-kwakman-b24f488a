@@ -4,7 +4,7 @@ import { m } from 'framer-motion';
 import { Calendar, ArrowLeft, Share2 } from 'lucide-react';
 import { Section } from '@/components/Section';
 import { FadeIn } from '@/components/Animations';
-import { BLOG_POSTS } from './Blog';
+import { BLOG_POSTS } from '@/data/blog-posts';
 import { useBookingModal } from '@/components/BookingModal';
 import { GlucoseKaart } from '@/components/GlucoseKaart';
 import daniqueAbout from '@/assets/danique-about.webp';
@@ -30,7 +30,7 @@ function KennismakingLink({ children }: { children: React.ReactNode }) {
 
 
 // Blog content for each post
-const BLOG_CONTENT: Record<string, {
+export const BLOG_CONTENT: Record<string, {
   content: React.ReactNode;
 }> = {
   'wat-is-pms': {

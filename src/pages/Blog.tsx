@@ -1,155 +1,14 @@
 import React from 'react';
 import { Link } from '@/lib/router-compat';
 import { m } from 'framer-motion';
-import { Calendar, ArrowRight } from 'lucide-react';
+import { Calendar, ArrowRight, Search } from 'lucide-react';
 import { Section } from '@/components/Section';
 import { FadeIn } from '@/components/Animations';
-import darmenGezondTips from '@/assets/darmen-gezond-tips.webp';
-import ontlastingSignalen from '@/assets/ontlasting-gezondheid-signalen.webp';
-import ontbijtjesCover from '@/assets/blog/hormoonproof-ontbijtjes.webp.asset.json';
-import chocoladeSmoothie from '@/assets/blog/chocolade-smoothie.webp.asset.json';
-import sensorPortret from '@/assets/bloedsuiker/danique-glucosesensor-portret.webp.asset.json';
-import bloedsuikerSignalen from '@/assets/blog/signalen-bloedsuiker-uit-balans.webp.asset.json';
-import pcosPmos from '@/assets/blog/pcos-pmos-vrouw.webp.asset.json';
-import pmsRoze from '@/assets/blog/wat-is-pms.webp.asset.json';
-import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-koekjes.webp.asset.json';
+import { BLOG_CONTENT } from './BlogPost';
+import { BLOG_POSTS, BLOG_TOPICS } from '@/data/blog-posts';
+import type { BlogTopic } from '@/data/blog-posts';
+import { extractBlogText, matchesBlogQuery } from '@/lib/blog-search';
 
-
-export interface BlogPost {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  image: string;
-  date: string;
-  readTime: string;
-  category: string;
-  /** Optionele alt-tekst voor de hoofdafbeelding */
-  imageAlt?: string;
-  /** Optionele croppositie voor de foto in het blogoverzicht */
-  imagePosition?: string;
-  /** Optionele croppositie voor de hoofdafbeelding op de blogpagina */
-  imageDetailPosition?: string;
-  /** Afmetingen van de hoofdafbeelding, zodat de ruimte gereserveerd blijft */
-  imageWidth?: number;
-  imageHeight?: number;
-  /** Optionele exacte title-tag zonder sitenaam-achtervoegsel */
-  seoTitle?: string;
-  /** Optionele tekst 'Laatst bijgewerkt' bovenaan de blog */
-  updated?: string;
-}
-export const BLOG_POSTS: BlogPost[] = [{
-  id: '12',
-  slug: 'wat-is-pms',
-  title: 'Alles wat jij moet weten over PMS',
-  seoTitle: 'PMS: klachten, oorzaken en wat je eraan kunt doen | Danique Kwakman',
-  excerpt: 'Alles wat je moet weten over PMS: de meest voorkomende klachten, waar ze vandaan kunnen komen en wat je zelf kunt doen om ze te verminderen.',
-  image: pmsRoze.url,
-  imageAlt: 'Roze gekreukeld papier als achtergrond',
-  imagePosition: 'object-center',
-  imageDetailPosition: 'object-center',
-  imageWidth: 1200,
-  imageHeight: 630,
-  date: '5 november 2026',
-  readTime: '6 min',
-  category: 'Hormonen'
-}, {
-  id: '11',
-  slug: 'pcos-pmos',
-  title: 'PCOS (PMOS): symptomen, oorzaken en wat je zelf kunt doen',
-  seoTitle: 'PCOS (PMOS): symptomen en oorzaken | Danique Kwakman',
-  excerpt: 'Wat is PCOS (sinds 2026 PMOS)? Lees over symptomen, oorzaken en wat je zelf kunt doen met voeding, bloedsuiker, slaap en beweging.',
-  image: pcosPmos.url,
-  imageAlt: 'Vrouw in witte top ligt op een bed en bedekt haar gezicht met haar handen',
-  imagePosition: 'object-center',
-  imageDetailPosition: 'object-center',
-  imageWidth: 1200,
-  imageHeight: 630,
-  date: '30 oktober 2026',
-  readTime: '8 min',
-  category: 'Hormonen'
-}, {
-  id: '10',
-  slug: 'signalen-bloedsuiker-uit-balans',
-  title: '5 signalen dat je bloedsuikerspiegel uit balans is',
-  seoTitle: '5 signalen dat je bloedsuiker uit balans is | Danique Kwakman',
-  excerpt: 'Schommelt je bloedsuiker? Lees 5 signalen dat je bloedsuikerspiegel uit balans kan zijn, wat erachter zit en wat je er zelf aan kunt doen.',
-  image: bloedsuikerSignalen.url,
-  imageAlt: 'Houten tafel met verschillende kleurrijke maaltijden, ontbijtbowls en koppen koffie',
-  imagePosition: 'object-[50%_45%]',
-  imageDetailPosition: 'object-[50%_45%]',
-  imageWidth: 1200,
-  imageHeight: 1797,
-  date: '21 oktober 2026',
-  readTime: '6 min',
-  category: 'Voeding'
-}, {
-  id: '9',
-  slug: 'bloedsuikerspiegel-uitgelegd',
-  title: 'Je bloedsuikerspiegel uitgelegd',
-  seoTitle: 'Je bloedsuikerspiegel uitgelegd: zo werkt het | Danique Kwakman',
-  excerpt: 'Wat is je bloedsuikerspiegel en wat gebeurt er na het eten? Een heldere uitleg over bloedsuiker en insuline, waarom je een dip krijgt en wat je zelf kunt doen.',
-  image: sensorPortret.url,
-  imageAlt: 'Danique Kwakman met een glucosesensor op haar arm, die meet hoe haar bloedsuiker stijgt en daalt na het eten',
-  imagePosition: 'object-[50%_60%] md:object-[50%_45%]',
-  date: '30 september 2026',
-  updated: 'september 2026',
-  readTime: '6 min',
-  category: 'Voeding'
-}, {
-  id: '8',
-  slug: 'zoete-cravings',
-  title: 'Zoete cravings: waarom heb je steeds trek in suiker en wat kun je eraan doen?',
-  seoTitle: 'Zoete cravings: waarom heb je trek in suiker? | Danique Kwakman',
-  excerpt: 'Altijd trek in iets zoets? Lees waar zoete cravings vandaan komen, van bloedsuiker en slaap tot stress en je cyclus, en wat je eraan doet zonder jezelf iets te verbieden.',
-  image: zoeteCravingsKoekjes.url,
-  imageAlt: 'Vrouw met een kopje thee en iets zoets, op zoek naar een gezonde manier om zoete cravings te stillen',
-  imagePosition: 'object-[50%_52%]',
-  date: '14 september 2026',
-  updated: 'september 2026',
-  readTime: '6 min',
-  category: 'Voeding'
-}, {
-  id: '7',
-  slug: 'zoete-cravings-luteale-fase',
-  title: 'Zoete cravings in je luteale fase: tips + chocolade smoothie',
-  seoTitle: 'Zoete cravings in je luteale fase: tips + chocolade smoothie',
-  excerpt: 'Zin in zoet in je luteale fase? Lees waarom je zoete cravings krijgt en maak in 5 minuten een gezonde chocolade smoothie die je langer verzadigt.',
-  image: chocoladeSmoothie.url,
-  imageAlt: 'Gezonde chocolade smoothie met banaan en cacao',
-  imagePosition: 'object-[50%_38%]',
-  date: '7 september 2026',
-  readTime: '4 min',
-  category: 'Voeding'
-}, {
-  id: '6',
-  slug: 'hormoonproof-darmvriendelijke-ontbijtjes',
-  title: '5 hormoonproof en darmvriendelijke ontbijtjes die je energie een boost geven',
-  excerpt: 'Een voedzaam ontbijt houdt je bloedsuiker stabiel en ondersteunt je hormonen én darmen. Ontdek 5 van mijn favoriete hormoonproof ontbijtjes.',
-  image: ontbijtjesCover.url,
-  date: '9 augustus 2026',
-  readTime: '8 min',
-  category: 'Voeding'
-}, {
-  id: '5',
-  slug: 'wat-je-ontlasting-zegt-over-je-gezondheid',
-  title: 'Wat jouw ontlasting je vertelt over je gezondheid',
-  excerpt: 'Je ontlasting is misschien wel de meest eerlijke feedback die je lichaam je iedere dag geeft. Ontdek wat kleur, frequentie en vorm vertellen over je darmgezondheid.',
-  image: ontlastingSignalen,
-  imagePosition: 'object-[50%_30%]',
-  date: '7 juli 2026',
-  readTime: '6 min',
-  category: 'Darmgezondheid'
-}, {
-  id: '4',
-  slug: 'darmen-gezond-houden-5-tips',
-  title: '5 simpele tips om je darmen gezond te houden',
-  excerpt: 'Je darmen worden niet voor niets je tweede brein genoemd. Ontdek 5 eenvoudige dagelijkse gewoontes om je darmgezondheid te ondersteunen.',
-  image: darmenGezondTips,
-  date: '29 juni 2026',
-  readTime: '7 min',
-  category: 'Darmgezondheid'
-}];
 
 const containerVariants = {
   hidden: {
@@ -177,7 +36,24 @@ const cardVariants = {
     }
   }
 };
+type BlogFilter = 'Alles' | BlogTopic;
+const BLOG_FILTERS: BlogFilter[] = ['Alles', ...BLOG_TOPICS];
+const BLOG_SEARCH_TEXT = new Map(BLOG_POSTS.map(post => [post.slug, [
+  post.title,
+  post.seoTitle ?? '',
+  post.excerpt,
+  post.topics.join(' '),
+  extractBlogText(BLOG_CONTENT[post.slug]?.content)
+].join(' ')]));
+
 const Blog: React.FC = () => {
+  const [query, setQuery] = React.useState('');
+  const [activeTopic, setActiveTopic] = React.useState<BlogFilter>('Alles');
+  const filteredPosts = BLOG_POSTS.filter(post => {
+    const matchesTopic = activeTopic === 'Alles' || post.topics.includes(activeTopic);
+    return matchesTopic && matchesBlogQuery(BLOG_SEARCH_TEXT.get(post.slug) ?? '', query);
+  });
+
   return <div className="min-h-screen">
       {/* Hero Section */}
       <Section className="bg-muted/30 pt-12 md:pt-20 pb-10 md:pb-12">
@@ -187,13 +63,40 @@ const Blog: React.FC = () => {
               Blog
             </h1>
           </FadeIn>
+          <FadeIn delay={0.1}>
+            <div className="mt-6 md:mt-8">
+              <label htmlFor="blog-search" className="sr-only">Waar ben je naar op zoek?</label>
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+                <input
+                  id="blog-search"
+                  type="search"
+                  value={query}
+                  onChange={event => setQuery(event.target.value)}
+                  placeholder="Waar ben je naar op zoek?"
+                  className="w-full rounded-md border border-border bg-card py-3.5 pl-12 pr-4 text-foreground outline-hidden transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-3 focus:ring-primary/20"
+                />
+              </div>
+              <div className="mt-4 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter blogs op onderwerp">
+                {BLOG_FILTERS.map(filter => <button
+                  key={filter}
+                  type="button"
+                  aria-pressed={activeTopic === filter}
+                  onClick={() => setActiveTopic(filter)}
+                  className={`rounded-md border px-3 py-2 text-xs md:text-sm transition-colors ${activeTopic === filter ? 'border-primary bg-primary text-primary-foreground' : 'border-border/60 bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground'}`}
+                >
+                  {filter}
+                </button>)}
+              </div>
+            </div>
+          </FadeIn>
         </div>
       </Section>
 
       {/* Blog Posts Grid */}
       <Section className="py-10 md:py-12">
-        <m.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" variants={containerVariants} initial="hidden" animate="visible">
-          {BLOG_POSTS.map(post => <m.article key={post.id} variants={cardVariants} className="group h-full">
+        {filteredPosts.length > 0 ? <m.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" variants={containerVariants} initial="hidden" animate="visible">
+          {filteredPosts.map(post => <m.article key={post.id} variants={cardVariants} className="group h-full">
               <Link to={`/blog/${post.slug}`} className="block h-full">
                 <div className="bg-card rounded-xl overflow-hidden border border-border/50 h-full flex flex-col">
                   {/* Image */}
@@ -235,7 +138,9 @@ const Blog: React.FC = () => {
                 </div>
               </Link>
             </m.article>)}
-        </m.div>
+        </m.div> : <m.div className="rounded-xl border border-border/50 bg-card p-8 text-center text-muted-foreground" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          Ik heb hier nog geen blog over gevonden. Probeer een ander woord of bekijk alle blogs.
+        </m.div>}
       </Section>
     </div>;
 };
