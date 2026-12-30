@@ -10,6 +10,7 @@ import ontbijtjesCover from '@/assets/blog/hormoonproof-ontbijtjes.webp.asset.js
 import chocoladeSmoothie from '@/assets/blog/chocolade-smoothie.webp.asset.json';
 import sensorPortret from '@/assets/bloedsuiker/danique-glucosesensor-portret.webp.asset.json';
 import bloedsuikerSignalen from '@/assets/blog/signalen-bloedsuiker-uit-balans.webp.asset.json';
+import pcosPmos from '@/assets/blog/pcos-pmos.webp.asset.json';
 import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-koekjes.webp.asset.json';
 
 
@@ -37,6 +38,21 @@ export interface BlogPost {
   updated?: string;
 }
 export const BLOG_POSTS: BlogPost[] = [{
+  id: '11',
+  slug: 'pcos-pmos',
+  title: 'PCOS (PMOS): symptomen, oorzaken en wat je zelf kunt doen',
+  seoTitle: 'PCOS (PMOS): symptomen en oorzaken | Danique Kwakman',
+  excerpt: 'Wat is PCOS (sinds 2026 PMOS)? Lees over symptomen, oorzaken en wat je zelf kunt doen met voeding, bloedsuiker, slaap en beweging.',
+  image: pcosPmos.url,
+  imageAlt: 'Vrouw in witte blouse houdt een glas groene smoothie vast en roert met een metalen rietje',
+  imagePosition: 'object-center',
+  imageDetailPosition: 'object-center',
+  imageWidth: 1200,
+  imageHeight: 630,
+  date: '30 oktober 2026',
+  readTime: '8 min',
+  category: 'Hormonen'
+}, {
   id: '10',
   slug: 'signalen-bloedsuiker-uit-balans',
   title: '5 signalen dat je bloedsuikerspiegel uit balans is',
