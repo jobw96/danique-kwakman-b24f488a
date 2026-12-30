@@ -48,7 +48,7 @@ export const BLOG_POSTS: BlogPost[] = [{
   imageDetailPosition: 'object-[50%_45%]',
   imageWidth: 1200,
   imageHeight: 1797,
-  date: '21 december 2026',
+  date: '21 oktober 2026',
   readTime: '6 min',
   category: 'Voeding'
 }, {
