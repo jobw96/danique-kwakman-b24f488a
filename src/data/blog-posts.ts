@@ -6,7 +6,7 @@ import sensorPortret from '@/assets/bloedsuiker/danique-glucosesensor-portret.we
 import bloedsuikerSignalen from '@/assets/blog/signalen-bloedsuiker-uit-balans.webp.asset.json';
 import pcosPmos from '@/assets/blog/pcos-pmos-vrouw.webp.asset.json';
 import pmsRoze from '@/assets/blog/wat-is-pms.webp.asset.json';
-import overgangFoto from '@/assets/blog/overgang-tips.webp.asset.json';
+import overgangFoto from '@/assets/blog/overgang-tips-v2.webp.asset.json';
 import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-koekjes.webp.asset.json';
 
 export const BLOG_TOPICS = ['Hormonen & cyclus', 'PMS', 'PCOS', 'Overgang', 'Darmen', 'Bloedsuiker'] as const;
