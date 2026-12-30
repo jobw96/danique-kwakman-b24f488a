@@ -144,3 +144,6 @@
 - [x] Overgangsblog: letterlijke tekst, WebP-foto, 20 november 2026, metadata en sitemap; zoeken en onderwerpen op computer en telefoon gecontroleerd, 137 tests geslaagd; niet gepubliceerd.
 
 - [x] Blog Eten volgens je cyclus: letterlijke tekst, WebP-foto (133 KB), datum 7 december 2026, metadata en sitemap; preview op computer en telefoon gecontroleerd, 137 tests geslaagd; niet gepubliceerd.
+
+- [x] Blog Zoete cravings: nieuwe WebP-foto met bijgewerkte alt-tekst en deeltags; computer en telefoon gecontroleerd.
+- [x] Blog Zoete cravings: te brede foto gecorrigeerd naar een tussenvorm die slechts iets ruimer is dan de eerste close-up.

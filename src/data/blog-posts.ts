@@ -8,7 +8,7 @@ import pcosPmos from '@/assets/blog/pcos-pmos-vrouw.webp.asset.json';
 import pmsRoze from '@/assets/blog/wat-is-pms.webp.asset.json';
 import cyclusFoto from '@/assets/blog/eten-volgens-je-cyclus-hand-wide.webp.asset.json';
 import overgangFoto from '@/assets/blog/overgang-tips-v2.webp.asset.json';
-import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-koekjes.webp.asset.json';
+import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-danique-koekje-medium.webp.asset.json';
 
 export const BLOG_TOPICS = ['Hormonen & cyclus', 'PMS', 'PCOS', 'Overgang', 'Darmen', 'Bloedsuiker'] as const;
 export type BlogTopic = typeof BLOG_TOPICS[number];
@@ -139,8 +139,11 @@ export const BLOG_POSTS: BlogPost[] = [{
   seoTitle: 'Zoete cravings: waarom heb je trek in suiker? | Danique Kwakman',
   excerpt: 'Altijd trek in iets zoets? Lees waar zoete cravings vandaan komen, van bloedsuiker en slaap tot stress en je cyclus, en wat je eraan doet zonder jezelf iets te verbieden.',
   image: zoeteCravingsKoekjes.url,
-  imageAlt: 'Vrouw met een kopje thee en iets zoets, op zoek naar een gezonde manier om zoete cravings te stillen',
-  imagePosition: 'object-[50%_52%]',
+  imageAlt: 'Danique Kwakman lacht en houdt een koekje omhoog',
+  imagePosition: 'object-center',
+  imageDetailPosition: 'object-center',
+  imageWidth: 1200,
+  imageHeight: 630,
   date: '14 september 2026',
   updated: 'september 2026',
   readTime: '6 min',
