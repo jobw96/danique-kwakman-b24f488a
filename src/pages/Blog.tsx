@@ -11,6 +11,7 @@ import chocoladeSmoothie from '@/assets/blog/chocolade-smoothie.webp.asset.json'
 import sensorPortret from '@/assets/bloedsuiker/danique-glucosesensor-portret.webp.asset.json';
 import bloedsuikerSignalen from '@/assets/blog/signalen-bloedsuiker-uit-balans.webp.asset.json';
 import pcosPmos from '@/assets/blog/pcos-pmos-vrouw.webp.asset.json';
+import pmsRoze from '@/assets/blog/wat-is-pms.webp.asset.json';
 import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-koekjes.webp.asset.json';
 
 
@@ -38,6 +39,21 @@ export interface BlogPost {
   updated?: string;
 }
 export const BLOG_POSTS: BlogPost[] = [{
+  id: '12',
+  slug: 'wat-is-pms',
+  title: 'Alles wat jij moet weten over PMS',
+  seoTitle: 'PMS: klachten, oorzaken en wat je eraan kunt doen | Danique Kwakman',
+  excerpt: 'Alles wat je moet weten over PMS: de meest voorkomende klachten, waar ze vandaan kunnen komen en wat je zelf kunt doen om ze te verminderen.',
+  image: pmsRoze.url,
+  imageAlt: 'Roze gekreukeld papier als achtergrond',
+  imagePosition: 'object-center',
+  imageDetailPosition: 'object-center',
+  imageWidth: 1200,
+  imageHeight: 630,
+  date: '20 januari 2027',
+  readTime: '6 min',
+  category: 'Hormonen'
+}, {
   id: '11',
   slug: 'pcos-pmos',
   title: 'PCOS (PMOS): symptomen, oorzaken en wat je zelf kunt doen',

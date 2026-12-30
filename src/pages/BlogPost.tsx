@@ -12,6 +12,7 @@ import bristolStoolChart from '@/assets/bristol-stool-chart.webp';
 
 // ISO publish dates per slug (for Article schema)
 export const POST_DATES: Record<string, string> = {
+  'wat-is-pms': '2027-01-20',
   'pcos-pmos': '2026-10-30',
   'signalen-bloedsuiker-uit-balans': '2026-10-21',
   'darmen-gezond-houden-5-tips': '2026-06-29',
@@ -32,6 +33,111 @@ function KennismakingLink({ children }: { children: React.ReactNode }) {
 const BLOG_CONTENT: Record<string, {
   content: React.ReactNode;
 }> = {
+  'wat-is-pms': {
+    content: <>
+        <p className="lead">
+          Soms heb je het gevoel dat je twee verschillende versies van jezelf bent. De ene week zit je lekker in je energie, en de andere week ben je emotioneel, moe, opgeblazen of gewoon niet jezelf.
+        </p>
+        <p>
+          Elke maand is het hetzelfde feestje. En dan hoor je ook nog vaak dat het erbij hoort. Dat vind ik niet. PMS komt veel voor, maar je hoeft het er niet zomaar bij te nemen. In deze blog leg ik uit wat PMS is, waar het vandaan kan komen en wat je zelf kunt doen.
+        </p>
+
+        <h2>Wat is PMS?</h2>
+        <p>
+          PMS staat voor premenstrueel syndroom. Het gaat om klachten die je ervaart in de 5 tot 14 dagen vóór je menstruatie en die verdwijnen zodra je begint met bloeden of kort daarna.
+        </p>
+        <p>
+          Hoe heftig het is verschilt per vrouw. Voor de een is het een beetje chagrijnig, voor de ander is het elke maand weer een week waarin alles zwaar voelt.
+        </p>
+
+        <h2>Wat zijn de meest voorkomende klachten bij PMS?</h2>
+        <ul>
+          <li>Prikkelbaarheid en sneller geïrriteerd zijn</li>
+          <li>Somberheid, angst, spanning of snel overprikkeld zijn</li>
+          <li>Huilbuien zonder duidelijke reden</li>
+          <li>Een opgeblazen gevoel</li>
+          <li>Gevoelige of pijnlijke borsten</li>
+          <li>Hoofdpijn of migraine, wat samen kan hangen met schommelingen in oestrogeen en serotonine</li>
+          <li>Cravings, vooral naar zoet of zout</li>
+          <li>Minder motivatie en energie, en vermoeidheid</li>
+        </ul>
+        <p>
+          Heb je zulke klachten in zo'n heftige vorm dat je relaties of werk eronder lijden? Dan kan het om PMDD gaan, een ernstigere vorm van PMS. Bespreek dat met je huisarts.
+        </p>
+
+        <h2>Waar komt PMS vandaan?</h2>
+        <p>
+          Dat is de vraag die ik mezelf in mijn praktijk altijd stel. Ik kijk nooit alleen naar je hormonen, maar naar de basis waarop je hormonen moeten functioneren. Dus bijvoorbeeld:
+        </p>
+        <ul>
+          <li>Eet je genoeg of leef je in een vorm van stress of tekort?</li>
+          <li>Krijg je voldoende eiwitten en gezonde vetten binnen?</li>
+          <li>Hoe is je slaapkwaliteit?</li>
+          <li>Hoeveel stress staat er dagelijks op je systeem?</li>
+          <li>Zijn er tekorten, bijvoorbeeld aan magnesium of B6, die je zenuwstelsel beïnvloeden?</li>
+        </ul>
+        <p>
+          PMS ontstaat vaak niet ineens. Het kan een signaal zijn dat je lichaam onvoldoende bouwstenen en rust heeft om je cyclus soepel te laten verlopen.
+        </p>
+
+        <h2>Wat kun je zelf doen tegen PMS?</h2>
+        <ol>
+          <li>
+            <p><strong>Eet voldoende eiwitten.</strong></p>
+            <p>In de week voor je menstruatie kun je gevoeliger zijn voor schommelingen in je bloedsuiker. Bouw je maaltijden op uit eiwitten, vetten en koolhydraten, zodat je lichaam genoeg bouwstoffen heeft.</p>
+          </li>
+          <li>
+            <p><strong>Ondersteun je lever.</strong></p>
+            <p>Je lever speelt een rol bij het afbreken van hormonen, zoals oestrogeen. Eet voldoende B-vitamines uit voeding, beperk alcohol en eet veel kruisbloemige groenten zoals broccoli.</p>
+          </li>
+          <li>
+            <p><strong>Eet voeding met magnesium.</strong></p>
+            <p>Pure cacao, pompoenpitten en groene bladgroenten zijn goede bronnen.</p>
+          </li>
+          <li>
+            <p><strong>Eet voldoende omega-3.</strong></p>
+            <p>Vette vis, walnoten en lijnzaad leveren omega-3-vetten, die een rol spelen bij ontstekingsprocessen.</p>
+          </li>
+          <li>
+            <p><strong>Verlaag je stress en beweeg.</strong></p>
+            <p>Veel beweging, rust en training die past bij je cyclusfase helpen je lichaam.</p>
+          </li>
+        </ol>
+
+        <h2>Wanneer is het goed om hulp te zoeken?</h2>
+        <p>
+          PMS is niet iets wat je maar moet accepteren. Heb je elke maand klachten die je leven beïnvloeden, dan is het zinvol om uit te zoeken wat er speelt. Dat kan met je huisarts en/of aanvullend met mij om te kijken naar voeding, bloedsuiker, slaap en stress.
+        </p>
+
+        <h2>Wil je elke maand weer jezelf voelen?</h2>
+        <p>
+          Herken je jezelf in deze klachten? Je verdient het om je elke maand goed te voelen, niet maar twee weken van de maand.
+        </p>
+        <p>
+          In mijn 1:1 hormoontraject kijken we naar de basis onder je hormonen: je voeding, bloedsuiker, slaap, stress en cyclus. Ik help je begrijpen wat er bij jou speelt.
+        </p>
+        <p>
+          Lees hier meer over <Link to="/behandelingen">mijn trajecten</Link> of plan een <KennismakingLink>vrijblijvende kennismaking</KennismakingLink> in.
+        </p>
+        <p>
+          Succes,<br />
+          Liefs Danique
+        </p>
+
+        <div className="not-prose my-10 flex items-center gap-5 rounded-xl border border-border/50 p-6">
+          <img src={daniqueAbout} alt="Danique Kwakman" width={80} height={80} loading="lazy" decoding="async" className="h-20 w-20 flex-shrink-0 rounded-full object-cover object-top" />
+          <div>
+            <p className="font-serif text-lg text-foreground">Danique Kwakman</p>
+            <p className="text-sm text-muted-foreground">orthomoleculair hormoon- en darmtherapeut</p>
+          </div>
+        </div>
+
+        <h2>Lees ook</h2>
+        <ul>
+          <li><Link to="/blog/bloedsuikerspiegel-uitgelegd">Je bloedsuikerspiegel uitgelegd</Link></li>
+        </ul>
+      </>
+  },
   'pcos-pmos': {
     content: <>
         <p className="lead">
