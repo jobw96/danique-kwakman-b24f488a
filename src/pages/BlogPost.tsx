@@ -128,10 +128,6 @@ const BLOG_CONTENT: Record<string, {
           Succes,<br />
           Liefs Danique
         </p>
-        <p>
-          Deze blog is bedoeld als algemene informatie en vervangt geen persoonlijk medisch advies.
-        </p>
-
         <div className="not-prose my-10 flex items-center gap-5 rounded-xl border border-border/50 p-6">
           <img src={daniqueAbout} alt="Danique Kwakman" width={80} height={80} loading="lazy" decoding="async" className="h-20 w-20 flex-shrink-0 rounded-full object-cover object-top" />
           <div>
