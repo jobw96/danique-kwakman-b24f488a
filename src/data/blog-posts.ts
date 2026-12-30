@@ -6,7 +6,7 @@ import sensorPortret from '@/assets/bloedsuiker/danique-glucosesensor-portret.we
 import bloedsuikerSignalen from '@/assets/blog/bloedsuiker-citroenen.webp.asset.json';
 import pcosPmos from '@/assets/blog/pcos-pmos-vrouw.webp.asset.json';
 import pmsRoze from '@/assets/blog/wat-is-pms.webp.asset.json';
-import cyclusFoto from '@/assets/blog/eten-volgens-je-cyclus-hand.webp.asset.json';
+import cyclusFoto from '@/assets/blog/eten-volgens-je-cyclus-hand-wide.webp.asset.json';
 import overgangFoto from '@/assets/blog/overgang-tips-v2.webp.asset.json';
 import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-koekjes.webp.asset.json';
 
