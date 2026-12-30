@@ -6,6 +6,7 @@ import sensorPortret from '@/assets/bloedsuiker/danique-glucosesensor-portret.we
 import bloedsuikerSignalen from '@/assets/blog/signalen-bloedsuiker-uit-balans.webp.asset.json';
 import pcosPmos from '@/assets/blog/pcos-pmos-vrouw.webp.asset.json';
 import pmsRoze from '@/assets/blog/wat-is-pms.webp.asset.json';
+import overgangFoto from '@/assets/blog/overgang-tips.webp.asset.json';
 import zoeteCravingsKoekjes from '@/assets/blog/zoete-cravings-koekjes.webp.asset.json';
 
 export const BLOG_TOPICS = ['Hormonen & cyclus', 'PMS', 'PCOS', 'Overgang', 'Darmen', 'Bloedsuiker'] as const;
@@ -37,6 +38,22 @@ export interface BlogPost {
   updated?: string;
 }
 export const BLOG_POSTS: BlogPost[] = [{
+  id: '13',
+  slug: 'overgang-tips',
+  title: 'Overgang: 10 tips die je klachten kunnen verlichten',
+  seoTitle: 'Overgang: 10 tips bij klachten | Danique Kwakman',
+  excerpt: 'Overgangsklachten? Lees 10 praktische tips voor meer energie, betere slaap en een stabielere bloedsuiker in de overgang, naast medische opties.',
+  image: overgangFoto.url,
+  imageAlt: 'Vrouw met lang bruin haar en een witte blouse kijkt uit over de zee op het strand',
+  imagePosition: 'object-center',
+  imageDetailPosition: 'object-center',
+  imageWidth: 1200,
+  imageHeight: 630,
+  date: '20 november 2026',
+  readTime: '5 min',
+  category: 'Hormonen',
+  topics: ['Hormonen & cyclus', 'Overgang', 'Darmen', 'Bloedsuiker']
+}, {
   id: '12',
   slug: 'wat-is-pms',
   title: 'Alles wat jij moet weten over PMS',

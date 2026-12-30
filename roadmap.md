@@ -140,3 +140,5 @@
 - [x] Danique HQ: klantentijdlijn als Notion-achtige balkenweergave met maandkoppen, dagcijfers, rode vandaaglijn, klantnaam, status, datums en aanbod; desktop, mobiel en jaarweergave gecontroleerd.
 - [x] Danique HQ klantenpagina: één zichtbaar kaartje per klant en traject, met Naam, Status, Traject, Periode met jaartal, Voortgang en Volgende stap, zoeken en gekleurde statuslabels; dubbele import- en Plug&Pay-regels behouden; 130 tests en desktop/mobiel gecontroleerd.
 - [x] Danique HQ: geplande taakdatum direct vanuit de taakrij wijzigen in Weekplanning en Taken; verplaatsing, trajectkoppeling, mobiele weergave en projectverschil gecontroleerd.
+
+- [x] Overgangsblog: letterlijke tekst, WebP-foto, 20 november 2026, metadata en sitemap; zoeken en onderwerpen op computer en telefoon gecontroleerd, 137 tests geslaagd; niet gepubliceerd.

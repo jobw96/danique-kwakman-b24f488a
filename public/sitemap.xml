@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://daniquekwakman.nl/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/api/public/plugpay</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/behandelingen</loc>
@@ -31,6 +31,10 @@
   <url>
     <loc>https://daniquekwakman.nl/blog/hormoonproof-darmvriendelijke-ontbijtjes</loc>
     <lastmod>2026-08-09</lastmod>
+  </url>
+  <url>
+    <loc>https://daniquekwakman.nl/blog/overgang-tips</loc>
+    <lastmod>2026-11-20</lastmod>
   </url>
   <url>
     <loc>https://daniquekwakman.nl/blog/pcos-pmos</loc>
@@ -294,6 +298,6 @@
   </url>
   <url>
     <loc>https://daniquekwakman.nl/webshop/nourish-your-body</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

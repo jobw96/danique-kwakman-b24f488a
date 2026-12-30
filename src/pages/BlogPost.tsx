@@ -12,6 +12,7 @@ import bristolStoolChart from '@/assets/bristol-stool-chart.webp';
 
 // ISO publish dates per slug (for Article schema)
 export const POST_DATES: Record<string, string> = {
+  'overgang-tips': '2026-11-20',
   'wat-is-pms': '2026-11-05',
   'pcos-pmos': '2026-10-30',
   'signalen-bloedsuiker-uit-balans': '2026-10-21',
@@ -33,6 +34,60 @@ function KennismakingLink({ children }: { children: React.ReactNode }) {
 export const BLOG_CONTENT: Record<string, {
   content: React.ReactNode;
 }> = {
+  'overgang-tips': {
+    content: <>
+        <p className="lead">Je slaapt slechter, je cyclus verandert, je krijgt opvliegers, je slaat meer vet op rondom je buik en je hoofd voelt wazig, terwijl je leven nog net zo vol is als altijd.</p>
+        <p>De overgang komt voor veel vrouwen onverwacht. Ook vrouwen in de overgangsleeftijd begeleid ik in mijn praktijk en ik zie hoe herkenbaar dit is. Je bent niet de enige en je hebt er zelf meer invloed op dan je misschien denkt, naast wat er medisch mogelijk is. In deze blog lees je tien tips die veel vrouwen helpen.</p>
+        <h2>Wat gebeurt er in de overgang?</h2>
+        <p>De overgang is de periode waarin je lichaam stopt met de maandelijkse cyclus. De jaren daaraan voorafgaand heten de perimenopauze en dan schommelen je hormonen sterk. Dat veroorzaakt de meeste klachten.</p>
+        <p>Van menopauze spreken we wanneer je twaalf maanden niet meer hebt gemenstrueerd. Dat gebeurt gemiddeld rond je eenenvijftigste. Hoe lang en hoe heftig de overgang is, verschilt enorm per vrouw.</p>
+        <h2>1: eet voldoende eiwitten</h2>
+        <p>Met het ouder worden en het dalen van oestrogeen verlies je makkelijker spiermassa. Eiwitten helpen je om die te behouden, houden je langer verzadigd en ondersteunen je bloedsuiker.</p>
+        <p>Verdeel ze over de dag, bijvoorbeeld met eieren, vis, peulvruchten, tofu, Griekse yoghurt of gevogelte bij elke maaltijd.</p>
+        <h2>2: doe aan krachttraining</h2>
+        <p>Krachttraining ondersteunt je spieren en botten. Dat wordt in de overgang extra belangrijk, omdat je botdichtheid kan afnemen.</p>
+        <p>Je hoeft niet meteen met zware gewichten te beginnen. Twee keer per week oefeningen met je eigen lichaamsgewicht, elastieken of lichte gewichten is al een goed begin.</p>
+        <h2>3: houd je bloedsuiker stabiel</h2>
+        <p>In de overgang worden veel vrouwen gevoeliger voor schommelingen in hun bloedsuiker. Dat kan bijdragen aan energiedips, cravings en meer buikvet.</p>
+        <p>Eet regelmatig, combineer koolhydraten met eiwitten en vezels en beweeg na het eten.</p>
+        <h2>4: geef je slaap aandacht</h2>
+        <p>Slecht slapen is een van de meest genoemde klachten, vaak door nachtelijke opvliegers of piekeren. Zorg voor een koele, donkere slaapkamer, vaste tijden en een rustige avondroutine. Probeer laat eten, alcohol en cafeïne 's avonds te vermijden.</p>
+        <h2>5: leer je triggers voor opvliegers kennen</h2>
+        <p>Bij veel vrouwen worden opvliegers uitgelokt door bepaalde dingen, zoals alcohol, hete dranken, pittig eten, stress of warme ruimtes.</p>
+        <p>Houd een paar weken bij wanneer je een opvlieger krijgt, zodat je ziet wat bij jou een rol speelt. Kleding in laagjes en een koele slaapkamer kunnen ook verschil maken.</p>
+        <h2>6: beperk alcohol en cafeïne</h2>
+        <p>Alcohol en cafeïne kunnen opvliegers, nachtelijk zweten en onrustige slaap verergeren. Alcohol kan ook je bloedsuiker laten schommelen.</p>
+        <p>Je hoeft niet alles te schrappen. Test wat het met jouw klachten doet!</p>
+        <h2>7: ga bewust om met stress</h2>
+        <p>Langdurige stress kan overgangsklachten versterken en je slaap verstoren.</p>
+        <p>Plan herstelmomenten in, maak een wandeling, doe regelmatig ademhalingsoefeningen of doe gewoon even helemaal niks.</p>
+        <h2>8: zorg voor je botten</h2>
+        <p>Door het dalen van oestrogeen neemt je botdichtheid af. Aandacht voor calcium, vitamine D en beweging is in de overgang dus extra belangrijk.</p>
+        <p>Calcium zit in sesamzaad, zuivel, chiazaad, groene bladgroenten en sardines met graat. Vitamine D maak je vooral aan door zonlicht. Het zit ook in vette vis en soms is een supplement nodig.</p>
+        <h2>9: ondersteun je darmen</h2>
+        <p>Sommige vrouwen krijgen in de overgang meer last van een opgeblazen buik, verstopping of een gevoelige spijsvertering. Eet vezelrijk, drink voldoende water en beweeg dagelijks. Dat is basis van een goede darmgezondheid. Heb je al langer last van je darmen? Dan kunnen we onderzoek doen naar je darmgezondheid in het <Link to="/behandelingen">1:1 darmtraject</Link>.</p>
+        <h2>10: eet genoeg en kies voor voeding die je voedt</h2>
+        <p>Streng diëten werkt in de overgang vaak averechts. Je lichaam komt dan nog meer onder druk te staan en je kunt spieren verliezen.</p>
+        <p>Kies voor een gevarieerd eetpatroon met veel groenten, eiwitten, gezonde vetten en vezels.</p>
+        <h2>Is hormoontherapie een optie in de overgang?</h2>
+        <p>Hormoontherapie kan bij veel vrouwen overgangsklachten zoals opvliegers en nachtelijk zweten effectief verminderen. Er bestaan ook andere medische opties.</p>
+        <p>Of het bij jou past, hangt af van je klachten, je gezondheid en je voorgeschiedenis. Dat is een keuze die je samen met je huisarts of gynaecoloog maakt.</p>
+        <p>Wil je daarnaast met je voeding en leefstijl aan de slag of wil je liever niet starten met medicatie? Dan ben je van harte welkom in het <Link to="/behandelingen">1:1 hormoontraject</Link>.</p>
+        <h2>Wil je ontdekken wat jouw lichaam nodig heeft?</h2>
+        <p>Voel je je overvallen door de overgang en weet je niet waar je moet beginnen? Dan kijk ik graag met je mee.</p>
+        <p>In mijn <Link to="/behandelingen">1:1 hormoontraject</Link> onderzoeken we samen hoe je voeding, slaap, stress, darmen en bloedsuiker samenhangen met jouw klachten. Ik help je begrijpen wat er speelt en we gaan samen aan de slag om je klachten te verminderen.</p>
+        <p>Lees hier meer over <Link to="/behandelingen">mijn trajecten</Link> of plan een <KennismakingLink>vrijblijvende kennismaking</KennismakingLink> in.</p>
+        <p>Succes,</p>
+        <p>Liefs Danique</p>
+        <div className="not-prose my-10 flex items-center gap-5 rounded-xl border border-border/50 p-6">
+          <img src={daniqueAbout} alt="Danique Kwakman" width={80} height={80} loading="lazy" decoding="async" className="h-20 w-20 flex-shrink-0 rounded-full object-cover object-top" />
+          <div>
+            <p className="font-serif text-lg text-foreground">Danique Kwakman</p>
+            <p className="text-sm text-muted-foreground">orthomoleculair hormoon- en darmtherapeut</p>
+          </div>
+        </div>
+      </>
+  },
   'wat-is-pms': {
     content: <>
         <p className="lead">
