@@ -257,7 +257,7 @@ const allPurchases = (supabase: SupabaseClient<Database>) =>
   );
 export const listHQTasks = createServerFn({ method: "GET" })
   .middleware([requireHQ])
-  .inputValidator(z.object({ from: day.optional(), to: day.optional() }))
+  .inputValidator(z.object({ from: day.optional(), to: day.optional(), all: z.boolean().optional() }))
   .handler(async ({ context, data }) => {
     const since = new Date(Date.now() - 30 * 86400000).toISOString();
     return readAll<HQTask>((from, to) => {
@@ -265,7 +265,7 @@ export const listHQTasks = createServerFn({ method: "GET" })
       query =
         data.from && data.to
           ? query.gte("planned_date", data.from).lte("planned_date", data.to)
-          : query.or(`status.neq.Klaar,completed_at.gte.${since}`);
+          : data.all ? query : query.or(`status.neq.Klaar,completed_at.gte.${since}`);
       return query.order("planned_date").order("id").range(from, to);
     }, "De taken konden niet worden geladen.");
   });
@@ -608,6 +608,7 @@ export const getHQTimeline = createServerFn({ method: "GET" })
             .select("id,purchase_id,planned_date,status,marker,title")
             .not("marker", "is", null)
             .not("purchase_id", "is", null)
+            .not("planned_date", "is", null)
             .order("planned_date")
             .order("id")
             .range(from, to),

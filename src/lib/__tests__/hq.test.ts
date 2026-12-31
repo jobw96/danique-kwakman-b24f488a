@@ -209,7 +209,7 @@ const labels = (rows: HQPurchaseRow[]) =>
     (a) => a.label,
   );
 describe("Danique HQ fase 2", () => {
-  it("vereist een geplande datum bij een taak", () => {
+  it("bewaart een taak zonder datum en accepteert een latere planning", () => {
     const task = {
       title: "Bellen",
       client_id: null,
@@ -218,7 +218,9 @@ describe("Danique HQ fase 2", () => {
       estimate: null,
       status: "To do",
     };
-    expect(taskSchema.safeParse(task).success).toBe(false);
+    expect(taskSchema.parse(task).planned_date).toBeNull();
+    expect(taskSchema.parse({ ...task, planned_date: null }).planned_date).toBeNull();
+    expect(taskSchema.safeParse({ ...task, planned_date: "2027-02-30" }).success).toBe(false);
     expect(
       taskSchema.safeParse({ ...task, planned_date: "2026-12-28" }).success,
     ).toBe(true);
@@ -240,6 +242,13 @@ describe("Danique HQ fase 2", () => {
         { status: "To do", planned_date: "2026-12-03", title: "c" },
       ]).map((t) => t.title),
     ).toEqual(["c", "b", "a"]));
+  it("neemt taken zonder datum mee zonder gedateerde of afgeronde taken te verliezen", () => {
+    expect(sortTasks([
+      { status: "To do", planned_date: null, title: "Nog plannen" },
+      { status: "Klaar", planned_date: "2026-12-01", title: "Afgerond" },
+      { status: "To do", planned_date: "2026-12-31", title: "Vandaag" },
+    ]).map((t) => t.title)).toEqual(["Vandaag", "Nog plannen", "Afgerond"]);
+  });
   it("plant op zondag de week die maandag begint", () => {
     expect(nextWeekStart("2026-12-27")).toBe("2026-12-28");
     expect(mondayOf("2026-12-27")).toBe("2026-12-21");

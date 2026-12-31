@@ -1,0 +1,1 @@
+ALTER TABLE public.hq_tasks ALTER COLUMN planned_date DROP NOT NULL; COMMENT ON COLUMN public.hq_tasks.planned_date IS 'Optionele geplande dag; NULL betekent nog niet ingepland.';

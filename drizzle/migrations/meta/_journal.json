@@ -134,6 +134,13 @@
       "when": 1798652042118,
       "tag": "0018_hq_offerings",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798708076312,
+      "tag": "0019_hq_tasks_optional_planned_date",
+      "breakpoints": true
     }
   ]
 }

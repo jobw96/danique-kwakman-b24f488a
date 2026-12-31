@@ -17,9 +17,10 @@ import { AddTask, TaskList } from "@/components/hq/Tasks";
 import { buttonClass } from "@/components/hq/Controls";
 import { TrajectLists, trajectRunsQuery, trajectTemplateQuery } from "@/components/hq/TrajectLists";
 
-const views = ["dag", "week", "klant", "traject"] as const;
+const views = ["alle", "dag", "week", "klant", "traject"] as const;
 type View = (typeof views)[number];
 const viewLabels: Record<View, string> = {
+  alle: "Alle taken",
   dag: "Per dag",
   week: "Per week",
   klant: "Per klant",
@@ -33,7 +34,7 @@ function read(search: { weergave?: string; datum?: string }) {
 }
 const tasks = (view: View, date: string) =>
   queryOptions({
-    queryKey: ["hq", "tasks", view === "traject" ? "dag" : view, view === "klant" ? "" : date],
+    queryKey: ["hq", "tasks", view === "traject" ? "dag" : view, view === "klant" || view === "alle" ? "" : date],
     queryFn: () =>
       listHQTasks({
         data:
@@ -41,7 +42,7 @@ const tasks = (view: View, date: string) =>
             ? { from: date, to: date }
             : view === "week"
               ? { from: mondayOf(date), to: addDays(mondayOf(date), 6) }
-              : {},
+              : view === "alle" ? { all: true } : {},
       }),
     retry: false,
   });
@@ -103,7 +104,7 @@ function Tasks() {
         <div>
           <h1 className="font-serif text-4xl">Taken</h1>
         </div>
-        <AddTask defaults={{ planned_date: view === "klant" ? today : date }} />
+        <AddTask defaults={{ planned_date: view === "alle" ? null : view === "klant" ? today : date }} />
       </header>
       <nav aria-label="Weergave" className="flex flex-wrap gap-2">
         {views.map((v) => (
@@ -118,6 +119,12 @@ function Tasks() {
         ))}
       </nav>
       {view === "traject" && <TrajectLists />}
+      {view === "alle" && (
+        <section className="rounded-md border border-border bg-card p-5">
+          <h2 className="font-serif text-2xl mb-2">Alle taken</h2>
+          <TaskList tasks={data} today={today} empty="Nog geen taken. Voeg je eerste taak toe, met of zonder datum." />
+        </section>
+      )}
       {(view === "dag" || view === "week") && (
         <div className="flex flex-wrap items-center gap-3">
           <Link to={link(view, addDays(date, -step))} className={buttonClass}>

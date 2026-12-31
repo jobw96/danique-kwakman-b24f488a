@@ -147,3 +147,5 @@
 
 - [x] Blog Zoete cravings: nieuwe WebP-foto met bijgewerkte alt-tekst en deeltags; computer en telefoon gecontroleerd.
 - [x] Blog Zoete cravings: te brede foto gecorrigeerd naar een tussenvorm die slechts iets ruimer is dan de eerste close-up.
+
+- [x] HQ Taken: Alle taken inclusief taken zonder datum, toevoegen zonder verplichte datum en later inplannen; op computer en telefoon gecontroleerd, proefgegevens verwijderd, 138 tests geslaagd.

@@ -35,7 +35,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-type Defaults = { client_id?: string | null; planned_date?: string };
+type Defaults = { client_id?: string | null; planned_date?: string | null };
 const NONE = "Geen klant";
 const NO_ESTIMATE = "Geen schatting";
 
@@ -53,7 +53,7 @@ function TaskForm({
   const [values, setValues] = useState({
     title: task?.title ?? "",
     client_id: task?.client_id ?? defaults?.client_id ?? NONE,
-    planned_date: task?.planned_date ?? defaults?.planned_date ?? dutchToday(),
+    planned_date: task ? task.planned_date ?? "" : defaults?.planned_date === null ? "" : defaults?.planned_date ?? dutchToday(),
     deadline: task?.deadline ?? "",
     estimate: task?.estimate ?? NO_ESTIMATE,
     status: task?.status ?? "To do",
@@ -125,10 +125,10 @@ function TaskForm({
         />
       )}
       <div className="grid sm:grid-cols-2 gap-4">
-        <Field label="Geplande datum">
+        <Field label={task?.from_checklist ? "Geplande datum" : "Geplande datum (optioneel)"}>
           <input
             type="date"
-            required
+            required={task?.from_checklist ?? false}
             className={inputClass}
             value={values.planned_date}
             onChange={(e) =>
@@ -202,8 +202,7 @@ function TaskDialog({
           {task ? "Taak bewerken" : "Taak toevoegen"}
         </DialogTitle>
         <DialogDescription>
-          Plan de taak op een dag. De deadline en de geschatte tijd zijn
-          optioneel.
+          Je kunt de taak zonder datum bewaren en later inplannen. De deadline en de geschatte tijd zijn optioneel.
         </DialogDescription>
         {open && (
           <TaskForm
@@ -354,7 +353,7 @@ export function TaskList({
                   aria-label={`Geplande datum van ${t.title}`}
                   title="Verplaats naar een andere dag"
                   className="h-8 w-[140px] rounded-md border border-border bg-card px-2 text-xs focus:outline-2 focus:outline-primary disabled:opacity-50"
-                  value={t.planned_date}
+                  value={t.planned_date ?? ""}
                   disabled={move.isPending}
                   onChange={(e) => {
                     const planned_date = e.target.value;
@@ -364,6 +363,7 @@ export function TaskList({
                     move.mutate({ data: { id: t.id, planned_date } });
                   }}
                 />
+                {!t.planned_date && <span className="text-xs text-muted-foreground">Nog inplannen</span>}
               </label>
               <div className="col-start-3 row-start-1 sm:col-start-4">
                 <Select

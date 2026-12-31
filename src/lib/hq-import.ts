@@ -85,7 +85,7 @@ export type ImportState = {
     id: string;
     title: string;
     client_id: string | null;
-    planned_date: string;
+    planned_date: string | null;
     deadline: string | null;
     estimate: string | null;
     status: string;
@@ -557,7 +557,7 @@ export function planTasks(rows: ImportRow[], state: ImportState, ctx: Context): 
       // A finished task stays finished when the same file comes in again.
       const open = existing.status !== "Klaar";
       if (status && open && existing.status !== status) v["status"] = status;
-      if (open && planned && existing.planned_date !== date && (!past || existing.planned_date < ctx.today))
+      if (open && planned && existing.planned_date !== date && (!past || !existing.planned_date || existing.planned_date < ctx.today))
         v["planned_date"] = date;
       if (Object.keys(v).length) {
         ops.push({ t: "hq_tasks", a: "update", id: existing.id, v });

@@ -287,7 +287,7 @@ export const checklistLists = ["Traject", "Losse call"] as const;
 export const taskSchema = z.object({
   title: z.string().trim().min(1, "Vul een taak in").max(200),
   client_id: z.string().uuid().nullable(),
-  planned_date: z.string().refine(isDate, "Kies een geplande datum"),
+  planned_date: date,
   deadline: date,
   estimate: z.enum(estimates).nullable(),
   status: z.enum(taskStatuses),
@@ -311,7 +311,7 @@ export type HQTask = {
   title: string;
   client_id: string | null;
   purchase_id: string | null;
-  planned_date: string;
+  planned_date: string | null;
   deadline: string | null;
   estimate: string | null;
   status: string;
@@ -393,17 +393,17 @@ export function formatTime(value: string) {
 }
 /** Open tasks first by planned date; finished tasks at the bottom. */
 export function sortTasks<
-  T extends { status: string; planned_date: string; title: string },
+  T extends { status: string; planned_date: string | null; title: string },
 >(tasks: T[]) {
   return [...tasks].sort(
     (a, b) =>
       Number(a.status === "Klaar") - Number(b.status === "Klaar") ||
-      a.planned_date.localeCompare(b.planned_date) ||
+      (a.planned_date ?? "9999-12-31").localeCompare(b.planned_date ?? "9999-12-31") ||
       a.title.localeCompare(b.title, "nl"),
   );
 }
 /** Keep the home overview compact, including tasks left open from earlier days. */
-export function homeTasks<T extends { status: string; planned_date: string; title: string }>(tasks: T[]) {
+export function homeTasks<T extends { status: string; planned_date: string | null; title: string }>(tasks: T[]) {
   return sortTasks(tasks).slice(0, 3);
 }
 /** Keep the home attention list short; the rest stays visible in its own pages. */

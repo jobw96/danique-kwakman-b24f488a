@@ -1169,7 +1169,7 @@ export type Database = {
           id: string
           marker: string | null
           optional: boolean
-          planned_date: string
+          planned_date: string | null
           purchase_id: string | null
           status: string
           title: string
@@ -1186,7 +1186,7 @@ export type Database = {
           id?: string
           marker?: string | null
           optional?: boolean
-          planned_date?: string
+          planned_date?: string | null
           purchase_id?: string | null
           status?: string
           title: string
@@ -1202,7 +1202,7 @@ export type Database = {
           id?: string
           marker?: string | null
           optional?: boolean
-          planned_date?: string
+          planned_date?: string | null
           purchase_id?: string | null
           status?: string
           title?: string
