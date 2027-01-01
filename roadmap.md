@@ -2,6 +2,8 @@
 
 # Roadmap
 
+- [x] Verjaardagsactie januari 2027: nieuwe bannertekst, actieprijzen €620/€1.195/€675/€299, geldig t/m 31 januari 2027, klok op Nederlandse tijd en automatische afloop; oude actievermeldingen gecontroleerd, 139 tests en desktop/mobiel geslaagd.
+
 - [x] Klantenpagina: Klanten eerst, actieve/gearchiveerde samenwerkingen, compacte periodes, aparte Aanvragen/Aankopen en Nieuw gedurende 30 dagen; 113 tests geslaagd en ingelogd op computer en telefoon gecontroleerd.
 
 - [x] Klantenpagina: aparte kopjes Samenwerkingen (één kaart per traject) en Klanten (één kaart per persoon), met eigen paginering en link naar het juiste traject; gecontroleerd op computer en telefoon.

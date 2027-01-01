@@ -1,8 +1,9 @@
-import { trajectPrices } from '@/data/traject-prices';
+import { trajectPrices, type TrajectPrice } from '@/data/traject-prices';
 
 export const promotionDeadline = trajectPrices.bloedsuikertraject.validThrough;
-// The offer includes the entire last day in the Netherlands (winter time).
-export const promotionEndsAt = Date.parse(`${promotionDeadline}T23:00:00Z`);
+// De actie omvat de hele laatste Nederlandse kalenderdag (in januari: CET, UTC+1).
+export const getPromotionEndsAt = (deadline: string) => Date.parse(`${deadline}T23:00:00Z`);
+export const promotionEndsAt = getPromotionEndsAt(promotionDeadline);
 
 export function getPromotionTimeLeft(now: number) {
   const secondsLeft = Math.floor((promotionEndsAt - now) / 1000);
@@ -13,4 +14,9 @@ export function getPromotionTimeLeft(now: number) {
     minutes: Math.floor(secondsLeft / 60) % 60,
     seconds: secondsLeft % 60,
   };
+}
+
+export function getTrajectPriceAt(pricing: TrajectPrice, now: number): TrajectPrice {
+  if (!pricing.validThrough || now < getPromotionEndsAt(pricing.validThrough)) return pricing;
+  return { price: pricing.originalPrice ?? pricing.price };
 }
